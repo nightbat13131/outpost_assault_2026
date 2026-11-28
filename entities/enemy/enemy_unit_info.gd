@@ -1,6 +1,9 @@
+@icon("SkeletonPreview") # https://godotengine.github.io/editor-icons/
 class_name EnemyUnitInfo extends EnemyUnitInfo_reference
 ## TODO: upgrade from spawn tower to make numbers go up
 signal die
+
+@export var _enemy_type : EnemyTypes
 
 @export var _radar_shape: RadarShapeInfo: get = get_radar_shape
 @export var _reload_info : ReloadInfo_Enemy: get = get_reload_info
@@ -32,6 +35,8 @@ func set_enemy(_unit: EnemyUnit) -> void:
 	if _radar_shape:
 		_radar_shape.duplicate(true)
 		_radar_shape.set_outer_radius(get_range())
+
+func get_spawn_type() -> EnemySpawnTypes: return EnemyUnitInfo.get_enemy_spawn_type(_enemy_type)
 
 func get_max_speed() -> float: return speed
 

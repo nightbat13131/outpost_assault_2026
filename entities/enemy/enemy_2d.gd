@@ -22,6 +22,7 @@ var _g0_rotation : Array[CanvasItem] = []
 ## Have CanvasItem in this array keep their previous global rotation
 var _maintain_rotation : Array[CanvasItem] = []
 
+
 var _sound_player: AudioStreamPlayer2D
 var _animated_sprite : AnimatedSprite2D
 var _state_machine: StateChart
@@ -43,13 +44,18 @@ func _ready() -> void:
 
 func get_enemy_info() -> EnemyUnitInfo: return _enemy_info
 
+func get_spawn_type() -> EnemyUnitInfo.EnemySpawnTypes: 
+	if get_enemy_info():
+		return get_enemy_info().get_spawn_type()
+	return EnemyUnitInfo.EnemySpawnTypes.NA
+
 func get_reload_info() -> ReloadInfo: return get_enemy_info().get_reload_info()
 
 func get_kill_reward() -> float: return get_enemy_info().get_kill_reward()
 
 func _update_navigation() -> void:
 	_navigation_leg.set_start( global_position, _navigation_leg.get_direction())
-	TileMapLayer_Directions.update_leg(_navigation_leg)
+	TileMapLayer_Directions.update_leg(_navigation_leg, get_spawn_type())
 	if _navigation_leg.get_direction() >= 0:
 		send_event(EVENT_NAV_TARGET)
 	else:

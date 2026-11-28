@@ -23,6 +23,7 @@ metadata/_custom_type_script = "uid://dld23owmrweec"
 
 [resource]
 script = ExtResource("1_remxi")
+_enemy_type = 1
 _radar_shape = SubResource("Resource_2m0ql")
 _reload_info = SubResource("Resource_y7cgn")
 _projectile = SubResource("Resource_pr3ip")

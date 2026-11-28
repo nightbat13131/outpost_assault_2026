@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_xpv63")
+_enemy_type = -10
 speed = 145.0
 max_health = 20.0
 kill_reward = 60.0

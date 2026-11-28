@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5cfbf3p4ar8n"]
 
 [ext_resource type="PackedScene" uid="uid://drfqmnxu83xf6" path="res://entities/enemy/enemy_shooter_base.tscn" id="1_wvqc7"]
-[ext_resource type="Script" uid="uid://dtbreejrde4op" path="res://entities/enemy/og/enemy_shooter_vehicle.gd" id="2_fw4r2"]
+[ext_resource type="Script" uid="uid://dtbreejrde4op" path="res://entities/enemy/enemy_shooter_vehicle.gd" id="2_fw4r2"]
 [ext_resource type="Resource" uid="uid://ce802ueb7raek" path="res://entities/enemy/og/info _helicopter.tres" id="3_wvqc7"]
 
 [sub_resource type="Gradient" id="Gradient_uqvgh"]
@@ -44,14 +44,14 @@ texture = SubResource("GradientTexture2D_wvqc7")
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_wvqc7")
 
-[node name="VBoxContainer" parent="UIAnchor" parent_id_path=PackedInt32Array(2101593919) index="0" unique_id=1790658355]
+[node name="Label" parent="UIAnchor" parent_id_path=PackedInt32Array(2101593919) index="0" unique_id=7845878]
+text = "helicopter"
+
+[node name="VBoxContainer" parent="UIAnchor" parent_id_path=PackedInt32Array(2101593919) index="1" unique_id=1790658355]
 offset_left = -21.0
 offset_top = 70.0
 offset_right = 19.0
 offset_bottom = 78.0
-
-[node name="Label" parent="UIAnchor/VBoxContainer" index="2" unique_id=7845878]
-text = "helicopter"
 
 [node name="Shooter" parent="." index="6" unique_id=1614296909]
 _muzzle_order = 1

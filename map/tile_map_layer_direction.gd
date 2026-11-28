@@ -2,7 +2,7 @@
 class_name TileMapLayer_Directions
 extends TileMapLayer
 
-static var _instance : TileMapLayer_Directions
+static var _instances : Dictionary[EnemyUnitInfo_reference.EnemySpawnTypes , TileMapLayer_Directions] = {}
 
 const ATLAS_TARGET : Vector2i = Vector2i(0,2)
 const DATA_LAYER_STOP = &'Stop'
@@ -41,6 +41,7 @@ const _VERTICAL_OFFSET_DIRECTIONS : Array[TileSet.CellNeighbor] = [
 			TileSet.CellNeighbor.CELL_NEIGHBOR_TOP_RIGHT_SIDE,
 	]
 
+@export var _unit_spawn_type := EnemyUnitInfo.EnemySpawnTypes.PERSON
 @export var view_debug := false: 
 	set(value):
 		view_debug = value
@@ -50,19 +51,28 @@ const _VERTICAL_OFFSET_DIRECTIONS : Array[TileSet.CellNeighbor] = [
 ## Cord : Distance 
 var _path_distances: Dictionary[Vector2i, float] = {}
 
-func _init() -> void:
-	_instance = self
-	tree_exiting.connect(_on_exiting_tree)
+func _init() -> void: tree_exiting.connect(_on_exiting_tree)
 
 func _ready() -> void:
 	#_calculate_distnaces_no_direction()
 	if Engine.is_editor_hint():
 		return
 	set_modulate(Color(Color.WHITE, .5))
+	if _instances.has(_unit_spawn_type): ## _unit_spawn_type available after _init
+		push_warning("TileMapLayer_Directions already has an instance for unit_spawn_type ", _unit_spawn_type)
+	_instances[_unit_spawn_type] = self
 
-func _on_exiting_tree() -> void: _instance = null
+func _on_exiting_tree() -> void: 
+	_instances.erase(_unit_spawn_type)
 
-static func get_intsance() -> TileMapLayer_Directions: return _instance
+static func get_intsance(unit_spawn_type: EnemyUnitInfo.EnemySpawnTypes) -> TileMapLayer_Directions: 
+	if has_intsance(unit_spawn_type):
+		return _instances.get(unit_spawn_type) 
+	## if ideal instance not found, will try and use person as default
+	return _instances.get(EnemyUnitInfo.EnemySpawnTypes.PERSON)
+
+static func has_intsance(unit_spawn_type: EnemyUnitInfo_reference.EnemySpawnTypes) -> bool: 
+	return _instances.has(unit_spawn_type)
 
 #region Distance from target
 
@@ -129,9 +139,9 @@ func get_offset() -> TileSet.TileOffsetAxis: return get_tile_set().get_tile_offs
 
 ## Given the position of a tower, what direction should it face to cover the most path.
 ## If the value is greater than TAU*2, then the value is random.
-static func get_facing_direction(pos_global: Vector2) -> float:
-	if get_intsance():
-		return get_intsance()._get_facing_direction(pos_global)
+static func get_facing_direction(pos_global: Vector2, unit_spawn_type := EnemyUnitInfo_reference.EnemySpawnTypes.VEHICLE_GROUND) -> float:
+	if has_intsance(unit_spawn_type):
+		return get_intsance(unit_spawn_type)._get_facing_direction(pos_global)
 	return randf_range(0.0, TAU) + TAU * 3
 
 func _get_facing_direction(pos_global: Vector2) -> float:
@@ -159,9 +169,9 @@ func _get_facing_direction(pos_global: Vector2) -> float:
 
 #region Leg Navigation
 
-static func update_leg(leg: NavigationLeg) -> void:
-	if get_intsance():
-		get_intsance()._update_leg(leg)
+static func update_leg(leg: NavigationLeg, unit_spawn_type:= EnemyUnitInfo_reference.EnemySpawnTypes.PERSON ) -> void:
+	if has_intsance(unit_spawn_type):
+		get_intsance(unit_spawn_type)._update_leg(leg)
 
 func _update_leg(leg: NavigationLeg) -> void:
 	var incoming_direction := invert_direction( leg.get_start_direction() )

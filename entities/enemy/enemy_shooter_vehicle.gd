@@ -1,4 +1,4 @@
-class_name EnemyShooterGroundVehicle extends EnemyShooter
+class_name EnemyShooterVehicle extends EnemyShooter
 
 func _die() -> void:
 	super._die()
