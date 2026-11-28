@@ -57,9 +57,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Spawner_2x2_og" type="Node2D" unique_id=1797158330 node_paths=PackedStringArray("spawn_points")]
+[node name="Spawner_2x2_og" type="Node2D" unique_id=1797158330]
 script = ExtResource("1_lgsdg")
-spawn_points = [NodePath("SpawnPoint_0")]
 
 [node name="Building" parent="." unique_id=831910580 instance=ExtResource("2_xlghl")]
 unique_name_in_owner = true
@@ -96,24 +95,25 @@ script = ExtResource("4_dx4bk")
 unit_types = Array[int]([100])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
-[node name="Spawn_NE" type="Node2D" parent="SpawnPoint_0" unique_id=100200813]
+[node name="Spawn_NE" type="Marker2D" parent="SpawnPoint_0" unique_id=950879506]
 unique_name_in_owner = true
 position = Vector2(52, -73)
 
-[node name="Spawn_NW" type="Node2D" parent="SpawnPoint_0" unique_id=971029430]
+[node name="Spawn_NW" type="Marker2D" parent="SpawnPoint_0" unique_id=1317215015]
 unique_name_in_owner = true
 position = Vector2(-49, -73)
 
-[node name="Spawn_SE" type="Node2D" parent="SpawnPoint_0" unique_id=588862786]
+[node name="Spawn_SE" type="Marker2D" parent="SpawnPoint_0" unique_id=160029722]
 unique_name_in_owner = true
 position = Vector2(50, 77)
 
-[node name="Spawn_SW" type="Node2D" parent="SpawnPoint_0" unique_id=194821967]
+[node name="Spawn_SW" type="Marker2D" parent="SpawnPoint_0" unique_id=135379989]
 unique_name_in_owner = true
 position = Vector2(-56, 72)
 
 [node name="FoundationPoints" type="Node2D" parent="." unique_id=725093312]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("5_33q0v")
 _foundation_type = 1
 metadata/_edit_lock_ = true

@@ -6,6 +6,17 @@ signal dialog_complete
 
 var _index := 0
 
+func force_complete() -> void:
+	var thing : DialogInfo
+	var limit := 100
+	while limit > 0:
+		limit -= 1
+		thing = get_dialog_info()
+		if thing:
+			print(thing.get_dialog())
+		else:
+			return
+
 func get_dialog_info() -> DialogInfo:
 	if _index >= _dialogs.size():
 		dialog_complete.emit()

@@ -3,7 +3,11 @@ extends Node2D
 # draw a line that follows the navigation provided by TileMapLayer_Directions
 
 @export var tile_nav : TileMapLayer_Directions
-@export var step_count := 3
+@export var step_count := 3 : 
+	set(value):
+		step_count = value
+		queue_redraw()
+
 var _navigation_helper : NavigationLeg
 
 func _ready() -> void:

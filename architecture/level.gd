@@ -46,7 +46,8 @@ func _trigger_dialog_group_index(index: int) -> bool:
 
 ## for calling dialog group that may not be in the standard array
 func _send_dialog_group(dialog_group: DialogGroup) -> void: 
-	DisplayDialog.set_dialog_group(dialog_group)
+	## defered call to not mess up signal timing when call fails
+	DisplayDialog.set_dialog_group.call_deferred(dialog_group)
 
 func _on_base_death() -> void:
 	LevelPopUps.request_popup(LevelPopUps.PopupTypes.LEVEL_LOSS)

@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://bm8a57xwws6gu" path="res://map/ground_logic_tileset_128.tres" id="10_81vn0"]
 [ext_resource type="Script" uid="uid://dddpnw3b40kmo" path="res://architecture/camera/camera_bounds.gd" id="11_36uud"]
 [ext_resource type="Resource" uid="uid://fyilmatoyruw" path="res://entities/player/broken_foundation/cost_rebuild_broken_foundation_og.tres" id="12_hb4kt"]
+[ext_resource type="Script" uid="uid://dry05cmbjj5we" path="res://testing/test_scripts/tile_direction_view.gd" id="14_dkrw5"]
 [ext_resource type="Script" uid="uid://r0ygm2bqav7d" path="res://entities/enemy/spawners/spawner.gd" id="15_atulc"]
 [ext_resource type="PackedScene" uid="uid://b4lsve7l6fu2p" path="res://entities/enemy/spawners/spawner_building_2x2_og.tscn" id="16_81vn0"]
 [ext_resource type="Script" uid="uid://cbrnrqxijffds" path="res://entities/enemy/spawners/spawn_point.gd" id="16_waqtc"]
@@ -91,7 +92,10 @@ position = Vector2(1349, 66)
 [node name="TowerFoundation_OG8" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="12" unique_id=1362200384 instance=ExtResource("17_aerbt")]
 position = Vector2(1464, 585)
 
-[node name="Spawner_0_1" type="Node2D" parent="SpawnManager" parent_id_path=PackedInt32Array(1550060747) index="0" unique_id=2098525372]
+[node name="SpawnManager" parent="." index="2" unique_id=1550060747]
+metadata/_edit_group_ = true
+
+[node name="Spawner_0_1" type="Node2D" parent="SpawnManager" index="0" unique_id=2098525372]
 script = ExtResource("15_atulc")
 _waves = Array[int]([0, 1])
 _pulse_per_wave = 1
@@ -108,7 +112,7 @@ script = ExtResource("16_waqtc")
 unit_types = Array[int]([100])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
-[node name="Spawner_2_3" type="Node2D" parent="SpawnManager" parent_id_path=PackedInt32Array(1550060747) index="1" unique_id=368389524]
+[node name="Spawner_2_3" type="Node2D" parent="SpawnManager" index="1" unique_id=368389524]
 script = ExtResource("15_atulc")
 _waves = Array[int]([2, 3])
 _pulse_per_wave = 1
@@ -127,10 +131,10 @@ script = ExtResource("16_waqtc")
 unit_types = Array[int]([100])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
-[node name="Spawner_2x2_og_4" parent="SpawnManager" parent_id_path=PackedInt32Array(1550060747) index="2" unique_id=1290637046 instance=ExtResource("16_81vn0")]
+[node name="Spawner_2x2_og_4" parent="SpawnManager" index="2" unique_id=1290637046 instance=ExtResource("16_81vn0")]
 position = Vector2(2377, -1016)
 _building_health = 250.0
-_waves = Array[int]([4])
+_waves = Array[int]([4, 0])
 _pulse_per_wave = -1
 _hard_spawn_cap = 50
 _spawn_speed = 0.5
@@ -146,6 +150,7 @@ metadata/_edit_lock_ = true
 
 [node name="CameraBinder" parent="." index="4" unique_id=1105577396]
 debug = false
+_free_roam = true
 bounds = Array[ExtResource("11_36uud")]([SubResource("Resource_fyums"), SubResource("Resource_n5q85"), SubResource("Resource_x5kss")])
 
 [node name="TileMapLayerDirection" type="TileMapLayer" parent="." index="5" unique_id=1646530546]
@@ -155,3 +160,31 @@ navigation_enabled = false
 script = ExtResource("18_81vn0")
 view_debug = true
 metadata/_edit_lock_ = true
+
+[node name="Debug" type="Node2D" parent="." index="6" unique_id=891378472]
+position = Vector2(2368, -933)
+metadata/_edit_lock_ = true
+
+[node name="DirectionPreview" type="Node2D" parent="Debug" index="0" unique_id=186732079 node_paths=PackedStringArray("tile_nav")]
+position = Vector2(-10, -102)
+script = ExtResource("14_dkrw5")
+tile_nav = NodePath("../../TileMapLayerDirection")
+step_count = 8
+
+[node name="DirectionPreview2" type="Node2D" parent="Debug" index="1" unique_id=1495968 node_paths=PackedStringArray("tile_nav")]
+position = Vector2(31, -101)
+script = ExtResource("14_dkrw5")
+tile_nav = NodePath("../../TileMapLayerDirection")
+step_count = 30
+
+[node name="DirectionPreview3" type="Node2D" parent="Debug" index="2" unique_id=1708797250 node_paths=PackedStringArray("tile_nav")]
+position = Vector2(-54, -9)
+script = ExtResource("14_dkrw5")
+tile_nav = NodePath("../../TileMapLayerDirection")
+step_count = 16
+
+[node name="DirectionPreview4" type="Node2D" parent="Debug" index="3" unique_id=2007002761 node_paths=PackedStringArray("tile_nav")]
+position = Vector2(61, -4)
+script = ExtResource("14_dkrw5")
+tile_nav = NodePath("../../TileMapLayerDirection")
+step_count = 33

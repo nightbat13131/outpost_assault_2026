@@ -4,7 +4,7 @@ class_name NavigationLeg extends Resource
 var _start_global_position := Vector2.ZERO
 var _start_direction := Utilities.DIRECTION_INIT
 var _stop_global_position := Vector2.ONE
-var _travel_direction : int
+var _travel_direction := Utilities.DIRECTION_UKNOWN
 
 func get_target_global_position() -> Vector2: return _stop_global_position
 

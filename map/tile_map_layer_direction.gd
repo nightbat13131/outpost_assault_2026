@@ -52,12 +52,15 @@ var _path_distances: Dictionary[Vector2i, float] = {}
 
 func _init() -> void:
 	_instance = self
+	tree_exiting.connect(_on_exiting_tree)
 
 func _ready() -> void:
 	#_calculate_distnaces_no_direction()
 	if Engine.is_editor_hint():
 		return
 	set_modulate(Color(Color.WHITE, .5))
+
+func _on_exiting_tree() -> void: _instance = null
 
 static func get_intsance() -> TileMapLayer_Directions: return _instance
 
