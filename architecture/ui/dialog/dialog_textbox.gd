@@ -2,7 +2,6 @@ class_name DialogTextBox extends RichTextLabel
 
 signal complete
 
-const SHOW_CHAR_SPEED := 50.0 # how many characters per second
 const WAIT_SCALE := .5
 
 var _is_waiting := false
@@ -20,14 +19,15 @@ func set_dialog(dialog: String) -> void:
 	set_visible_ratio(0.0) # set_visible_characters(0) was working, but stopped changing ratio for animation
 
 func _get_wait_time() -> float:
-	#TODO let dialog speed be a setting user can speed up or slow down
-	return WAIT_SCALE * SHOW_CHAR_SPEED /get_text().length()
+	return WAIT_SCALE * _get_show_character_speed() /get_text().length()
 
 func _get_char_speed_ratio() -> float:
-	#TODO let dialog speed be a setting user can speed up or slow down
 	if get_text().length() > 0:
-		return SHOW_CHAR_SPEED /get_text().length()
+		return _get_show_character_speed() /get_text().length()
 	return 0.0
+
+## how many characters per second
+func _get_show_character_speed() -> float: return Settings.get_show_character_speed()
 
 func _process(delta: float) -> void:
 	if get_visible_ratio() < 1.0:

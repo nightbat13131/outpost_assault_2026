@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b8xekqbva6ixd"]
 
 [ext_resource type="Script" uid="uid://c0wrdfpkfi7u1" path="res://testing/test_scripts/testing_damage_button.gd" id="1_n76ps"]
-[ext_resource type="Script" uid="uid://dkbdphlfllran" path="res://architecture/level.gd" id="1_wjsbk"]
+[ext_resource type="Script" uid="uid://dkbdphlfllran" path="res://architecture/level_structure/level.gd" id="1_wjsbk"]
 [ext_resource type="Resource" uid="uid://e62c62sf5nnd" path="res://testing/test_maps/level_test_5_0.tres" id="2_f2x0y"]
 [ext_resource type="Script" uid="uid://cs44sff07r8rk" path="res://testing/test_scripts/test_poison_zone.gd" id="2_gtrpk"]
 [ext_resource type="Script" uid="uid://bdly180i85831" path="res://testing/test_scripts/testing_kill_zone.gd" id="3_3t1yr"]
