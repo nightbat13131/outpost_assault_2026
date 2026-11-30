@@ -76,8 +76,7 @@ func trigger_bound_index(index: int) -> void:
 	if _fog_of_war:
 		_fog_of_war.apply_bounds(bounds[index])
 
-func _trigger_camera_sync() -> void:
-	camera.remote_move_to(DisplaySelected.get_ui_camera_pos())
+func _trigger_camera_sync() -> void: camera.remote_move_to(DisplaySelected.get_ui_camera_pos())
 
 static func has_instance() -> bool: return _instance != null
 

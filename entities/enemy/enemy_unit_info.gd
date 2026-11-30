@@ -1,4 +1,4 @@
-@icon("SkeletonPreview") # https://godotengine.github.io/editor-icons/
+#@icon("SkeletonPreview") # https://godotengine.github.io/editor-icons/
 class_name EnemyUnitInfo extends EnemyUnitInfo_reference
 ## TODO: upgrade from spawn tower to make numbers go up
 signal die

@@ -15,7 +15,7 @@ func apply_bounds(camera_bounds: CameraBounds) -> void:
 	size = camera_bounds.get_limit_rect().size
 
 func _draw() -> void:
-	var v_size := get_viewport_rect().size
+	var v_size := get_viewport_rect().size*50
 	var s_size := size
 	var n : float = v_size.y*-1
 	var s : float = v_size.y + s_size.y

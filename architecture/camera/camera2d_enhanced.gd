@@ -3,7 +3,7 @@ class_name Camera2DEnhanced extends Camera2D
 
 ## TODO add accecloration to hand movement
 ## TODO fix midle mouse button click drag
-## TODO Account for supper wide or supper tall screens in the camera zoom
+
 
 const ZOOM_SPEED := .05
 const TWEEN_DURATION := .5
@@ -76,7 +76,6 @@ func _process(delta: float) -> void:
 
 func set_bound(bound: CameraBounds) -> void:
 	_bounds = bound
-	#set_limits(bound.get_limit_rect())
 	_apply_bound(true)
 
 # Called on screen size change and when bound resource changes. 
@@ -123,10 +122,7 @@ func setup_subviewport() -> void:
 			_viewport.size_changed.connect(_on_viewport_size_changed)
 			_on_viewport_size_changed()
 
-#func get_subviewport() -> Viewport: 	return _viewport
-
-func _on_viewport_size_changed() -> void: 
-	_apply_bound()
+func _on_viewport_size_changed() -> void: _apply_bound()
 
 func _get_limits() -> Rect2: return _bounds.get_limit_rect()
 
@@ -156,8 +152,7 @@ func _on_zoom() -> void:
 	#		# player not also scrolling camera while changing zoom
 			_move_to(position)
 
-func _on_home() -> void:
-	
+func _on_home() -> void: 
 	var home := PlayerOutpost.get_instance()
 	if home:
 		remote_move_to(home.global_position)
@@ -174,7 +169,6 @@ func _set_is_drag_cursor(is_on) -> void:
 func _set_is_remote_moving(is_moving: bool) -> void: _is_remote_moving = is_moving
 
 func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void: 
-	# TODO tween
 	prints(next_position)
 	var tween = create_tween()
 	_set_is_remote_moving(true)
@@ -182,7 +176,7 @@ func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void
 	tween.tween_callback(_set_is_remote_moving.bind(false) )
 #	_move_to(position_)
 	if target_zoom != Vector2.ZERO:
-		# TODO include zoom_change
+		# TODO include zoom_change?
 		pass
 
 func _move_to(next_position_: Vector2) -> void:
@@ -192,13 +186,18 @@ func _move_to(next_position_: Vector2) -> void:
 		return
 	var screen_size := _get_viewport_size() / zoom.x
 	var _limit_size := _get_limits().size 
-	var internal_bounds = Rect2(_get_limits().position + screen_size * .5, _limit_size - screen_size) # y works GREAT
+	var camera_bounds = Rect2(_get_limits().position + screen_size * .5, _limit_size - screen_size) # y works GREAT
+	
 	if screen_size.x >= _limit_size.x:
-		internal_bounds.size.x = .010
-		internal_bounds.position.x = _get_limits().get_center().x
+		camera_bounds.position.x = _get_limits().get_center().x
+		camera_bounds.size.x = .010
+
 	if screen_size.y >= _limit_size.y:
-		internal_bounds.size.y = .010
-		internal_bounds.position.y = _get_limits().get_center().y
-	next_position_.y = clamp(next_position_.y, internal_bounds.position.y, internal_bounds.end.y)
-	next_position_.x = clamp(next_position_.x, internal_bounds.position.x, internal_bounds.end.x)
+		camera_bounds.position.y = _get_limits().get_center().y
+		camera_bounds.size.y = .010
+	
+	#if !camera_bounds.has_point(next_position_):
+	next_position_.y = clamp(next_position_.y, camera_bounds.position.y, camera_bounds.end.y)
+	next_position_.x = clamp(next_position_.x, camera_bounds.position.x, camera_bounds.end.x)
+	
 	position = next_position_
