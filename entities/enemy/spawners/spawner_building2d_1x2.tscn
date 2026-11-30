@@ -57,9 +57,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Spawner_1x2_" type="Node2D" unique_id=1797158330 node_paths=PackedStringArray("spawn_points")]
+[node name="Spawner_1x2_" type="Node2D" unique_id=1797158330]
 script = ExtResource("1_wqwim")
-spawn_points = [NodePath("SpawnPoint_0")]
 
 [node name="Building" parent="." unique_id=831910580 instance=ExtResource("11_3vbnf")]
 unique_name_in_owner = true
@@ -92,7 +91,6 @@ offset_bottom = 137.0
 unique_name_in_owner = true
 script = ExtResource("5_ilptg")
 unit_types = Array[int]([100])
-is_disabled = null
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
 [node name="FoundationPoints" type="Node2D" parent="." unique_id=725093312]

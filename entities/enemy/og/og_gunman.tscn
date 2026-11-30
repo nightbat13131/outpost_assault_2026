@@ -9,11 +9,11 @@ _enemy_info = ExtResource("2_0x1v8")
 [node name="Sprite2D" parent="." index="0" unique_id=1421716584]
 modulate = Color(0.70380783, 0.70380783, 0.70380783, 1)
 
-[node name="VBoxContainer" parent="UIAnchor" parent_id_path=PackedInt32Array(2101593919) index="0" unique_id=1790658355]
-offset_bottom = 38.0
-
-[node name="Label" parent="UIAnchor/VBoxContainer" index="2" unique_id=7845878]
+[node name="Label" parent="UIAnchor" parent_id_path=PackedInt32Array(2101593919) index="0" unique_id=7845878]
 text = "gunman"
+
+[node name="VBoxContainer" parent="UIAnchor" parent_id_path=PackedInt32Array(2101593919) index="1" unique_id=1790658355]
+offset_bottom = 38.0
 
 [node name="Shooter" parent="." index="6" unique_id=1614296909]
 _rotation_speed_deg_sec = 229

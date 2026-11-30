@@ -23,11 +23,11 @@ static var action_zoom : GUIDEAction = load("uid://bl4ky3gf6gcji")
 @export var debug_draw := false
 @export var _debug_freeroam := false
 var _is_drag_cursor := true : set = _set_is_drag_cursor
-var _limit_rect : Rect2
+#var _limit_rect : Rect2
 var _max_speed := 500.0
 var _velocity := Vector2.ZERO
 var _is_remote_moving := false : set = _set_is_remote_moving
-var _viewport : SubViewport: get = get_subviewport
+var _viewport : Viewport #: get = get_subviewport # SubViewport
 var _bounds : CameraBounds
 var _last_drag_direction : Vector2
 
@@ -76,34 +76,43 @@ func _process(delta: float) -> void:
 
 func set_bound(bound: CameraBounds) -> void:
 	_bounds = bound
-	set_limits(bound.get_limit_rect())
-	_apply_bound()
+	#set_limits(bound.get_limit_rect())
+	_apply_bound(true)
 
-func _apply_bound() -> void:
-	# zoom can't be calculated within Resource without Node reference
-	# Limit needs to be set before move to as limit restricts movement. 
+# Called on screen size change and when bound resource changes. 
+func _apply_bound(_do_move_camera := false) -> void:
 	if !_bounds: # nothing to apply
 		return
 	if !is_inside_tree():
 		await tree_entered
-	var screen : Vector2
-	if get_subviewport():
-		screen = get_subviewport().size
-	else: 
-		screen = get_viewport_rect().size
-	var limit_size =  _limit_rect.size #* .95
+	var screen_size : Vector2 = _get_viewport_size()
+	if Utilities.try_divide(screen_size.x, screen_size.y, 1.0) < 1.0: ## taller than wide
+		screen_size.y = screen_size.x
+	elif Utilities.try_divide(screen_size.x, screen_size.y, 1.0) > 2: ## super wide
+		screen_size.x = (screen_size.y * 2.0)
+	var limit_size =  _get_limits().size #* .95
 	var new_zoom = Vector2(
-		screen.x / limit_size.x,
-		screen.y / limit_size.y)
+		screen_size.x / limit_size.x,
+		screen_size.y / limit_size.y)
 	if new_zoom.x < new_zoom.y: 
 		set_min_zoom(new_zoom.y)
 	else:
 		set_min_zoom(new_zoom.x)
-	remote_move_to(_bounds.get_camera_starting_position())
+	if _do_move_camera:
+		remote_move_to(_bounds.get_camera_starting_position())
+	else:  ## triggers the camera position to correct with the new zoom
+		remote_move_to(position)
 	queue_redraw()
 
+func _get_viewport_size() -> Vector2:
+	if _viewport:
+		return _viewport.size
+	return get_viewport_rect().size
+
 func setup_subviewport() -> void: 
-	var new_viewport = GameLevelUI.request_subviewport()
+	var new_viewport : Viewport = GameLevelUI.request_subviewport()
+	if new_viewport == null: ## likely when debugging in engine
+		new_viewport = get_viewport()
 	if _viewport == new_viewport: # no change
 		return 
 	elif _viewport: # has a differnet viewport
@@ -114,11 +123,12 @@ func setup_subviewport() -> void:
 			_viewport.size_changed.connect(_on_viewport_size_changed)
 			_on_viewport_size_changed()
 
-func get_subviewport() -> SubViewport: return _viewport
+#func get_subviewport() -> Viewport: 	return _viewport
 
-func _on_viewport_size_changed() -> void: _apply_bound()
+func _on_viewport_size_changed() -> void: 
+	_apply_bound()
 
-func set_limits(rect: Rect2) -> void: _limit_rect = rect
+func _get_limits() -> Rect2: return _bounds.get_limit_rect()
 
 func set_min_zoom(value: float) -> void:
 	min_zoom = value
@@ -132,10 +142,14 @@ func get_speed() -> float: return _max_speed * (1/zoom.length())
 func _on_zoom() -> void:
 	var value = action_zoom.value_axis_1d
 	var new_zoom = get_zoom().x*(1 + ZOOM_SPEED*value)
+	## big number is looking close, little number is looking far away
+	#prints(new_zoom, max_zoom, min_zoom)
 	if _debug_freeroam:
 		set_zoom(Vector2(new_zoom, new_zoom))
+		# skip retriggering position 
 		return
 	new_zoom = clamp(new_zoom, min_zoom, max_zoom)
+	#prints(new_zoom, max_zoom, min_zoom)
 	set_zoom(Vector2(new_zoom, new_zoom))
 	if action_move_keys and action_move_drag: 
 		if !(action_move_keys.is_triggered() or action_move_drag.is_triggered()):
@@ -161,6 +175,7 @@ func _set_is_remote_moving(is_moving: bool) -> void: _is_remote_moving = is_movi
 
 func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void: 
 	# TODO tween
+	prints(next_position)
 	var tween = create_tween()
 	_set_is_remote_moving(true)
 	tween.tween_method(_move_to, position, next_position, TWEEN_DURATION)
@@ -171,17 +186,19 @@ func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void
 		pass
 
 func _move_to(next_position_: Vector2) -> void:
+	#prints(next_position_)
 	if _debug_freeroam:
 		position = next_position_
 		return
-	var screen_size := get_viewport_rect().size / zoom.x
-	var internal_bounds = Rect2(_limit_rect.position + screen_size * .5, _limit_rect.size - screen_size) # y works GREAT
-	if screen_size.x >= _limit_rect.size.x:
-		internal_bounds.size.x = 10
-		internal_bounds.position.x = _limit_rect.get_center().x
-	if screen_size.y >= _limit_rect.size.y:
-		internal_bounds.size.y = 10
-		internal_bounds.position.y = _limit_rect.get_center().y
+	var screen_size := _get_viewport_size() / zoom.x
+	var _limit_size := _get_limits().size 
+	var internal_bounds = Rect2(_get_limits().position + screen_size * .5, _limit_size - screen_size) # y works GREAT
+	if screen_size.x >= _limit_size.x:
+		internal_bounds.size.x = .010
+		internal_bounds.position.x = _get_limits().get_center().x
+	if screen_size.y >= _limit_size.y:
+		internal_bounds.size.y = .010
+		internal_bounds.position.y = _get_limits().get_center().y
 	next_position_.y = clamp(next_position_.y, internal_bounds.position.y, internal_bounds.end.y)
 	next_position_.x = clamp(next_position_.x, internal_bounds.position.x, internal_bounds.end.x)
 	position = next_position_

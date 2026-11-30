@@ -139,7 +139,8 @@ func _spawn_new_enemy(enemy_type: EnemyUnitInfo.EnemyTypes) -> void:
 	var next_enemy_instance: EnemyUnit = next_enemy_packed_scene.instantiate()
 	#var spawn_point : SpawnPoint = _get_spawn_point(EnemyUnitInfo.get_enemy_spawn_type(enemy_type)) 
 	#next_enemy_instance.set_position(spawn_point.get_target_location())
-	next_enemy_instance.set_position( _get_spawn_glob_location(EnemyUnitInfo.get_enemy_spawn_type(enemy_type)) ) # spawn_point.get_target_location())
+	#next_enemy_instance.set_position( _get_spawn_glob_location(EnemyUnitInfo.get_enemy_spawn_type(enemy_type)) ) # spawn_point.get_target_location())
+	next_enemy_instance.set_position( _get_spawn_glob_location( next_enemy_instance.get_spawn_type()) ) 
 	get_unit_container().add_child(next_enemy_instance)
 	# set_nav_target doesn't work if happening before child_add.
 	#next_enemy_instance.set_nav_target(spawn_point.get_next_point())

@@ -44,9 +44,8 @@ script = ExtResource("4_f5dm3")
 _debug = true
 metadata/_edit_lock_ = true
 
-[node name="SpawnerBuilding_People" parent="SpawnManager" unique_id=2112157350 node_paths=PackedStringArray("tilemap_directions") instance=ExtResource("9_ily7b")]
+[node name="SpawnerBuilding_People" parent="SpawnManager" unique_id=2112157350 instance=ExtResource("9_ily7b")]
 position = Vector2(1124, 449)
-tilemap_directions = NodePath("../../TileMapLayerDirection")
 _pulse_gap = 0.05
 _pulse_per_wave = -1
 _hard_spawn_cap = 1
@@ -56,10 +55,8 @@ spawn_types = Dictionary[int, int]({
 1: 1
 })
 
-[node name="Spawner_Veh_Grou" type="Node2D" parent="SpawnManager" unique_id=519372992 node_paths=PackedStringArray("spawn_points", "tilemap_directions")]
+[node name="Spawner_Veh_Grou" type="Node2D" parent="SpawnManager" unique_id=519372992]
 script = ExtResource("10_8g177")
-spawn_points = [NodePath("SpawnPoint")]
-tilemap_directions = NodePath("../../TileMapLayerDirection")
 _pulse_per_wave = -1
 _hard_spawn_cap = 1
 spawn_types = Dictionary[int, int]({
@@ -69,14 +66,13 @@ metadata/_custom_type_script = "uid://r0ygm2bqav7d"
 metadata/_edit_lock_ = true
 
 [node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner_Veh_Grou" unique_id=514450202]
-position = Vector2(296, 230)
+position = Vector2(310, 257)
 script = ExtResource("11_48muq")
 unit_types = Array[int]([200])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
-[node name="Spawner_Veh_Air" type="Node2D" parent="SpawnManager" unique_id=456583941 node_paths=PackedStringArray("tilemap_directions")]
+[node name="Spawner_Veh_Air" type="Node2D" parent="SpawnManager" unique_id=456583941]
 script = ExtResource("10_8g177")
-tilemap_directions = NodePath("../../TileMapLayerDirection")
 _pulse_per_wave = -1
 _hard_spawn_cap = 1
 spawn_types = Dictionary[int, int]({
@@ -85,7 +81,7 @@ spawn_types = Dictionary[int, int]({
 metadata/_custom_type_script = "uid://r0ygm2bqav7d"
 
 [node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner_Veh_Air" unique_id=1602803566]
-position = Vector2(1309, 630)
+position = Vector2(1457, 442)
 script = ExtResource("11_48muq")
 unit_types = Array[int]([300])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"

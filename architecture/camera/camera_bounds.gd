@@ -1,5 +1,6 @@
 @tool
 class_name CameraBounds extends Resource
+# zoom can't be calculated within Resource without Node reference
 
 const LINE_WIDTH = 10.0
 
@@ -35,5 +36,4 @@ func draw_bounds(node: Node2D, color: Color = Color.RED) -> void:
 	node.draw_line(camera_start + Vector2(1,1)*50, camera_start + Vector2(-1,-1)*50, color, LINE_WIDTH)
 	node.draw_line(camera_start + Vector2(1,-1)*50, camera_start + Vector2(-1,1)*50, color, LINE_WIDTH)
 
-func get_camera_starting_position() -> Vector2: 
-	return camera_start
+func get_camera_starting_position() -> Vector2: return camera_start
