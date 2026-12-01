@@ -3,6 +3,9 @@ class_name Utilities extends GDScript
 const COLOR_RADAR_PREVIEW = Color.BLACK
 const COLOR_RADAR_FILL = Color.DARK_ORCHID
 
+const COLOR_CAMERA_IRIS_0 = Color.DARK_SLATE_GRAY
+const COLOR_CAMERA_IRIS_1 = Color.DIM_GRAY
+
 const PIX_PER_METTER = 128
 
 const DIRECTION_STOP : int = -1

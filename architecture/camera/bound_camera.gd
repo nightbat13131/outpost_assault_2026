@@ -1,5 +1,5 @@
 @tool
-class_name Camera2DEnhanced extends Camera2D
+class_name BoundCamera extends Camera2D
 
 ## TODO add accecloration to hand movement
 ## TODO fix midle mouse button click drag
@@ -169,7 +169,7 @@ func _set_is_drag_cursor(is_on) -> void:
 func _set_is_remote_moving(is_moving: bool) -> void: _is_remote_moving = is_moving
 
 func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void: 
-	prints(next_position)
+	#prints(next_position)
 	var tween = create_tween()
 	_set_is_remote_moving(true)
 	tween.tween_method(_move_to, position, next_position, TWEEN_DURATION)

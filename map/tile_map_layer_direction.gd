@@ -139,7 +139,7 @@ func get_offset() -> TileSet.TileOffsetAxis: return get_tile_set().get_tile_offs
 
 ## Given the position of a tower, what direction should it face to cover the most path.
 ## If the value is greater than TAU*2, then the value is random.
-static func get_facing_direction(pos_global: Vector2, unit_spawn_type := EnemyUnitInfo_reference.EnemySpawnTypes.VEHICLE_GROUND) -> float:
+static func get_facing_direction(pos_global: Vector2, unit_spawn_type := EnemyUnitInfo.EnemySpawnTypes.PERSON) -> float:
 	if has_intsance(unit_spawn_type):
 		return get_intsance(unit_spawn_type)._get_facing_direction(pos_global)
 	return randf_range(0.0, TAU) + TAU * 3

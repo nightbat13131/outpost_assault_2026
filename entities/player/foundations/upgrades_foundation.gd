@@ -51,9 +51,7 @@ func attempt_upgrade_request(info: CostButonInfo_FoundationUpgrads) -> void:
 		_upgrade_levels[_upgrade_type] = get_upgrade_level(_upgrade_type) +1
 		changed.emit()
 
-func is_type_maxed(upgrade_type: UpgradeTypes) -> bool:
-	## TODO have the max upgrade level effected by outpost and global unlocks 
-	return get_upgrade_level(upgrade_type) >= _get_max_upgrade_level(upgrade_type)
+func is_type_maxed(upgrade_type: UpgradeTypes) -> bool: return get_upgrade_level(upgrade_type) >= _get_max_upgrade_level(upgrade_type)
 
 func get_upgrade_name(upgrade_type: UpgradeTypes) -> String: 
 	return _upgrade_type_displaynames.get(upgrade_type, "Upgrade name not found")

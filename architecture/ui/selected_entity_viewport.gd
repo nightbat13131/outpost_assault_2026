@@ -1,7 +1,7 @@
 class_name DisplaySelected_SubViewport extends SubViewport
 
 @export var world_source : SubViewport
-@onready var camera_2d: Camera2D = %Camera2D
+@onready var camera_2d: UICamera = %Camera2D
 
 func _ready() -> void:
 	_no_display() 
@@ -10,29 +10,20 @@ func _ready() -> void:
 		world_3d = world_source.world_3d
 
 func set_camera_focus(info: DisplayHelper) -> void:
-	if info.is_2d():
-		_set_camera_focus_2d(info.get_camera_position2d())
+	if info:
+		_set_camera_focus(info.get_camera_position2d())
 	else:
 		_no_display()
 
 func _no_display() -> void:
-	camera_2d.position = Vector2.ZERO
+	camera_2d.deactivat()
 	get_parent().hide()
 
-func _set_camera_focus_3d(cam_position: Vector3) -> void:
-	 ## TODO: camera shutter when changing locations
-	if cam_position == DisplayHelper.DEFAULT_POS_3D:
-		_no_display()
-	else: 
-		cam_position.y = 10 #camera_3d.position.y
-		get_parent().show()
-
-func _set_camera_focus_2d(cam_position: Vector2) -> void:
-	 ## TODO: camera shutter when changing locations
+func _set_camera_focus(cam_position: Vector2) -> void:
 	if cam_position == DisplayHelper.DEFAULT_POS_2D:
 		_no_display()
 	else: 
-		camera_2d.position = cam_position
+		camera_2d.move_to(cam_position)
 		get_parent().show()
 
 func get_camera_pos() -> Vector2: return camera_2d.position

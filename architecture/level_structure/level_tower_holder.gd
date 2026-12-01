@@ -19,7 +19,7 @@ static func has_instance() -> bool: return _instance != null
 static func get_instance() -> TowerHolder: return _instance
 
 func _on_child_selected(node: Node) -> void:
-	prints(node, "selected", tower_children.find(node))
+	#prints(node, "selected", tower_children.find(node))
 	_last_index = tower_children.find(node)
 
 func _on_child_entered_tree(node: Node) -> void:

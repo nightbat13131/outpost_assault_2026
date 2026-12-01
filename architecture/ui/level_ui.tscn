@@ -17,7 +17,9 @@
 [ext_resource type="Script" uid="uid://ceean4at1vaws" path="res://architecture/ui/display_tower_interface.gd" id="11_1cec3"]
 [ext_resource type="PackedScene" uid="uid://citf0bjrmxl7k" path="res://architecture/ui/gold_managment/cost_button.tscn" id="11_07nmt"]
 [ext_resource type="PackedScene" uid="uid://dk0ypfxlvysqw" path="res://architecture/ui/radar_direction_control.tscn" id="12_3m4xm"]
+[ext_resource type="Script" uid="uid://dusjrl7c7ky2g" path="res://architecture/ui/ui_camera.gd" id="12_o5i10"]
 [ext_resource type="Script" uid="uid://2war3dwy2fbe" path="res://architecture/ui/gold_managment/earn_button.gd" id="13_l1g1f"]
+[ext_resource type="Script" uid="uid://b7otmhivh1hqe" path="res://architecture/ui/camera_iris.gd" id="14_crale"]
 [ext_resource type="PackedScene" uid="uid://chx7ohyvhvlcq" path="res://architecture/ui/level_popups.tscn" id="17_mpbka"]
 [ext_resource type="Script" uid="uid://dffcxsl5eun65" path="res://architecture/popup_buttons.gd" id="17_vsohg"]
 
@@ -109,6 +111,7 @@ stretch = true
 [node name="LevelViewport" type="SubViewport" parent="FullScreen/CenterScreen/VBoxContainer/SubViewportContainer" unique_id=256052677]
 unique_name_in_owner = true
 handle_input_locally = false
+canvas_cull_mask = 4294967293
 size = Vector2i(1660, 1057)
 render_target_update_mode = 4
 script = ExtResource("2_vsohg")
@@ -248,11 +251,22 @@ world_source = NodePath("../../../../CenterScreen/VBoxContainer/SubViewportConta
 
 [node name="Camera2D" type="Camera2D" parent="FullScreen/LevelControls/DisplaySelected/SubViewportContainer/DisplaySelectedViewport" unique_id=793698142]
 unique_name_in_owner = true
+position = Vector2(116, 131)
 zoom = Vector2(0.75, 0.75)
+script = ExtResource("12_o5i10")
 
-[node name="RadarRadianControl" parent="FullScreen/LevelControls/DisplaySelected/SubViewportContainer" unique_id=712450730 instance=ExtResource("12_3m4xm")]
+[node name="Visibility2" type="CanvasGroup" parent="FullScreen/LevelControls/DisplaySelected/SubViewportContainer/DisplaySelectedViewport/Camera2D" unique_id=1459883825]
+visibility_layer = 2
+
+[node name="HideWhileTransitioning" type="Node2D" parent="FullScreen/LevelControls/DisplaySelected/SubViewportContainer/DisplaySelectedViewport/Camera2D/Visibility2" unique_id=529732086]
 unique_name_in_owner = true
-position = Vector2(130, 130)
+
+[node name="RadarRadianControl" parent="FullScreen/LevelControls/DisplaySelected/SubViewportContainer/DisplaySelectedViewport/Camera2D/Visibility2/HideWhileTransitioning" unique_id=712450730 instance=ExtResource("12_3m4xm")]
+unique_name_in_owner = true
+
+[node name="CameraIris" type="Node2D" parent="FullScreen/LevelControls/DisplaySelected/SubViewportContainer/DisplaySelectedViewport/Camera2D/Visibility2" unique_id=189493143]
+unique_name_in_owner = true
+script = ExtResource("14_crale")
 
 [node name="PurchaseInterface" type="VBoxContainer" parent="FullScreen/LevelControls/DisplaySelected" unique_id=1204477422]
 unique_name_in_owner = true

@@ -23,9 +23,7 @@ func _ready() -> void:
 	_repair_manager.set_broken_foundation(self)
 	_repair_manager.set_cost_info(_cost_info)
 
-func _post_ready() -> void:
-	
-	_update_buttons()
+func _post_ready() -> void: _update_buttons()
 
 func get_display_info() -> DisplayHelper: 
 	if _display_info == null:

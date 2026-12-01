@@ -77,7 +77,6 @@ static func earn_gold(profit: float, profit_type : ProfitType) -> void:
 		var bonus := 0.0
 		if [ProfitType.ENEMY_MOB_KILLED, ProfitType.ENEMY_BUILDING_DESTROYED].has(profit_type):
 			bonus = profit * PlayerOutpost.get_banking_bonus()
-		prints(profit, bonus)
 		get_instance()._gold += (profit + bonus)
 
 static func get_gold_spent() -> float:

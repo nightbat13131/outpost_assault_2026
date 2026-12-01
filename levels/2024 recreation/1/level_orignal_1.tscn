@@ -52,11 +52,11 @@ position = Vector2(-66, -65)
 _cost_info = ExtResource("12_hb4kt")
 
 [node name="BrokenFoundation2" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="1" unique_id=1978485684 instance=ExtResource("8_6d675")]
-position = Vector2(1737, 447)
+position = Vector2(1745, 423)
 _cost_info = ExtResource("12_hb4kt")
 
 [node name="BrokenFoundation3" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="2" unique_id=1954618198 instance=ExtResource("8_6d675")]
-position = Vector2(2109, -705)
+position = Vector2(2099, -674)
 _cost_info = ExtResource("12_hb4kt")
 
 [node name="BrokenFoundation5" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="3" unique_id=1562518689 instance=ExtResource("8_6d675")]
@@ -64,32 +64,32 @@ position = Vector2(2629, -705)
 _cost_info = ExtResource("12_hb4kt")
 
 [node name="BrokenFoundation4" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="4" unique_id=350200195 instance=ExtResource("8_6d675")]
-position = Vector2(1974, -963)
+position = Vector2(1952, -966)
 _cost_info = ExtResource("12_hb4kt")
 
 [node name="TowerFoundation_OG1" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="5" unique_id=61454238 instance=ExtResource("17_aerbt")]
-position = Vector2(184, -198)
+position = Vector2(169, -227)
 
 [node name="TowerFoundation_OG2" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="6" unique_id=99956400 instance=ExtResource("17_aerbt")]
-position = Vector2(451, -322)
+position = Vector2(458, -348)
 
 [node name="TowerFoundation_OG3" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="7" unique_id=1733687986 instance=ExtResource("17_aerbt")]
-position = Vector2(845, -327)
+position = Vector2(842, -349)
 
 [node name="TowerFoundation_OG4" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="8" unique_id=1638650725 instance=ExtResource("17_aerbt")]
-position = Vector2(578, -60)
+position = Vector2(592, -41)
 
 [node name="TowerFoundation_OG5" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="9" unique_id=1253469940 instance=ExtResource("17_aerbt")]
-position = Vector2(959, -63)
+position = Vector2(927, -32)
 
 [node name="TowerFoundation_OG6" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="10" unique_id=1586271971 instance=ExtResource("17_aerbt")]
-position = Vector2(1215, 312)
+position = Vector2(1204, 357)
 
 [node name="TowerFoundation_OG7" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="11" unique_id=410431296 instance=ExtResource("17_aerbt")]
-position = Vector2(1349, 66)
+position = Vector2(1375, 31)
 
 [node name="TowerFoundation_OG8" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="12" unique_id=1362200384 instance=ExtResource("17_aerbt")]
-position = Vector2(1464, 585)
+position = Vector2(1459, 605)
 
 [node name="SpawnManager" parent="." index="2" unique_id=1550060747]
 metadata/_edit_group_ = true
@@ -106,7 +106,7 @@ spawn_types = Dictionary[int, int]({
 metadata/_custom_type_script = "uid://r0ygm2bqav7d"
 
 [node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner_0_1" index="0" unique_id=1553447380]
-position = Vector2(1599, 470)
+position = Vector2(1600, 576)
 script = ExtResource("16_waqtc")
 unit_types = Array[int]([100])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
@@ -125,13 +125,13 @@ metadata/_custom_type_script = "uid://r0ygm2bqav7d"
 metadata/_edit_lock_ = true
 
 [node name="SpawnPoint_People" type="Node2D" parent="SpawnManager/Spawner_2_3" index="0" unique_id=448674188]
-position = Vector2(2122, 692)
+position = Vector2(2113, 706)
 script = ExtResource("16_waqtc")
 unit_types = Array[int]([100])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
 [node name="Spawner_2x2_og_4" parent="SpawnManager" index="2" unique_id=1290637046 instance=ExtResource("16_81vn0")]
-position = Vector2(2377, -1016)
+position = Vector2(2435, -1017)
 _building_health = 250.0
 _waves = Array[int]([4, 0])
 _pulse_per_wave = -1
@@ -152,7 +152,7 @@ debug = false
 bounds = Array[ExtResource("11_36uud")]([SubResource("Resource_fyums"), SubResource("Resource_n5q85"), SubResource("Resource_x5kss")])
 
 [node name="TileMapLayerDirection" type="TileMapLayer" parent="." index="5" unique_id=1646530546]
-tile_map_data = PackedByteArray("AAARAPj/AQADAAIAAAAHAP7/AQADAAAAAAAAAAEAAQAAAAIAAAASAPj/AQADAAMAAAATAPj/AQACAAIAAAATAPn/AQABAAAAAAAQAPj/AQABAAAAAAAUAPj/AQABAAAAAAAUAPn/AQADAAAAAAAQAPn/AQACAAAAAAARAPn/AQACAAIAAAASAPr/AQACAAIAAAATAPv/AQACAAIAAAAUAPz/AQACAAIAAAAVAP3/AQACAAIAAAARAPr/AQACAAAAAAASAPv/AQACAAAAAAATAPz/AQACAAAAAAAUAP3/AQACAAAAAAASAPn/AQABAAAAAAATAPr/AQABAAAAAAAUAPv/AQABAAAAAAAVAPz/AQABAAAAAAAWAP3/AQABAAAAAAAWAAEAAQADAAAAAAAVAAIAAQADAAAAAAAUAAQAAQADAAAAAAASAAUAAQADAAAAAAASAAQAAQABAAAAAAATAAMAAQABAAAAAAAUAAEAAQABAAAAAAATAAQAAQADAAAAAAAVAP//AQABAAAAAAAWAP//AQADAAIAAAAVAP7/AQAAAAMAAAAWAP7/AQAAAAMAAAAVAAAAAQAAAAMAAAAWAAAAAQAAAAMAAAAVAAEAAQADAAIAAAAUAAMAAQADAAIAAAAUAAIAAQABAAAAAAARAAUAAQADAAAAAAAQAAUAAQADAAAAAAAPAAUAAQADAAAAAAAOAAUAAQADAAEAAAANAAQAAQADAAAAAAAKAAIAAQAAAAAAAAAKAAEAAQADAAAAAAAJAAAAAQADAAEAAAAIAP//AQAAAAAAAAAOAAQAAQADAAAAAAAMAAMAAQADAAAAAAALAAIAAQADAAAAAAAKAAAAAQADAAAAAAAJAP//AQADAAAAAAAIAP7/AQADAAAAAAAGAP7/AQADAAAAAAAFAP7/AQADAAAAAAAEAP7/AQADAAAAAAADAP//AQADAAAAAAACAAAAAQADAAAAAAABAAEAAQADAAAAAAANAAUAAQAAAAAAAAAMAAQAAQAAAAAAAAALAAMAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAAAAQAAAAAAAAASAPf/AQADAAMAAAATAPf/AQACAAAAAAARAPf/AQADAAAAAAAQAPf/AQABAAAAAAAUAPf/AQABAAAAAAACAP7/AQABAAAAAAAAAP//AQABAAAAAAAAAAAAAQABAAAAAAABAAAAAQADAAIAAAABAP//AQADAAIAAAACAP//AQAKAAMAAAADAP7/AQADAAIAAAA=")
+tile_map_data = PackedByteArray("AAARAPj/AQADAAIAAAAHAP7/AQADAAAAAAAAAAEAAQAAAAIAAAASAPj/AQADAAIAAAATAPj/AQACAAIAAAATAPn/AQABAAAAAAAQAPj/AQABAAAAAAAUAPj/AQALAAEAAAAUAPn/AQADAAAAAAAQAPn/AQACAAAAAAARAPn/AQACAAIAAAASAPr/AQACAAIAAAATAPv/AQACAAIAAAAUAPz/AQACAAIAAAAVAP3/AQACAAIAAAARAPr/AQACAAAAAAASAPv/AQACAAAAAAATAPz/AQACAAAAAAAUAP3/AQACAAAAAAASAPn/AQABAAAAAAATAPr/AQABAAAAAAAUAPv/AQABAAAAAAAVAPz/AQABAAAAAAAWAP3/AQABAAAAAAAWAAEAAQADAAAAAAAVAAIAAQADAAAAAAAUAAQAAQADAAAAAAASAAUAAQADAAAAAAASAAQAAQABAAAAAAATAAMAAQABAAAAAAAUAAEAAQABAAAAAAATAAQAAQADAAAAAAAVAP//AQABAAAAAAAWAP//AQADAAIAAAAVAP7/AQAAAAMAAAAWAP7/AQAAAAMAAAAVAAAAAQAAAAMAAAAWAAAAAQAAAAMAAAAVAAEAAQADAAIAAAAUAAMAAQADAAIAAAAUAAIAAQABAAAAAAARAAUAAQADAAAAAAAQAAUAAQADAAAAAAAPAAUAAQADAAAAAAAOAAUAAQADAAEAAAANAAQAAQADAAAAAAAKAAIAAQAAAAAAAAAKAAEAAQADAAAAAAAJAAAAAQADAAEAAAAIAP//AQAAAAAAAAAOAAQAAQADAAAAAAAMAAMAAQADAAAAAAALAAIAAQADAAAAAAAKAAAAAQADAAAAAAAJAP//AQADAAAAAAAIAP7/AQADAAAAAAAGAP7/AQADAAAAAAAFAP7/AQADAAAAAAAEAP7/AQADAAAAAAADAP//AQADAAAAAAACAAAAAQADAAAAAAABAAEAAQADAAAAAAANAAUAAQAAAAAAAAAMAAQAAQAAAAAAAAALAAMAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAAAAQAAAAAAAAASAPf/AQADAAAAAAATAPf/AQACAAAAAAARAPf/AQADAAAAAAAQAPf/AQABAAAAAAAUAPf/AQALAAEAAAACAP7/AQABAAAAAAAAAP//AQABAAAAAAAAAAAAAQABAAAAAAABAAAAAQADAAIAAAABAP//AQADAAIAAAACAP//AQAKAAMAAAADAP7/AQADAAIAAAAVAPn/AQADAAAAAAAVAPf/AQABAAAAAAAVAPj/AQABAAAAAAA=")
 tile_set = ExtResource("17_hb4kt")
 navigation_enabled = false
 script = ExtResource("18_81vn0")

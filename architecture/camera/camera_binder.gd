@@ -20,7 +20,7 @@ var bound_index := 0
 @warning_ignore("unused_private_class_variable")
 @export_tool_button("Refresh", "CanvasLayer") var _redraw_press = _refresh_preview
 
-@export var camera : Camera2DEnhanced
+@export var camera : BoundCamera
 
 static var _instance : CameraBinder
 

@@ -6,36 +6,34 @@ signal process_update
 signal unselected
 
 const DEFAULT_POS_2D = Vector2.INF
-const DEFAULT_POS_3D = Vector3.INF
+#const DEFAULT_POS_3D = Vector3.INF
 
 var _parent : Object
 var _display_name : String = DEFAULT_NAME
 var _health_info: HealthInfo
 var _reload_info : ReloadInfo: set = set_reload_info, get = get_reload_info
-var _position2D : Vector2 = DEFAULT_POS_2D
-var _position3D : Vector3 = DEFAULT_POS_3D
+#var _position2D : Vector2 = DEFAULT_POS_2D
+#var _position3D : Vector3 = DEFAULT_POS_3D
 var _purchaser_0 : PurchaseManager
 var _purchaser_1 : PurchaseManager
 var _tower :Tower
 
-
-#func is_3d() -> bool: return _position3D != DisplayHelper.DEFAULT_POS_3D
-
-func is_2d() -> bool: return _position2D != DisplayHelper.DEFAULT_POS_2D
+#func is_2d() -> bool: return _position2D != DisplayHelper.DEFAULT_POS_2D
 
 func _init(parent: Object, health_info: HealthInfo, purchaser_0: PurchaseManager, purchaser_1: PurchaseManager, display_name: String = DEFAULT_NAME) -> void:
 	_parent = parent
 	_health_info = health_info
 	_display_name = display_name
 	if _parent:
+		#_position2D = _parent.get_global_position()
 		if _display_name == DEFAULT_NAME:
-				_display_name = _parent.name
-		if _parent is Node2D:
-			_position2D = _parent.get_global_position()
-			_position3D = DisplayHelper.DEFAULT_POS_3D
-		elif _parent is Node3D:
-			_position2D = DisplayHelper.DEFAULT_POS_2D
-			_position3D = _parent.get_global_position()
+			_display_name = _parent.name
+		#if _parent is Node2D:
+				
+			#_position3D = DisplayHelper.DEFAULT_POS_3D
+		#elif _parent is Node3D:
+			#_position2D = DisplayHelper.DEFAULT_POS_2D
+			#_position3D = _parent.get_global_position()
 	_purchaser_0 = purchaser_0
 	_purchaser_1 = purchaser_1
 
@@ -69,7 +67,6 @@ func set_purchaser(purchaser: PurchaseManager, index: int) -> void:
 		_:
 			push_error("DisplayHelper.set_purchaser was sent out of bounds index ", index, " for ", purchaser )
 
-
 # So that foundations can swap out towers
 func set_tower(tower: Tower) -> void:
 	_tower = tower
@@ -86,8 +83,12 @@ func get_health_info() -> HealthInfo:
 		return _tower.get_health_info()
 	return _health_info
 
-func get_camera_position2d() -> Vector2: return _position2D
-func get_camera_position3d() -> Vector3: return _position3D
+func get_camera_position2d() -> Vector2: 
+	if _parent:
+		return _parent.get_global_position()
+	return DEFAULT_POS_2D
+	
+#func get_camera_position3d() -> Vector3: return _position3D
 
 func get_reload_info() -> ReloadInfo: return _reload_info
 
