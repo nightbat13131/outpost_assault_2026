@@ -37,7 +37,7 @@ func _set_time_remaining(value: float) -> void:
 		_time_remaining = value
 		if _time_remaining <= 0.0:
 			timeout.emit()
-			if _is_repeating:
+			if _is_repeating: # overlap counts towards next time segment which will be more acurate in the long term.
 				_time_remaining = (_wait_time - _time_remaining)
 			else:
 				_is_running = false

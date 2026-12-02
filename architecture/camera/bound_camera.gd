@@ -169,12 +169,10 @@ func _set_is_drag_cursor(is_on) -> void:
 func _set_is_remote_moving(is_moving: bool) -> void: _is_remote_moving = is_moving
 
 func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void: 
-	#prints(next_position)
 	var tween = create_tween()
 	_set_is_remote_moving(true)
 	tween.tween_method(_move_to, position, next_position, TWEEN_DURATION)
 	tween.tween_callback(_set_is_remote_moving.bind(false) )
-#	_move_to(position_)
 	if target_zoom != Vector2.ZERO:
 		# TODO include zoom_change?
 		pass

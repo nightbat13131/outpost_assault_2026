@@ -16,8 +16,6 @@ func _ready() -> void:
 
 func is_closed() -> bool: return _openness <= 0.0
 
-#func is_open() -> bool: return _closedness < 1.0
-
 func close(instant := false) -> void:
 	if instant:
 		_set_openness.call_deferred(0.0)
@@ -59,8 +57,6 @@ func _draw() -> void:
 				],
 			[colors[index%colors.size()]]
 		)
-		
-	#draw_circle(Vector2.ZERO, _size.x * _closedness, Color.BLACK)
 
 func get_hex(radius: float, slices := 6, extra: bool = false) -> Array:
 	var points = []
