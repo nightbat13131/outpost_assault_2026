@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://doajl76fbwfgc"]
+
+[ext_resource type="Script" uid="uid://dlteec5f3b58a" path="res://testing/test_scripts/lightning_strike.gd" id="1_gq4tc"]
+
+[sub_resource type="Curve" id="Curve_86tsd"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49014083, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="draw_lighting_test" type="Node2D" unique_id=1468379127 node_paths=PackedStringArray("_line")]
+script = ExtResource("1_gq4tc")
+_line = NodePath("Line2D")
+_segments = 3
+_distance = 128.0
+_angle = -25.0
+_arch = 36.8
+
+[node name="Line2D" type="Line2D" parent="." unique_id=558150295]
+points = PackedVector2Array(0, 0, 47.34936, -7.8764286, 30.109135, -22.073008, 86.31897, -23.819029, 70.81647, -37.013992, 116.00739, -54.09514)
+width = 5.0
+width_curve = SubResource("Curve_86tsd")
+sharp_limit = 100.0

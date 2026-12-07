@@ -126,6 +126,9 @@ func _on_victory() -> void:
 		await victory_dialog.dialog_complete
 	LevelPopUps.request_popup(LevelPopUps.PopupTypes.LEVEL_WIN)
 
+func request_close() -> void:
+	queue_free()
+
 static func get_instance() -> Level: return _instance
 
 static func has_instance() -> bool: return _instance != null

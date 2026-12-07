@@ -1,6 +1,6 @@
 class_name LevelViewport extends SubViewport
 
-enum Modes {NA = 0, _2D = 2, _3D = 3 }
+#enum Modes {NA = 0, _2D = 2, _3D = 3 }
 
 var _sub_viewport_container: SubViewportContainer
 
@@ -28,15 +28,15 @@ func add_level(level: Level) -> void:
 			#push_warning(level_info.get_level_name(), " does not have a levelviewport_mode configured.")
 
 func deactivate() -> void:
-	## TODO going to have to remove Level in smarter way?
 	for old in get_children():
-		old.queue_free()
-
+		if old is Level:
+			old.request_close()
+		else:
+			push_warning("LevelViewport has a non-level child ", old)
 
 func configure_for_3d() -> void:
 	set_physics_object_picking(true) # mouse recognized with 3d area & body, but scrolling and other mouse clicks don't get picked up by GUIDE. 
 	#_sub_viewport_container.set_mouse_target(false) # ??
-	pass
 
 func configure_for_2d() -> void:
 	## middle mouse button pressed not being detected? 
@@ -45,7 +45,6 @@ func configure_for_2d() -> void:
 	# _sub_viewport_container.set_mouse_filter(Control.MOUSE_FILTER_STOP) ## scrolling works, 2d buttons work, no middle mouse button, no mouse movement
 	#_sub_viewport_container.set_mouse_target(true) ## matches on old configs
 	set_physics_object_picking(false) # otherwise mouse scrolling not recognized in viewport
-	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	## overcomes the viewport seemily blocking mouse movement problems I was having for 3D and suddnely 2D..

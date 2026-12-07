@@ -1,7 +1,5 @@
 class_name UICamera extends Camera2D
-## I can't put the shutter here because drawing here draws in the real world, not just the UI view of it... unless I look into camera level things. 
 
-## TODO: camera shutter when changing locations
 @onready var camera_iris: CameraIris = %CameraIris
 @onready var hide_while_transitioning: Node2D = %HideWhileTransitioning
 

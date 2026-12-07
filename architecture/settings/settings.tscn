@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cy3vgk05i5urg"]
+
+[ext_resource type="Script" uid="uid://doudm4lpj5ye6" path="res://architecture/settings/settings.gd" id="1_8nmp5"]
+[ext_resource type="Script" uid="uid://bijlonlvusuow" path="res://testing/test_scripts/debuging_settings.gd" id="2_8rmc1"]
+
+[node name="Settings" type="Control" unique_id=2059613835 node_paths=PackedStringArray("text_speed")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8nmp5")
+text_speed = NodePath("VBoxContainer_text_speed/TextSpeed")
+
+[node name="VBoxContainer_text_speed" type="VBoxContainer" parent="." unique_id=727897586]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 62.0
+
+[node name="Label" type="Label" parent="VBoxContainer_text_speed" unique_id=40799349]
+layout_mode = 2
+text = "Text Speed"
+
+[node name="TextSpeed" type="HSlider" parent="VBoxContainer_text_speed" unique_id=1170081499]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 5.0
+step = 5.0
+value = 40.0
+tick_count = 10
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer_text_speed" unique_id=1767644034]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer_text_speed/HBoxContainer" unique_id=330928089]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slow"
+
+[node name="Label2" type="Label" parent="VBoxContainer_text_speed/HBoxContainer" unique_id=389507921]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Fast"
+horizontal_alignment = 2
+
+[node name="Debug" type="VBoxContainer" parent="." unique_id=1761503419 node_paths=PackedStringArray("settings", "debug_textspeed", "debug_save", "debug_load")]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 13.0
+offset_right = 375.0
+offset_bottom = 53.0
+script = ExtResource("2_8rmc1")
+load_text = "{\"settings\":{\"text_chatacter_speed\":15.0}}"
+settings = NodePath("..")
+debug_textspeed = NodePath("debug_textspeed")
+debug_save = NodePath("debug_save")
+debug_load = NodePath("debug_load")
+
+[node name="debug_textspeed" type="Button" parent="Debug" unique_id=133603764]
+unique_name_in_owner = true
+layout_mode = 2
+text = "textSpeed"
+
+[node name="debug_save" type="Button" parent="Debug" unique_id=2009617462]
+unique_name_in_owner = true
+layout_mode = 2
+text = "save1"
+
+[node name="debug_load" type="Button" parent="Debug" unique_id=659440794]
+unique_name_in_owner = true
+layout_mode = 2
+text = "load"
