@@ -1,4 +1,5 @@
 class_name CursorSetter extends Node
+## Autoload
 
 @export var _cursors : Array[CustomCursor]
 

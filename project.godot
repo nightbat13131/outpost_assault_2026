@@ -28,6 +28,7 @@ buses/default_bus_layout="uid://bd8uaahcmppqa"
 
 GUIDE="*uid://p2jwrgjcbexr"
 CursorSetter="uid://b3ibs17oja4b8"
+SaveManager="*uid://db40e4s1x473e"
 
 [debug_draw_3d]
 

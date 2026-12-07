@@ -1,21 +1,7 @@
+@abstract
 class_name SaveSlot extends Resource
 
-const SECTION_SETTINGS = &"settings"
-
-const SETTING_TEXT_CHARACTER_SPEED = &"text_chatacter_speed"
-
 var _save_data : Dictionary = {}
-
-func get_text_character_speed() -> float: 
-	if _save_data.has(SECTION_SETTINGS):
-		if _save_data[SECTION_SETTINGS].has(SETTING_TEXT_CHARACTER_SPEED):
-			return _save_data[SECTION_SETTINGS][SETTING_TEXT_CHARACTER_SPEED]
-	return 50.0
-
-func set_text_character_speed(value: float) -> void:
-	if !_save_data.has(SECTION_SETTINGS):
-		_save_data.set(SECTION_SETTINGS, {})
-	_save_data[SECTION_SETTINGS].set(SETTING_TEXT_CHARACTER_SPEED, value )
 
 func to_save_string() -> String: return JSON.stringify(to_dict())
 

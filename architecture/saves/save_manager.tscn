@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://db40e4s1x473e"]
+
+[ext_resource type="Script" uid="uid://duy0d2xw2lfee" path="res://architecture/saves/save_manager.gd" id="1_c1g31"]
+
+[node name="Save_Manager" type="Node" unique_id=1144299587]
+script = ExtResource("1_c1g31")
