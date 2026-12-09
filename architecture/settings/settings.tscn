@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://doudm4lpj5ye6" path="res://architecture/settings/settings.gd" id="1_8nmp5"]
 [ext_resource type="Script" uid="uid://bijlonlvusuow" path="res://testing/test_scripts/debuging_settings.gd" id="2_8rmc1"]
 
-[node name="Settings" type="Control" unique_id=2059613835 node_paths=PackedStringArray("text_speed")]
+[node name="Settings" type="Control" unique_id=2059613835 node_paths=PackedStringArray("text_speed", "auto_advance_text")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8nmp5")
 text_speed = NodePath("VBoxContainer_text_speed/TextSpeed")
+auto_advance_text = NodePath("VBoxContainer_text_speed/HBoxContainer2/auto_advance_text")
 
 [node name="VBoxContainer_text_speed" type="VBoxContainer" parent="." unique_id=727897586]
 layout_mode = 0
@@ -42,9 +43,21 @@ text = "Slow"
 
 [node name="Label2" type="Label" parent="VBoxContainer_text_speed/HBoxContainer" unique_id=389507921]
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 3
 text = "Fast"
 horizontal_alignment = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer_text_speed" unique_id=867031968]
+layout_mode = 2
+
+[node name="auto_advance_text" type="CheckBox" parent="VBoxContainer_text_speed/HBoxContainer2" unique_id=1854814220]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer_text_speed/HBoxContainer2" unique_id=1072317122]
+layout_mode = 2
+text = "Auto Advance Text"
 
 [node name="Debug" type="VBoxContainer" parent="." unique_id=1761503419 node_paths=PackedStringArray("settings", "debug_textspeed", "debug_save", "debug_load")]
 layout_mode = 0

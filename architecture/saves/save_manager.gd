@@ -13,7 +13,6 @@ func _ready() -> void:
 
 func _load_progress() -> void: pass
 
-
 func _load_settings() -> void:
 	_current_save_settings = SaveSlotSettings.new()
 	if FileAccess.file_exists(FILE_PATH_SETTINGS):
