@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://ddqv7v6chewas" path="res://architecture/level_structure/level_tower_holder.gd" id="18_snibe"]
 [ext_resource type="PackedScene" uid="uid://crf0po16hl0dv" path="res://entities/player/foundations/2d/tower_foundation.tscn" id="19_b622f"]
 [ext_resource type="PackedScene" uid="uid://cpfajst60unk2" path="res://entities/player/foundations/2d/tower_foundation_og.tscn" id="20_cii4f"]
-[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation.tscn" id="21_un7u5"]
+[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation_base.tscn" id="21_un7u5"]
 [ext_resource type="PackedScene" uid="uid://dnjfh8iuvd8x5" path="res://entities/player/player_outpost/player_outpost.tscn" id="22_cii4f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oisr6"]

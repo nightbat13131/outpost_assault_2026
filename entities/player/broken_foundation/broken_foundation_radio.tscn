@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cgphjywrltmjo"]
+
+[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation_base.tscn" id="1_b1vta"]
+[ext_resource type="Script" uid="uid://cy1b5h26iijwn" path="res://entities/player/broken_foundation/broken_foundation_cost_info.gd" id="2_7tel0"]
+
+[sub_resource type="Gradient" id="Gradient_f52bm"]
+offsets = PackedFloat32Array(0, 0.5714286, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.4392157, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sfvfy"]
+gradient = SubResource("Gradient_f52bm")
+width = 24
+height = 24
+fill_from = Vector2(0.25, 0.25)
+fill_to = Vector2(0.8, 0.8)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qqj28"]
+gradient = SubResource("Gradient_f52bm")
+width = 24
+height = 24
+fill_from = Vector2(0.25, 0.25)
+fill_to = Vector2(0.8, 0.8)
+
+[sub_resource type="Resource" id="Resource_uhob4"]
+script = ExtResource("2_7tel0")
+_foundation_type = 2
+primary_icon_post = SubResource("GradientTexture2D_qqj28")
+primary_icon = SubResource("GradientTexture2D_sfvfy")
+metadata/_custom_type_script = "uid://cy1b5h26iijwn"
+
+[node name="BrokenFoundation_Radio" unique_id=276192178 instance=ExtResource("1_b1vta")]
+_cost_info = SubResource("Resource_uhob4")
+
+[node name="Sprite2D" parent="." index="2" unique_id=400182285]
+rotation = -0.07407081
+
+[node name="Label" parent="." index="4" unique_id=1118916307]
+text = "Radio"

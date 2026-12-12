@@ -129,3 +129,10 @@ _hide_when_empty = true
 [node name="ClipReloadUI" parent="VBoxContainer" unique_id=289010527 instance=ExtResource("16_jyept")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=919902937]
+offset_left = 24.0
+offset_top = -66.0
+offset_right = 64.0
+offset_bottom = -43.0
+text = "Base"

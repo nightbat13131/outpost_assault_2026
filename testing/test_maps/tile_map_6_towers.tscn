@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://u8siqr8gpo30" path="res://architecture/camera/camera_bundle.tscn" id="14_u04pn"]
 [ext_resource type="Script" uid="uid://dddpnw3b40kmo" path="res://architecture/camera/camera_bounds.gd" id="15_fm1tj"]
 [ext_resource type="Script" uid="uid://ddqv7v6chewas" path="res://architecture/level_structure/level_tower_holder.gd" id="16_rbkjb"]
-[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation.tscn" id="17_rfiec"]
+[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation_base.tscn" id="17_rfiec"]
 [ext_resource type="PackedScene" uid="uid://crf0po16hl0dv" path="res://entities/player/foundations/2d/tower_foundation.tscn" id="18_lgomy"]
 [ext_resource type="Script" uid="uid://mlap6q5cc1d1" path="res://entities/player/foundations/upgrades_foundation.gd" id="19_cen4m"]
 [ext_resource type="Resource" uid="uid://fyilmatoyruw" path="res://entities/player/broken_foundation/cost_rebuild_broken_foundation_og.tres" id="20_c8ieg"]
@@ -57,29 +57,14 @@ metadata/_custom_type_script = "uid://dddpnw3b40kmo"
 
 [sub_resource type="Resource" id="Resource_c8ieg"]
 script = ExtResource("19_cen4m")
-upgrade_levels = Dictionary[int, int]({
-0: 6,
-1: 0,
-2: 0
-})
 metadata/_custom_type_script = "uid://mlap6q5cc1d1"
 
 [sub_resource type="Resource" id="Resource_fvtu7"]
 script = ExtResource("19_cen4m")
-upgrade_levels = Dictionary[int, int]({
-0: 2,
-1: 1,
-2: 0
-})
 metadata/_custom_type_script = "uid://mlap6q5cc1d1"
 
 [sub_resource type="Resource" id="Resource_d8ypc"]
 script = ExtResource("19_cen4m")
-upgrade_levels = Dictionary[int, int]({
-0: 3,
-1: 1,
-2: 0
-})
 metadata/_custom_type_script = "uid://mlap6q5cc1d1"
 
 [node name="Test_Level_6" type="Node2D" unique_id=820054972]

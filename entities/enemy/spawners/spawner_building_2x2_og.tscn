@@ -120,15 +120,15 @@ metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
 [node name="Node2D" type="Node2D" parent="FoundationPoints" unique_id=1410484473]
-position = Vector2(36, -36)
+position = Vector2(64, -64)
 
 [node name="Node2D3" type="Node2D" parent="FoundationPoints" unique_id=1884469487]
-position = Vector2(-36, -36)
+position = Vector2(-64, -64)
 
 [node name="Node2D2" type="Node2D" parent="FoundationPoints" unique_id=1543029156]
-position = Vector2(36, 36)
+position = Vector2(64, 64)
 
 [node name="Node2D4" type="Node2D" parent="FoundationPoints" unique_id=30188600]
-position = Vector2(-36, 36)
+position = Vector2(-64, 64)
 
 [editable path="Building"]

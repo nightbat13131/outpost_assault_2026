@@ -19,7 +19,7 @@ func get_purchase_type() -> CostButton.PurchaseTypes:
 	return CostButton.PurchaseTypes.INFORMATION
 
 func set_foundation(foundation: Object) -> void:
-	if foundation is TowerFoundation:
+	if foundation is Foundation:
 		_radar_preview = foundation.get_radar_preview()
 		tower_info = tower_info.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 	else: 

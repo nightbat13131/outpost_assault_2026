@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://5ueo0g1876r7"]
+
+[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation_base.tscn" id="1_nat8t"]
+
+[node name="Node2D" unique_id=276192178 instance=ExtResource("1_nat8t")]
+
+[node name="Label" parent="." index="4" unique_id=1118916307]
+text = "OG"

@@ -9,8 +9,7 @@ func set_cost_info(info: CostButtonInfo_BrokenFoundation) -> void:
 	_cost_info = info
 	_cost_info.set_purchase_manager(self)
 
-func set_broken_foundation(broken_foundation: BrokenFoundation ) -> void:
-	_broken_foundation = broken_foundation
+func set_broken_foundation(broken_foundation: BrokenFoundation ) -> void: _broken_foundation = broken_foundation
 
 func _connect_to_section() -> void:
 	_get_buttons(1)
@@ -29,10 +28,9 @@ func _update_buttons() -> void:
 	if !_buttons.is_empty():
 		_buttons[0].set_info(_cost_info)
 
-func get_foundation_type() -> TowerFoundation.FoundationType: 
-	return _cost_info.get_foundation_type()
+func get_foundation_type() -> Foundation.FoundationType: return _cost_info.get_foundation_type()
 
-func set_foundation_type(foundation_type: TowerFoundation.FoundationType) -> void:
+func set_foundation_type(foundation_type: Foundation.FoundationType) -> void:
 	if foundation_type == get_foundation_type():
 		#no change needed
 		return

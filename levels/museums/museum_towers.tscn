@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cgbbihek1y4sp"]
 
 [ext_resource type="Script" uid="uid://dkbdphlfllran" path="res://architecture/level_structure/level.gd" id="1_ho0pr"]
-[ext_resource type="Resource" uid="uid://d1awopu5ba40f" path="res://testing/test_maps/museum_towers.tres" id="2_qmy4o"]
+[ext_resource type="Resource" uid="uid://d1awopu5ba40f" path="res://levels/museums/museum_towers.tres" id="2_qmy4o"]
 [ext_resource type="PackedScene" uid="uid://u8siqr8gpo30" path="res://architecture/camera/camera_bundle.tscn" id="4_2wflu"]
 [ext_resource type="Script" uid="uid://dddpnw3b40kmo" path="res://architecture/camera/camera_bounds.gd" id="5_e165o"]
 [ext_resource type="TileSet" uid="uid://bm8a57xwws6gu" path="res://map/ground_logic_tileset_128.tres" id="6_bmey3"]
@@ -9,12 +9,14 @@
 [ext_resource type="Script" uid="uid://cirjfxlvae6nx" path="res://entities/enemy/spawners/spawn_manager.gd" id="9_5lb37"]
 [ext_resource type="Script" uid="uid://r0ygm2bqav7d" path="res://entities/enemy/spawners/spawner.gd" id="10_72asd"]
 [ext_resource type="Script" uid="uid://cbrnrqxijffds" path="res://entities/enemy/spawners/spawn_point.gd" id="11_ogpfn"]
+[ext_resource type="PackedScene" uid="uid://5ueo0g1876r7" path="res://entities/player/broken_foundation/broken_foundation_og.tscn" id="13_6sd2i"]
 [ext_resource type="PackedScene" uid="uid://ep5n0oef5o1f" path="res://entities/enemy/spawners/spawner_building2d_1x1.tscn" id="13_wy2ni"]
 [ext_resource type="PackedScene" uid="uid://cpfajst60unk2" path="res://entities/player/foundations/2d/tower_foundation_og.tscn" id="14_eyg51"]
-[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation.tscn" id="14_sqaf1"]
+[ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation_base.tscn" id="14_sqaf1"]
 [ext_resource type="Script" uid="uid://ddqv7v6chewas" path="res://architecture/level_structure/level_tower_holder.gd" id="15_6ib1j"]
 [ext_resource type="Script" uid="uid://cy1b5h26iijwn" path="res://entities/player/broken_foundation/broken_foundation_cost_info.gd" id="16_qmy4o"]
 [ext_resource type="PackedScene" uid="uid://crf0po16hl0dv" path="res://entities/player/foundations/2d/tower_foundation.tscn" id="16_xjpo8"]
+[ext_resource type="PackedScene" uid="uid://cgphjywrltmjo" path="res://entities/player/broken_foundation/broken_foundation_radio.tscn" id="18_qowky"]
 [ext_resource type="PackedScene" uid="uid://dnjfh8iuvd8x5" path="res://entities/player/player_outpost/player_outpost.tscn" id="19_10n4p"]
 [ext_resource type="PackedScene" uid="uid://b4lsve7l6fu2p" path="res://entities/enemy/spawners/spawner_building_2x2_og.tscn" id="19_qmy4o"]
 [ext_resource type="TileSet" uid="uid://dtw6mws8m8n5f" path="res://map/ground_direction_tileset_128.tres" id="20_3swjv"]
@@ -66,6 +68,7 @@ metadata/_edit_lock_ = true
 [node name="CameraBinder" parent="." unique_id=1105577396 instance=ExtResource("4_2wflu")]
 visible = false
 debug = false
+_free_roam = true
 testing_index = 0
 bounds = Array[ExtResource("5_e165o")]([SubResource("Resource_u1qnl")])
 
@@ -112,13 +115,43 @@ spawn_types = Dictionary[int, int]({
 script = ExtResource("15_6ib1j")
 metadata/_edit_lock_ = true
 
+[node name="OG" type="Label" parent="TowerHolder" unique_id=584087677]
+offset_left = 246.0
+offset_top = 139.0
+offset_right = 274.59998
+offset_bottom = 162.0
+scale = Vector2(5, 5)
+text = "OG"
+
+[node name="Node2D" parent="TowerHolder" unique_id=276192178 instance=ExtResource("13_6sd2i")]
+position = Vector2(322, 576)
+
+[node name="TowerFoundation_OG" parent="TowerHolder" unique_id=572521650 instance=ExtResource("14_eyg51")]
+position = Vector2(319, 322)
+
+[node name="TowerFoundation_OG2" parent="TowerHolder" unique_id=110312726 instance=ExtResource("14_eyg51")]
+position = Vector2(318, 1213)
+starting_tower = -21
+
+[node name="TowerFoundation_OG3" parent="TowerHolder" unique_id=389510090 instance=ExtResource("14_eyg51")]
+position = Vector2(323, 1477)
+starting_tower = -22
+
+[node name="TowerFoundation_OG4" parent="TowerHolder" unique_id=1197062556 instance=ExtResource("14_eyg51")]
+position = Vector2(322, 1733)
+starting_tower = -23
+
 [node name="Test" type="Label" parent="TowerHolder" unique_id=421785104]
-offset_left = 657.0
-offset_top = 57.00003
-offset_right = 697.0
-offset_bottom = 80.00003
-scale = Vector2(10, 10)
-text = "Test"
+offset_left = 676.0
+offset_top = 156.0
+offset_right = 752.0
+offset_bottom = 179.0
+scale = Vector2(4, 4)
+text = "Test/Base"
+
+[node name="BrokenFoundation_Base" parent="TowerHolder" unique_id=1200363379 instance=ExtResource("14_sqaf1")]
+position = Vector2(834, 706)
+_cost_info = SubResource("Resource_w7l6v")
 
 [node name="TowerFoundation" parent="TowerHolder" unique_id=93634172 instance=ExtResource("16_xjpo8")]
 position = Vector2(833, 449)
@@ -135,35 +168,16 @@ starting_tower = -10
 position = Vector2(834, 1727)
 starting_tower = -11
 
-[node name="BrokenFoundation" parent="TowerHolder" unique_id=1145884714 instance=ExtResource("14_sqaf1")]
-position = Vector2(834, 708)
+[node name="Radio" type="Label" parent="TowerHolder" unique_id=452700574]
+offset_left = 1117.0
+offset_top = 151.0
+offset_right = 1161.0
+offset_bottom = 174.0
+scale = Vector2(4, 4)
+text = "Radio"
 
-[node name="OG" type="Label" parent="TowerHolder" unique_id=584087677]
-offset_left = 181.00002
-offset_top = 65.000015
-offset_right = 209.6
-offset_bottom = 88.000015
-scale = Vector2(10, 10)
-text = "OG"
-
-[node name="TowerFoundation_OG" parent="TowerHolder" unique_id=572521650 instance=ExtResource("14_eyg51")]
-position = Vector2(319, 322)
-
-[node name="BrokenFoundation_OG" parent="TowerHolder" unique_id=1200363379 instance=ExtResource("14_sqaf1")]
-position = Vector2(320, 572)
-_cost_info = SubResource("Resource_w7l6v")
-
-[node name="TowerFoundation_OG2" parent="TowerHolder" unique_id=110312726 instance=ExtResource("14_eyg51")]
-position = Vector2(318, 1213)
-starting_tower = -21
-
-[node name="TowerFoundation_OG3" parent="TowerHolder" unique_id=389510090 instance=ExtResource("14_eyg51")]
-position = Vector2(323, 1477)
-starting_tower = -22
-
-[node name="TowerFoundation_OG4" parent="TowerHolder" unique_id=1197062556 instance=ExtResource("14_eyg51")]
-position = Vector2(322, 1733)
-starting_tower = -23
+[node name="BrokenFoundation_Radio" parent="TowerHolder" unique_id=36067200 instance=ExtResource("18_qowky")]
+position = Vector2(1217, 445)
 
 [node name="PlayerOutpost" parent="." unique_id=831910580 instance=ExtResource("19_10n4p")]
 position = Vector2(557, 1778)

@@ -66,3 +66,10 @@ texture_progress = SubResource("GradientTexture2D_x7ois")
 unique_name_in_owner = true
 script = ExtResource("4_x7ois")
 metadata/_custom_type_script = "uid://bs2gntwyjap36"
+
+[node name="Label" type="Label" parent="." unique_id=1118916307]
+offset_left = 46.0
+offset_top = -72.0
+offset_right = 86.0
+offset_bottom = -49.0
+text = "Base"

@@ -1,6 +1,6 @@
 class_name RadarRadianControler extends Node2D
 
-@export var _target_foundation : TowerFoundation
+@export var _target_foundation : Foundation
 
 @export var _button : ButtonEnhanced
 
@@ -9,8 +9,6 @@ var _used_radian := 0.0
 var _in_process_radian := .3
 
 var _is_pressed := false
-
-#var _display_info : DisplayHelper
 
 func _ready() -> void:
 	if _button:
@@ -22,21 +20,22 @@ func _ready() -> void:
 func apply_information(_info: DisplayHelper) -> void:
 	if _info:
 		var parent = _info.get_parent()
-		if parent is TowerFoundation:
+		if parent is Foundation:
 			_set_foundation(parent)
 			return
 	_set_foundation(null)
 
 
-func _set_foundation(node: TowerFoundation) -> void:
+func _set_foundation(node: Foundation) -> void:
 	_target_foundation = node
-	if _target_foundation:
-		_old_radian = _target_foundation.get_facing_radian()
-		_set_used_radian(_old_radian)
-		show()
-	else:
-		hide()
 	queue_redraw()
+	if _target_foundation:
+		if _target_foundation.uses_facing_radian():
+			_old_radian = _target_foundation.get_facing_radian()
+			_set_used_radian(_old_radian)
+			show()
+			return
+	hide()
 
 func _set_used_radian(value: float) -> void:
 		_used_radian = snappedf(value, TowerFoundation.FACING_RADIAN_SNAP)
