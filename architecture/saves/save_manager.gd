@@ -11,7 +11,13 @@ func _ready() -> void:
 	_load_settings() 
 	_load_progress()
 
-func _load_progress() -> void: pass
+func _load_progress() -> void: 
+	_current_save_progress = SaveSlotProgress.new()
+	if FileAccess.file_exists(FILE_PATH_PROGRESS):
+		var file = FileAccess.open(FILE_PATH_PROGRESS, FileAccess.READ)
+		_current_save_progress.load_from_string(file.get_as_text())
+		_current_save_progress.request_save.connect(save_progress)
+		file.close()
 
 func _load_settings() -> void:
 	_current_save_settings = SaveSlotSettings.new()
@@ -23,6 +29,8 @@ func _load_settings() -> void:
 
 func is_settings_ready() -> bool: return _current_save_settings != null
 
+func is_progress_ready() -> bool: return _current_save_progress != null
+
 func get_save_slot_settings() -> SaveSlotSettings: return _current_save_settings
 
 func get_save_slot_progress() -> SaveSlotProgress:
@@ -33,4 +41,9 @@ func get_save_slot_progress() -> SaveSlotProgress:
 func save_settings() -> void:
 	var file = FileAccess.open(FILE_PATH_SETTINGS, FileAccess.WRITE)
 	file.store_string(get_save_slot_settings().to_save_string())
+	file.close()
+
+func save_progress() -> void:
+	var file = FileAccess.open(FILE_PATH_PROGRESS, FileAccess.WRITE)
+	file.store_string(get_save_slot_progress().to_save_string())
 	file.close()

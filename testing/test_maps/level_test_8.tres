@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_rloen")
 level_name = "Simple Shooter"
+_level_name = "Simple Shooter"
 level_uid = "uid://dxgjwuny1ds3v"
+_level_uid = "uid://dxgjwuny1ds3v"
 _allow_all_towers = true
 metadata/_custom_type_script = "uid://u6pais7e54pl"

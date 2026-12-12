@@ -120,6 +120,7 @@ func get_level_info() -> LevelInfo :
 	return _level_info
 
 func _on_victory() -> void: 
+	get_level_info()
 	var victory_dialog = get_level_info().get_victory_dialog()
 	if victory_dialog:
 		_send_dialog_group(victory_dialog)

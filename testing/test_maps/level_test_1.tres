@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3 uid="uid://dna5x61bu20l1"]
 
 [ext_resource type="Script" uid="uid://u6pais7e54pl" path="res://levels/level_info.gd" id="1_krwj2"]
+[ext_resource type="Script" uid="uid://crrqgfxgv78rb" path="res://architecture/ui/dialog/dialog_group.gd" id="1_mgtj7"]
 
 [resource]
 script = ExtResource("1_krwj2")
 level_name = "Hex Test"
+_level_name = "Hex Test"
 level_uid = "uid://4is0buklh5kj"
-view_mode = 2
+_level_uid = "uid://4is0buklh5kj"
 metadata/_custom_type_script = "uid://u6pais7e54pl"

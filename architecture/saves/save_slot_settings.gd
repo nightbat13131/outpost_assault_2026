@@ -1,7 +1,6 @@
 class_name SaveSlotSettings extends SaveSlot
 
 const SETTING_TEXT_CHARACTER_SPEED = &"text_chatacter_speed"
-
 const SETTINGS_TEXT_AUTO_ADVANCE_ON = &"text_auto_advance_on"
 
 func get_text_character_speed() -> float: return _save_data.get(SETTING_TEXT_CHARACTER_SPEED, 50.0)

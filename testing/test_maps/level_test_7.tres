@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_4qusw")
 level_name = "UI and Map"
+_level_name = "UI and Map"
 level_uid = "uid://c0fi0vwkdcxil"
+_level_uid = "uid://c0fi0vwkdcxil"
 _allow_all_towers = true
 metadata/_custom_type_script = "uid://u6pais7e54pl"

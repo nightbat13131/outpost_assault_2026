@@ -6,5 +6,7 @@
 [resource]
 script = ExtResource("1_602po")
 level_name = "Nav Test"
+_level_name = "Nav Test"
 level_uid = "uid://c0yokytp4v37t"
+_level_uid = "uid://c0yokytp4v37t"
 metadata/_custom_type_script = "uid://u6pais7e54pl"

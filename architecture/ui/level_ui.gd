@@ -24,7 +24,7 @@ func activate() -> void:
 	set_physics_process(true)
 	show()
 
-func deactivate() -> void:
+func _deactivate() -> void:
 	hide()
 	set_physics_process(false)
 
@@ -45,7 +45,7 @@ static func show_level(level: PackedScene) -> void:
 
 static func request_deactivate() -> void:
 	if has_instance():
-		get_instance().deactivate()
+		get_instance()._deactivate()
 
 static func request_subviewport() -> SubViewport: 
 	if has_instance():

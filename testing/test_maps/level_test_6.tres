@@ -6,7 +6,10 @@
 [resource]
 script = ExtResource("1_b57hi")
 level_name = "Towers"
+_level_name = "Towers"
 level_uid = "uid://bd0dqy75ia3ra"
+_level_uid = "uid://bd0dqy75ia3ra"
 starting_gold = 100000.0
+_starting_gold = 100000.0
 _allow_all_towers = true
 metadata/_custom_type_script = "uid://u6pais7e54pl"
