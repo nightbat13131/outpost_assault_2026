@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgsj5t26153la" path="res://entities/enemy/enemy_unit_info.gd" id="1_3f2wg"]
 [ext_resource type="Script" uid="uid://bxhv4xwnwl2jc" path="res://entities/shooter_shared/radar_shape_info.gd" id="1_b7t8p"]
-[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/shooter_shared/projectile_info.gd" id="1_mfmts"]
+[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/projectile/projectile_info.gd" id="1_mfmts"]
 [ext_resource type="Script" uid="uid://dld23owmrweec" path="res://entities/enemy/reload_info_enemy.gd" id="3_mfmts"]
 
 [sub_resource type="Resource" id="Resource_nkqax"]

@@ -1,7 +1,7 @@
 class_name Shooter_Lightning extends Shooter
 ## may rotate for cosmetics, but should not rotate for shooting
 
-var __draw_target : Vector2
+
 
 func turn_towards(_delta_moded: float, _target_global_pos: Vector2) -> void: pass
 
@@ -16,7 +16,6 @@ func _shoot(_target : Node2D = null) -> void:
 	if _projectile_info == null:
 		push_error("no projectile information to shoot with")
 		return
-	__draw_target = _target.global_position
 	queue_redraw()
 	var projectile : Projectile # = _projectile.instantiate()
 	var shot_count := 0
@@ -30,17 +29,13 @@ func _shoot(_target : Node2D = null) -> void:
 			radian, 
 			get_projectile_speed(), 
 			get_projectile_damage(),
-			get_projectile_range(),
+			global_position.distance_to(_target.global_position),
 			_radar_sensor.get_collision_mask(),
-			null)
+			_projectile_info.get_max_impact_count(),
+			_target)
 		if TowerHolder.get_instance():
 			TowerHolder.get_instance().add_child(projectile)
 			shot_count += 1
 		else:
 			push_warning("no home for projetile to get added to")
 	get_reload_info().shots_fired(shot_count)
-
-func _draw() -> void:
-	draw_line(
-		Vector2.ZERO, to_local(__draw_target), Color.BLACK, 5 
-	)

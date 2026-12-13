@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://doajl76fbwfgc"]
 
-[ext_resource type="Script" uid="uid://dlteec5f3b58a" path="res://testing/test_scripts/lightning_strike.gd" id="1_gq4tc"]
+[ext_resource type="Script" uid="uid://dlteec5f3b58a" path="res://entities/projectile/line_lightning_strike.gd" id="1_gq4tc"]
 
 [sub_resource type="Curve" id="Curve_86tsd"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49014083, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

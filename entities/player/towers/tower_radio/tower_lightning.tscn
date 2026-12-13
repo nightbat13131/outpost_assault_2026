@@ -20,10 +20,6 @@ text = "Tower Lightning"
 
 [node name="Shooter" parent="." index="4" unique_id=1614296909 instance=ExtResource("5_euj0r")]
 
-[node name="RadarSensor" parent="Shooter" index="0" unique_id=1930009677]
-_debugging_targets = true
-_targeting_method = 10
-
 [node name="Sprite2D2" parent="Shooter" index="5" unique_id=1556594203]
 modulate = Color(0.81, 0.67176, 0.29160002, 0.60784316)
 

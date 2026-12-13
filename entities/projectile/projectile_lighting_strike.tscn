@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfkl678rv1avw"]
+
+[ext_resource type="PackedScene" uid="uid://fmyfpa2i8oox" path="res://entities/projectile/projectile_base.tscn" id="1_8g8yc"]
+[ext_resource type="Script" uid="uid://btxj8rcaesk8l" path="res://entities/projectile/projectile_lighting_strike.gd" id="2_h5kg5"]
+[ext_resource type="Script" uid="uid://dlteec5f3b58a" path="res://entities/projectile/line_lightning_strike.gd" id="3_4qf5o"]
+
+[sub_resource type="Curve" id="Curve_4qf5o"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.23843417, 1), 0.0, 0.0, 0, 0, Vector2(0.4661922, 0), 0.0, 0.0, 0, 0, Vector2(0.7402135, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[node name="LightningStrike" unique_id=754666654 node_paths=PackedStringArray("collision_shape_2d", "sprite_2d") instance=ExtResource("1_8g8yc")]
+script = ExtResource("2_h5kg5")
+collision_shape_2d = NodePath("CollisionShape2D")
+sprite_2d = NodePath("Sprite2D")
+
+[node name="Sprite2D" parent="." index="0" unique_id=728102066]
+visible = false
+
+[node name="LightningVisual" type="Line2D" parent="." index="2" unique_id=638401016]
+z_index = 90
+z_as_relative = false
+points = PackedVector2Array(0, 0, 149.99895, -0.5623382, 109.389336, -40.559635, 281.06735, -31.640848, 240.74814, -63.574654, 393.9231, -69.459274)
+width_curve = SubResource("Curve_4qf5o")
+default_color = Color(0.93, 0.90923, 0.3069, 0.6509804)
+texture_mode = 2
+script = ExtResource("3_4qf5o")
+_segments = 3
+_distance = 400.0
+_angle = -10.0
+_arch = 25.0

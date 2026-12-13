@@ -194,7 +194,8 @@ func _shoot(_target : Node2D = null) -> void:
 			get_projectile_damage(),
 			get_projectile_range(),
 			_radar_sensor.get_collision_mask(),
-			null)
+			_projectile_info.get_max_impact_count()
+			)
 		if TowerHolder.get_instance():
 			TowerHolder.get_instance().add_child(projectile)
 			shot_count += 1

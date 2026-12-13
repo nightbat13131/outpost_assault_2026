@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyUnitInfo" format=3 uid="uid://dppiwwt62g4bf"]
 
-[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/shooter_shared/projectile_info.gd" id="1_r6whj"]
+[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/projectile/projectile_info.gd" id="1_r6whj"]
 [ext_resource type="Script" uid="uid://bxhv4xwnwl2jc" path="res://entities/shooter_shared/radar_shape_info.gd" id="2_vixgg"]
 [ext_resource type="Script" uid="uid://dld23owmrweec" path="res://entities/enemy/reload_info_enemy.gd" id="3_ivvt7"]
 [ext_resource type="Script" uid="uid://bgsj5t26153la" path="res://entities/enemy/enemy_unit_info.gd" id="4_saqr8"]

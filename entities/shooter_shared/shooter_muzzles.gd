@@ -14,6 +14,8 @@ func get_muzzle_locations(order: MuzzleOrder = MuzzleOrder.SINGLE) -> Array[Vect
 			return _get_muzzle_location_series()
 		MuzzleOrder.ALL:
 			return _get_all_muzzle_locations()
+		MuzzleOrder.RANDOM:
+			return _get_muzzle_location_random()
 		_:
 			return _get_muzzle_location()
 
@@ -37,11 +39,11 @@ func _get_muzzle_location_random() -> Array[Vector2]:
 	var out : Array[Vector2]
 	var children = get_children()
 	if children.size() == 1:
-		out.append(children[0])
+		return _get_muzzle_location(0)
 	else:
-		var index := randi_range(0, children.size())
+		var index := randi_range(0, children.size()-1)
 		while index == current_index:
-			index = randi_range(0, children.size())
-		out.append(children[index])
+			index = randi_range(0, children.size()-1)
+		out = _get_muzzle_location(index)
 		current_index = index
 	return out

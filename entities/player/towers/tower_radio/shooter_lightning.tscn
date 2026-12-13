@@ -7,6 +7,9 @@
 script = ExtResource("2_1b3ef")
 _muzzle_order = 4
 
+[node name="RadarSensor" parent="." index="0" unique_id=1930009677]
+_targeting_method = 10
+
 [node name="Node0" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="0" unique_id=1516804686]
 position = Vector2(17, 0)
 

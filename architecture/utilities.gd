@@ -13,8 +13,9 @@ const DIRECTION_STOP : int = -1
 const DIRECTION_UKNOWN : int = -2
 const DIRECTION_INIT : int = -3
 
-enum ZLayer { RADAR_DRAW = 100 }
-
+enum ZLayer { 
+	RADAR_DRAW = 100, 
+	LIGHTNING_BOLT = 90 }
 
 static func get_random_color() -> Color: return Color.from_hsv(randf(), 1, 1)
 
