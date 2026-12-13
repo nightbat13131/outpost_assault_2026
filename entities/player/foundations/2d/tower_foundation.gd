@@ -34,7 +34,6 @@ func _post_ready() -> void:
 	_connect_purchasers()
 	add_tower(starting_tower)
 
-
 #region UI support
 
 func _connect_purchasers() -> void:
@@ -105,7 +104,6 @@ func set_facing_radian(value: float) -> void:
 		_current_tower.configure_default_rotation(_facing_radian, true, false, false)
 #endregion
 
-
 func add_tower(tower_type: TowerInfo.TowerType) -> void:
 	_update_display_info.call_deferred()
 	if tower_type != TowerInfo.TowerType.NA:
@@ -140,7 +138,9 @@ func _on_tower_dead(tower: Tower) -> void:
 	_update_display_info()
 
 func _draw() -> void:
-	draw_line(Vector2.ZERO, Vector2.from_angle(_facing_radian)*100, Color.BLACK, 10 )
+	
 	if Engine.is_editor_hint():
 		if starting_tower != TowerInfo.TowerType.NA:
 			draw_circle(Vector2.ZERO, 25.0, Color.BROWN, false, 5.0)
+	if uses_facing_radian():
+		draw_line(Vector2.ZERO, Vector2.from_angle(_facing_radian)*100, Color.BLACK, 10 )

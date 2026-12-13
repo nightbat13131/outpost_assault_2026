@@ -9,9 +9,8 @@ signal dead(tower: Tower) ## I don't think the foundation cares between sold and
 @warning_ignore("unused_private_class_variable")
 var _founation_upgrades : FoundationUpgrades
 
-
 func _ready() -> void:
-	set_collision_layer_value(RadarSensor.COLLISION_PLAYER_BUILDING, true)
+	set_collision_layer_value(RadarSensor.CollisionLayer.COLLISION_PLAYER_BUILDING, true)
 
 func get_health_info() -> HealthInfo: return _tower_info.get_health_info()
 

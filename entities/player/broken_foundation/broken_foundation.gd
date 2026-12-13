@@ -90,8 +90,7 @@ func _on_selection_cancled() -> void:
 	super._on_selection_cancled()
 	_update_buttons()
 
-func set_foundation_type(foundation_type: Foundation.FoundationType) -> void:
-	_repair_manager.set_foundation_type(foundation_type)
+func set_foundation_type(foundation_type: Foundation.FoundationType) -> void: _repair_manager.set_foundation_type(foundation_type)
 
 static func get_build_cost(_foundation_type := Foundation.FoundationType.NA ) -> float: 
 	## TODO: differnet costs for repairing different types

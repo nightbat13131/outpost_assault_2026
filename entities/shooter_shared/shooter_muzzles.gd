@@ -1,7 +1,8 @@
 class_name ShooterMuzzles extends Node
 ## get children is better than remembering positions because rotation moves the global positions
+## Assumes that all children are muzzle locations
 
-enum MuzzleOrder {SINGLE = 0, ALTERNATING = 1, ALL = 3}
+enum MuzzleOrder {SINGLE = 0, ALTERNATING = 1, ALL = 3, RANDOM = 4}
 
 var current_index := 0: 
 	set(value):
@@ -29,4 +30,18 @@ func _get_muzzle_location_series() -> Array[Vector2]:
 	var out : Array[Vector2]
 	out = _get_muzzle_location(current_index)
 	current_index += 1
+	return out
+
+## If multiple muzzles, refuses to return the same spot twice in a row.
+func _get_muzzle_location_random() -> Array[Vector2]:
+	var out : Array[Vector2]
+	var children = get_children()
+	if children.size() == 1:
+		out.append(children[0])
+	else:
+		var index := randi_range(0, children.size())
+		while index == current_index:
+			index = randi_range(0, children.size())
+		out.append(children[index])
+		current_index = index
 	return out

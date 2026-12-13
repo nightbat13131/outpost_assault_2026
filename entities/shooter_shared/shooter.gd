@@ -52,11 +52,12 @@ func set_reload_info(reload_info: ReloadInfo) -> void:
 	_reload_info = reload_info
 	_reload_info.state_update.connect(send_event)
 
-func set_targetting_mask(layer: int, flag := true) -> void:
-	if _radar_sensor:
-		_radar_sensor.set_collision_mask_value(layer, flag)
-	if _aiming_sights:
-		_aiming_sights.set_collision_mask_value(layer, flag)
+func set_targetting_masks(layers: Array[RadarSensor.CollisionLayer], flag := true) -> void:
+	for layer in layers:
+		if _radar_sensor:
+			_radar_sensor.set_collision_mask_value(layer, flag)
+		if _aiming_sights:
+			_aiming_sights.set_collision_mask_value(layer, flag)
 
 func set_rotation_limit(degree: float) -> void: _rotation_limit_deg = degree
 
@@ -173,18 +174,15 @@ func update_rotation(radian: float) -> void:
 		)
 	rotation = radian
 
-## Called by the State Machine
-func try_shoot() -> void:
-	if _aiming_sights.is_colliding():
-		## currently being handled by state machine
-		#if get_reload_info().can_shoot():
-		if _projectile_info:
-			_shoot()
-		else: 
-			push_error("no projectile information to shoot with")
-			#_shoot_no_info()
+## Called by the State Machine when reload says can shoot
+func try_shoot(_target : Node2D = null) -> void:
+	if _is_aim_colliding():
+		_shoot(_target)
 
-func _shoot() -> void:
+func _shoot(_target : Node2D = null) -> void:
+	if _projectile_info == null:
+		push_error("no projectile information to shoot with")
+		return
 	var projectile : Projectile # = _projectile.instantiate()
 	var shot_count := 0
 	for each_position in get_muzzle_locations():
@@ -204,25 +202,7 @@ func _shoot() -> void:
 			push_warning("no home for projetile to get added to")
 	get_reload_info().shots_fired(shot_count)
 
-#func _shoot_no_info() -> void:
-	#var projectile : Projectile = _projectile.instantiate()
-	#var shot_count := 0
-	#for each_position in get_muzzle_locations():
-		#projectile = _projectile.instantiate()
-		#projectile.setup(
-			#each_position, 
-			#global_rotation + get_projectile_spread_radian(), 
-			#get_projectile_speed(), 
-			#get_projectile_damage(),
-			#get_projectile_range(),
-			#_radar_sensor.get_collision_mask(),
-			#null)
-		#if TowerHolder.get_instance():
-			#TowerHolder.get_instance().add_child(projectile)
-			#shot_count += 1
-		#else:
-			#push_warning("no home for projetile to get added to")
-	#get_reload_info().shots_fired(shot_count)
+func _is_aim_colliding() -> bool: return _aiming_sights.is_colliding()
 
 func get_muzzle_locations() -> Array[Vector2]: return _muzzles.get_muzzle_locations(_muzzle_order)
 

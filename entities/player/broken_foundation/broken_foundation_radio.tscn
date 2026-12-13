@@ -31,8 +31,5 @@ metadata/_custom_type_script = "uid://cy1b5h26iijwn"
 [node name="BrokenFoundation_Radio" unique_id=276192178 instance=ExtResource("1_b1vta")]
 _cost_info = SubResource("Resource_uhob4")
 
-[node name="Sprite2D" parent="." index="2" unique_id=400182285]
-rotation = -0.07407081
-
 [node name="Label" parent="." index="4" unique_id=1118916307]
 text = "Radio"

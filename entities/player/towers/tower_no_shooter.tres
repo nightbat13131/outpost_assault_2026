@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_opkn2")
 my_type = 1
+_target_layers = Array[int]([])
 metadata/_custom_type_script = "uid://dy47gmggu5xbd"

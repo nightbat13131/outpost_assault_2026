@@ -6,6 +6,7 @@ enum ProjectileType {
 	MISSILE = 2, 
 	GRENADE = 3, 
 	SHELL = 4,
+	LIGHTNING = 10,
 }
 
 static var projectile_paths : Dictionary[ProjectileType, String] = {

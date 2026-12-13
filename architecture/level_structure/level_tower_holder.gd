@@ -9,6 +9,7 @@ var tower_children : Array[Foundation]  = []
 
 func _init() -> void:
 	_instance = self
+	print("Tower holder instance ", _instance)
 	tree_exiting.connect(_on_exiting_tree)
 	child_entered_tree.connect(_on_child_entered_tree)
 
@@ -42,7 +43,6 @@ func _request_select_child(direction: int) -> void:
 		if FogOfWar.is_within_game_view(child.global_position):
 			child.on_selected()
 			return
-	
 
 static func request_select_child(direction: int) -> void:
 	if has_instance():

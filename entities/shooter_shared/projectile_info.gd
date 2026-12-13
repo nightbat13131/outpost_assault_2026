@@ -15,4 +15,4 @@ func get_speed() -> float: return _speed
 
 func get_damage() -> float: return _damage
 
-func get_projectile_spread_radian() -> float: return deg_to_rad(_projectile_spread_deg)
+func get_projectile_spread_radian() -> float: return deg_to_rad( randf_range(0, _projectile_spread_deg ) * [1, -1].pick_random() )

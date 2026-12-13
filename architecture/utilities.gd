@@ -8,12 +8,15 @@ const COLOR_CAMERA_IRIS_1 = Color.DIM_GRAY
 
 const PIX_PER_METTER = 128
 
+## for use with TileMapLayer directions
 const DIRECTION_STOP : int = -1
 const DIRECTION_UKNOWN : int = -2
 const DIRECTION_INIT : int = -3
 
-static func get_random_color() -> Color: return Color.from_hsv(randf(), 1, 1)
+enum ZLayer { RADAR_DRAW = 100 }
 
+
+static func get_random_color() -> Color: return Color.from_hsv(randf(), 1, 1)
 
 static func try_divide(numerator: float,  denominator: float, alternate: float = 0) -> float:
 	if is_equal_approx(denominator, 0.0):
@@ -70,3 +73,7 @@ static func property_dictionary(_name: String, _type: Variant.Type, _hint: Prope
 	if _hint_string != '':
 		out["hint_string"] = _hint_string
 	return out
+
+static func configure_z_index(node2d: CanvasItem, z_layer: ZLayer) -> void:
+	node2d.set_z_index(z_layer)
+	node2d.set_z_as_relative(false)

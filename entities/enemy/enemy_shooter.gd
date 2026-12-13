@@ -7,7 +7,7 @@ func _ready() -> void:
 	super._ready()
 	_clip_reload_ui.set_reload_info(get_reload_info())
 	_shooter.set_reload_info(get_reload_info())
-	_shooter.set_targetting_mask(RadarSensor.COLLISION_PLAYER_BUILDING)
+	_shooter.set_targetting_masks([RadarSensor.CollisionLayer.COLLISION_PLAYER_BUILDING])
 	_shooter.set_radar_shape(get_enemy_info().get_radar_shape())
 	_shooter.set_projectile_info(get_enemy_info().get_projectile_info())
 	_maintain_rotation.append(_shooter)

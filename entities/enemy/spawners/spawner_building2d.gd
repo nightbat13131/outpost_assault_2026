@@ -23,7 +23,7 @@ func _setup_building() -> void:
 		
 	else:
 		prints(self, "somehow doesn't find died signal on ", _building)
-	_building.set_collision_layer_value(RadarSensor.COLLISION_ENEMY_BUILDING, true)
+	_building.set_collision_layer_value(RadarSensor.CollisionLayer.COLLISION_ENEMY_BUILDING, true)
 
 func _on_building_died() -> void:
 	_is_disabled = true

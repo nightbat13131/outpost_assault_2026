@@ -28,5 +28,4 @@ func set_radar_shape(info: RadarShapeInfo) -> void:
 	_radar_shape = info
 	_radar_shape.changed.connect(_on_radar_shape_change)
 
-func _on_radar_shape_change() -> void:
-	set_range(_radar_shape.get_outer_radius())
+func _on_radar_shape_change() -> void: set_range(_radar_shape.get_outer_radius())

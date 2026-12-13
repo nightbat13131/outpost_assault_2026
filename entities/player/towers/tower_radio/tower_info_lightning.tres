@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="TowerInfo" format=3 uid="uid://bjk4xm5aumxfa"]
+
+[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/shooter_shared/projectile_info.gd" id="1_fh6sb"]
+[ext_resource type="Script" uid="uid://bxhv4xwnwl2jc" path="res://entities/shooter_shared/radar_shape_info.gd" id="2_bsonb"]
+[ext_resource type="Script" uid="uid://b7u1oc30l57em" path="res://entities/player/towers/reload_info_tower.gd" id="3_jpujq"]
+[ext_resource type="Script" uid="uid://dy47gmggu5xbd" path="res://entities/player/towers/tower_info.gd" id="4_6vpfq"]
+
+[sub_resource type="Resource" id="Resource_ef3t4"]
+script = ExtResource("1_fh6sb")
+_projectile_type = 10
+_damage = 20.0
+_projectile_spread_deg = 20.0
+metadata/_custom_type_script = "uid://dds1m7jnd4mkx"
+
+[sub_resource type="Resource" id="Resource_ch5vd"]
+script = ExtResource("2_bsonb")
+_radar_shape = 1
+metadata/_custom_type_script = "uid://bxhv4xwnwl2jc"
+
+[sub_resource type="Resource" id="Resource_i5s1w"]
+script = ExtResource("3_jpujq")
+_clip_reload_base = 0.5
+_burst_delay_seconds_base = 0.1
+metadata/_custom_type_script = "uid://b7u1oc30l57em"
+
+[resource]
+script = ExtResource("4_6vpfq")
+my_type = 10
+_radar_shape = SubResource("Resource_ch5vd")
+_reload_info = SubResource("Resource_i5s1w")
+_projectile = SubResource("Resource_ef3t4")
+_target_layers = Array[int]([10, 3, 4, 5])
+metadata/_custom_type_script = "uid://dy47gmggu5xbd"

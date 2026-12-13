@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelInfo" format=3 uid="uid://ccroj2msa43mg"]
+
+[ext_resource type="Script" uid="uid://crrqgfxgv78rb" path="res://architecture/ui/dialog/dialog_group.gd" id="1_fqa8t"]
+[ext_resource type="Script" uid="uid://u6pais7e54pl" path="res://levels/level_info.gd" id="2_47de4"]
+
+[resource]
+script = ExtResource("2_47de4")
+_level_name = "Single Tower"
+_level_uid = "uid://pnjih6avhwdx"
+_starting_gold = 100000.0
+_allow_all_towers = true
+_allow_all_outpost_upgrades = true
+metadata/_custom_type_script = "uid://u6pais7e54pl"

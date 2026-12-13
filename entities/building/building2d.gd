@@ -17,7 +17,7 @@ func _ready() -> void:
 	set_max_health(_max_hp, true)
 	_health_info.die.connect(_die)
 	_health_ui.set_health_info(_health_info)
-	set_collision_layer_value(RadarSensor.COLLISION_ANY_BUILDING, true)
+	set_collision_layer_value(RadarSensor.CollisionLayer.COLLISION_ANY_BUILDING, true)
 	_setup_display_info()
 	if _button:
 		_button.selected.connect(_on_selected)

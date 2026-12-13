@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://b05rd1hsg83d2" path="res://testing/test_maps/level_test_5_1.tres" id="10_w6pwf"]
 [ext_resource type="Resource" uid="uid://tjyfd2aicp2y" path="res://levels/2024 recreation/5/levelinfo_orignal_5.tres" id="11_7pkux"]
 [ext_resource type="Resource" uid="uid://rq2eh0ltll5c" path="res://testing/test_maps/level_test_9.tres" id="12_doruf"]
+[ext_resource type="Resource" uid="uid://ccroj2msa43mg" path="res://testing/test_maps/level_test_10.tres" id="15_k1jds"]
 [ext_resource type="Resource" uid="uid://d1awopu5ba40f" path="res://levels/museums/museum_towers.tres" id="19_vebhf"]
 [ext_resource type="Resource" uid="uid://df8cltxqp3rgn" path="res://levels/museums/museum_units.tres" id="20_473rj"]
 
@@ -141,6 +142,16 @@ offset_bottom = 148.0
 text = "Tower Shooter"
 script = ExtResource("2_vomi7")
 level_info = ExtResource("12_doruf")
+metadata/_custom_type_script = "uid://byme36t86h4q5"
+
+[node name="Button_Level_Select7" type="Button" parent="Testing" unique_id=533816869]
+offset_left = 1174.0
+offset_top = 69.0
+offset_right = 1296.0
+offset_bottom = 100.0
+text = "1 Tower "
+script = ExtResource("2_vomi7")
+level_info = ExtResource("15_k1jds")
 metadata/_custom_type_script = "uid://byme36t86h4q5"
 
 [node name="OG" type="Node2D" parent="." unique_id=1908257614]

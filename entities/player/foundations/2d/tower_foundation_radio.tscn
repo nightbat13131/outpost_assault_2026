@@ -2,15 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://crf0po16hl0dv" path="res://entities/player/foundations/2d/tower_foundation.tscn" id="1_5omnd"]
 [ext_resource type="Script" uid="uid://c1qpm4n8xf5ai" path="res://entities/player/towers/cost_info_towers.gd" id="2_boxyu"]
-[ext_resource type="Resource" uid="uid://ba7veij6lf65e" path="res://entities/player/towers/tower_shooters/og/og_gattling/cost_tower_og_gattling.tres" id="3_y4c0u"]
-[ext_resource type="Resource" uid="uid://5ctrtm8rvr8k" path="res://entities/player/towers/tower_shooters/og/og_cannon/cost_tower_og_cannon.tres" id="4_le74n"]
-[ext_resource type="Resource" uid="uid://5gb7no6s24wm" path="res://entities/player/towers/tower_shooters/og/og_missile/cost_tower_og_missile.tres" id="5_0jnb1"]
+[ext_resource type="Texture2D" uid="uid://ffeostuxe4r7" path="res://assets/gray_box/character_dummy.png" id="3_2gxmf"]
+[ext_resource type="Resource" uid="uid://bjk4xm5aumxfa" path="res://entities/player/towers/tower_radio/tower_info_lightning.tres" id="4_5omnd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc1ea"]
+atlas = ExtResource("3_2gxmf")
+region = Rect2(288, 704, 32, 32)
+
+[sub_resource type="Resource" id="Resource_qowky"]
+script = ExtResource("2_boxyu")
+tower_info = ExtResource("4_5omnd")
+primary_icon = SubResource("AtlasTexture_hc1ea")
+metadata/_custom_type_script = "uid://c1qpm4n8xf5ai"
 
 [node name="TowerFoundation_Radio" unique_id=400182285 instance=ExtResource("1_5omnd")]
 self_modulate = Color(0.72, 0.4824, 0.4824, 1)
 
 [node name="TowerPurchaseManager" parent="." index="4" unique_id=111647553]
-cost_tower_infos = Array[ExtResource("2_boxyu")]([ExtResource("3_y4c0u"), ExtResource("4_le74n"), ExtResource("5_0jnb1")])
+cost_tower_infos = Array[ExtResource("2_boxyu")]([SubResource("Resource_qowky")])
 
 [node name="VisualizeUpgrades" parent="." index="5" unique_id=1206129897 node_paths=PackedStringArray("nodes")]
 nodes = {

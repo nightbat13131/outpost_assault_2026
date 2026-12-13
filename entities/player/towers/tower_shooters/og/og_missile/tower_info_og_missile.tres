@@ -30,4 +30,5 @@ my_type = -23
 _radar_shape = SubResource("Resource_ncdix")
 _reload_info = SubResource("Resource_6ngp7")
 _projectile = SubResource("Resource_nb0o7")
+_target_layers = Array[int]([10, 5])
 metadata/_custom_type_script = "uid://dy47gmggu5xbd"

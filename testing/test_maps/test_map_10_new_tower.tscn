@@ -1,0 +1,179 @@
+[gd_scene format=4 uid="uid://pnjih6avhwdx"]
+
+[ext_resource type="Script" uid="uid://dkbdphlfllran" path="res://architecture/level_structure/level.gd" id="1_ko4li"]
+[ext_resource type="Resource" uid="uid://ccroj2msa43mg" path="res://testing/test_maps/level_test_10.tres" id="2_ko4li"]
+[ext_resource type="PackedScene" uid="uid://ffqucx6xrr6f" path="res://entities/enemy/enemy_unit_tempate.tscn" id="3_wngas"]
+[ext_resource type="PackedScene" uid="uid://u8siqr8gpo30" path="res://architecture/camera/camera_bundle.tscn" id="4_nsbnh"]
+[ext_resource type="Script" uid="uid://dddpnw3b40kmo" path="res://architecture/camera/camera_bounds.gd" id="5_5o0dh"]
+[ext_resource type="TileSet" uid="uid://bm8a57xwws6gu" path="res://map/ground_logic_tileset_128.tres" id="6_spthn"]
+[ext_resource type="PackedScene" uid="uid://c5cfbf3p4ar8n" path="res://entities/enemy/og/og_helicopter.tscn" id="7_ko4li"]
+[ext_resource type="Script" uid="uid://bnq17whyaut71" path="res://map/tile_map_dual_grid_logic_layer.gd" id="7_nryew"]
+[ext_resource type="PackedScene" uid="uid://d2b7i20fjuoga" path="res://entities/enemy/og/og_tank.tscn" id="8_nljfu"]
+[ext_resource type="Script" uid="uid://cirjfxlvae6nx" path="res://entities/enemy/spawners/spawn_manager.gd" id="9_vrwvv"]
+[ext_resource type="Script" uid="uid://r0ygm2bqav7d" path="res://entities/enemy/spawners/spawner.gd" id="10_tp7ec"]
+[ext_resource type="Script" uid="uid://cbrnrqxijffds" path="res://entities/enemy/spawners/spawn_point.gd" id="11_oid4v"]
+[ext_resource type="PackedScene" uid="uid://dhtlvdgyb6fna" path="res://entities/enemy/spawners/spawner_building2d_1x2.tscn" id="12_u4r4x"]
+[ext_resource type="PackedScene" uid="uid://ep5n0oef5o1f" path="res://entities/enemy/spawners/spawner_building2d_1x1.tscn" id="13_8x4o1"]
+[ext_resource type="PackedScene" uid="uid://0u5aik17a2l0" path="res://entities/enemy/spawners/spawner_building2d_2x2.tscn" id="14_8euc2"]
+[ext_resource type="Script" uid="uid://ddqv7v6chewas" path="res://architecture/level_structure/level_tower_holder.gd" id="15_fd5g1"]
+[ext_resource type="PackedScene" uid="uid://csps68oo083y1" path="res://entities/player/foundations/2d/tower_foundation_radio.tscn" id="16_bl3ti"]
+[ext_resource type="PackedScene" uid="uid://drfqmnxu83xf6" path="res://entities/enemy/enemy_shooter_base.tscn" id="18_ur1xe"]
+[ext_resource type="PackedScene" uid="uid://dnjfh8iuvd8x5" path="res://entities/player/player_outpost/player_outpost.tscn" id="19_bivya"]
+[ext_resource type="TileSet" uid="uid://dtw6mws8m8n5f" path="res://map/ground_direction_tileset_128.tres" id="20_grq3j"]
+[ext_resource type="Script" uid="uid://bak3byqtv0ui2" path="res://map/tile_map_layer_direction.gd" id="21_emxlr"]
+
+[sub_resource type="Resource" id="Resource_qmthx"]
+script = ExtResource("5_5o0dh")
+rect_size = Vector2(1200, 1200)
+camera_start = Vector2(200, 200)
+metadata/_custom_type_script = "uid://dddpnw3b40kmo"
+
+[sub_resource type="Resource" id="Resource_l7wik"]
+script = ExtResource("5_5o0dh")
+rect_position = Vector2(0, -100)
+rect_size = Vector2(2000, 1200)
+camera_start = Vector2(1000, 600)
+metadata/_custom_type_script = "uid://dddpnw3b40kmo"
+
+[sub_resource type="Resource" id="Resource_a1ku7"]
+script = ExtResource("5_5o0dh")
+rect_position = Vector2(0, -300)
+rect_size = Vector2(1400, 1300)
+camera_start = Vector2(600, 300)
+metadata/_custom_type_script = "uid://dddpnw3b40kmo"
+
+[sub_resource type="Resource" id="Resource_u1qnl"]
+script = ExtResource("5_5o0dh")
+rect_position = Vector2(-500, -500)
+rect_size = Vector2(3000, 2000)
+camera_start = Vector2(1100, 900)
+metadata/_custom_type_script = "uid://dddpnw3b40kmo"
+
+[node name="Test_Level_10" type="Node2D" unique_id=820054972]
+script = ExtResource("1_ko4li")
+_level_info = ExtResource("2_ko4li")
+
+[node name="CameraBinder" parent="." unique_id=1105577396 instance=ExtResource("4_nsbnh")]
+debug = false
+_free_roam = true
+testing_index = 3
+bounds = Array[ExtResource("5_5o0dh")]([SubResource("Resource_qmthx"), SubResource("Resource_l7wik"), SubResource("Resource_a1ku7"), SubResource("Resource_u1qnl")])
+
+[node name="Test" type="Node" parent="." unique_id=535787639]
+
+[node name="GunMan" parent="Test" unique_id=405636293 instance=ExtResource("18_ur1xe")]
+position = Vector2(980, 1085)
+
+[node name="Enemy" parent="Test" unique_id=1456879393 instance=ExtResource("3_wngas")]
+position = Vector2(1081, 309)
+
+[node name="Enemy2" parent="Test" unique_id=1230878994 instance=ExtResource("3_wngas")]
+position = Vector2(929, 310)
+
+[node name="Enemy3" parent="Test" unique_id=1620642918 instance=ExtResource("3_wngas")]
+position = Vector2(893, 473)
+
+[node name="Enemy4" parent="Test" unique_id=1019600571 instance=ExtResource("3_wngas")]
+position = Vector2(917, 620)
+
+[node name="Enemy5" parent="Test" unique_id=1721582515 instance=ExtResource("3_wngas")]
+position = Vector2(1150, 530)
+
+[node name="Helicopter" parent="Test" unique_id=73859972 instance=ExtResource("7_ko4li")]
+position = Vector2(273, 285)
+
+[node name="Tank" parent="Test" unique_id=507943470 instance=ExtResource("8_nljfu")]
+position = Vector2(1616, 954)
+
+[node name="TileMapLogicLayer" type="TileMapLayer" parent="." unique_id=1836936977]
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAEAAAABAAIAAAAAAAEAAAABAAMAAAAAAAEAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAMAAAAAAAEAAAAFAAMAAAAAAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAEAAAAHAAEAAAAAAAEAAAAGAAEAAAAAAAEAAAAFAAEAAAAAAAEAAAAEAAEAAAAAAAEAAAADAAEAAAAAAAEAAAACAAEAAAAAAAEAAAACAAIAAAABAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAABAAQAAAAAAAEAAAACAAQAAAABAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAEAAAAFAAQAAAAAAAEAAAAGAAQAAAAAAAEAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAABAAAAAAAJAAMAAAABAAAAAAAJAAIAAAAAAAAAAAAJAAEAAAAAAAEAAAAJAAAAAAAAAAIAAAAIAAAAAAAAAAIAAAAHAAAAAAAAAAIAAAAGAAAAAAAAAAIAAAAFAAAAAAAAAAIAAAAEAAAAAAAAAAIAAAADAAAAAAAAAAIAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAEAAAACAAgAAAABAAAAAAADAAgAAAABAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAABAAAAAAANAAgAAAABAAAAAAAOAAgAAAAAAAIAAAAOAAcAAAAAAAIAAAAOAAYAAAAAAAIAAAAOAAUAAAAAAAIAAAAOAAQAAAAAAAIAAAAOAAMAAAAAAAIAAAAOAAIAAAAAAAIAAAAOAAEAAAAAAAIAAAAOAAAAAAAAAAIAAAANAAAAAAAAAAIAAAAMAAAAAAAAAAIAAAALAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAABAAUAAAAAAAEAAAABAAYAAAAAAAEAAAABAAcAAAAAAAEAAAACAAUAAAABAAAAAAACAAYAAAABAAAAAAACAAcAAAABAAAAAAADAAUAAAABAAAAAAADAAYAAAABAAAAAAADAAcAAAABAAAAAAAEAAUAAAAAAAEAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAEAAAAGAAUAAAAAAAEAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAEAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAEAAAAJAAUAAAABAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAEAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAEAAAALAAEAAAAAAAEAAAALAAIAAAABAAAAAAALAAMAAAABAAAAAAALAAQAAAABAAAAAAALAAUAAAABAAAAAAALAAYAAAABAAAAAAALAAcAAAABAAAAAAAMAAEAAAAAAAEAAAAMAAIAAAABAAAAAAAMAAMAAAABAAAAAAAMAAQAAAABAAAAAAAMAAUAAAABAAAAAAAMAAYAAAABAAAAAAAMAAcAAAABAAAAAAANAAEAAAAAAAEAAAANAAIAAAAAAAEAAAANAAMAAAAAAAEAAAANAAQAAAAAAAEAAAANAAUAAAAAAAEAAAANAAYAAAAAAAEAAAANAAcAAAAAAAEAAAD//wEAAAAAAAIAAAD//wIAAAAAAAIAAAD//wMAAAAAAAIAAAD//wQAAAAAAAIAAAD//wUAAAAAAAIAAAD//wYAAAAAAAIAAAD//wcAAAAAAAIAAAD//wgAAAAAAAIAAAD//wsAAAAAAAIAAAAAAAsAAAAAAAIAAAABAAsAAAAAAAIAAAACAAsAAAAAAAIAAAADAAsAAAAAAAIAAAAEAAsAAAAAAAIAAAAFAAsAAAAAAAIAAAAGAAsAAAAAAAIAAAAHAAsAAAAAAAIAAAAIAAsAAAAAAAIAAAAJAAsAAAAAAAIAAAAKAAsAAAAAAAIAAAALAAsAAAAAAAIAAAAMAAsAAAAAAAIAAAANAAsAAAAAAAIAAAAOAAsAAAAAAAIAAAAPAAoAAAAAAAIAAAAOAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAKAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAIAAoAAAAAAAIAAAAHAAoAAAAAAAIAAAAGAAoAAAAAAAIAAAAFAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAADAAoAAAAAAAIAAAACAAoAAAAAAAIAAAABAAoAAAAAAAIAAAAAAAoAAAAAAAIAAAD//woAAAAAAAIAAAD//wkAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAEAAAACAAkAAAAAAAEAAAADAAkAAAAAAAEAAAAEAAkAAAAAAAEAAAAFAAkAAAAAAAEAAAAGAAkAAAAAAAEAAAAHAAkAAAAAAAEAAAAIAAkAAAAAAAEAAAAJAAkAAAAAAAEAAAAKAAkAAAAAAAEAAAALAAkAAAAAAAEAAAAMAAkAAAAAAAEAAAANAAkAAAAAAAEAAAAOAAkAAAAAAAIAAAAPAAgAAAAAAAIAAAAPAAYAAAAAAAIAAAAPAAQAAAAAAAIAAAAPAAIAAAAAAAIAAAAPAAAAAAAAAAIAAAAOAP//AAAAAAIAAAD/////AAAAAAIAAAAAAP//AAAAAAIAAAABAP//AAAAAAIAAAACAP//AAAAAAIAAAADAP//AAAAAAIAAAAEAP//AAAAAAIAAAAFAP//AAAAAAIAAAAGAP//AAAAAAIAAAAHAP//AAAAAAIAAAAIAP//AAAAAAIAAAAJAP//AAAAAAIAAAAKAP//AAAAAAIAAAALAP//AAAAAAIAAAAMAP//AAAAAAIAAAANAP//AAAAAAIAAAD//wAAAAAAAAIAAAA=")
+tile_set = ExtResource("6_spthn")
+script = ExtResource("7_nryew")
+metadata/_edit_lock_ = true
+
+[node name="SpawnManager" type="Node2D" parent="." unique_id=1833308816]
+script = ExtResource("9_vrwvv")
+_debug = true
+metadata/_edit_lock_ = true
+
+[node name="Spawner" type="Node2D" parent="SpawnManager" unique_id=1829100475]
+position = Vector2(273, 212)
+script = ExtResource("10_tp7ec")
+_inital_delay = 3.0
+_pulse_gap = 3.0
+_pulse_per_wave = -1
+_hard_spawn_cap = 3
+_spawn_speed = 4.0
+_pulse_unit_volume = 2
+spawn_types = Dictionary[int, int]({
+0: 1
+})
+metadata/_edit_lock_ = true
+
+[node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner" unique_id=1670429763]
+unique_name_in_owner = true
+position = Vector2(-7, 68)
+script = ExtResource("11_oid4v")
+unit_types = Array[int]([100, 200, 300])
+metadata/_custom_type_script = "uid://cbrnrqxijffds"
+
+[node name="Spawner2" type="Node2D" parent="SpawnManager" unique_id=919749807]
+position = Vector2(273, 212)
+script = ExtResource("10_tp7ec")
+_pulse_gap = 3.0
+_pulse_per_wave = -1
+_hard_spawn_cap = 1
+_spawn_speed = 4.0
+_pulse_unit_volume = 2
+spawn_types = Dictionary[int, int]({
+0: 1
+})
+metadata/_edit_lock_ = true
+
+[node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner2" unique_id=387089588]
+position = Vector2(1499, 932)
+script = ExtResource("11_oid4v")
+unit_types = Array[int]([100])
+metadata/_custom_type_script = "uid://cbrnrqxijffds"
+
+[node name="Spawner_1x2" parent="SpawnManager" unique_id=1797158330 instance=ExtResource("12_u4r4x")]
+position = Vector2(1202, 684)
+_hard_spawn_cap = 1
+spawn_types = Dictionary[int, int]({
+0: 1
+})
+
+[node name="Spawner_1x1" parent="SpawnManager" unique_id=664660667 instance=ExtResource("13_8x4o1")]
+position = Vector2(831, 705)
+_hard_spawn_cap = 1
+spawn_types = Dictionary[int, int]({
+0: 1
+})
+
+[node name="Spawner_1x3" parent="SpawnManager" unique_id=1296999000 instance=ExtResource("14_8euc2")]
+position = Vector2(1187, 423)
+spawn_types = Dictionary[int, int]({
+0: 1
+})
+
+[node name="TowerHolder" type="Node2D" parent="." unique_id=370330720]
+script = ExtResource("15_fd5g1")
+metadata/_edit_lock_ = true
+
+[node name="TowerFoundation_Radio" parent="TowerHolder" unique_id=400182285 instance=ExtResource("16_bl3ti")]
+position = Vector2(577, 706)
+starting_tower = 10
+
+[node name="PlayerOutpost" parent="." unique_id=831910580 instance=ExtResource("19_bivya")]
+position = Vector2(-262, 443)
+collision_layer = 1
+collision_mask = 1
+
+[node name="TileMapLayerDirection" type="TileMapLayer" parent="." unique_id=433275547]
+visible = false
+tile_map_data = PackedByteArray("AAACAAIAAQACAAIAAAADAAIAAQADAAoAAAAGAAIAAQAAAAMAAAAHAAIAAQADAAoAAAAIAAIAAQADAAMAAAAJAAIAAQADAAMAAAAEAAIAAQAAAAMAAAAFAAIAAQAAAAMAAAAHAAMAAQABAAEAAAAMAAQAAQAAAAMAAAAMAAMAAQAAAAMAAAAMAAIAAQADAAIAAAALAAIAAQADAAoAAAALAAMAAQAAAAMAAAALAAQAAQAAAAMAAAADAAQAAQAAAAMAAAADAAMAAQAAAAMAAAACAAMAAQAAAAMAAAACAAcAAQAAAAMAAAACAAgAAQACAAEAAAADAAcAAQAAAAMAAAADAAgAAQAAAAkAAAAEAAgAAQAAAAMAAAAFAAgAAQAAAAMAAAAGAAgAAQAAAAMAAAAHAAcAAQAAAAMAAAAHAAgAAQAAAAkAAAAIAAgAAQAAAAMAAAAJAAgAAQAAAAMAAAAKAAgAAQAAAAMAAAALAAcAAQABAAAAAAALAAgAAQAAAAkAAAAMAAcAAQADAAkAAAAMAAgAAQAAAAkAAAACAAQAAQAAAAMAAAACAAYAAQABAAEAAAADAAYAAQAAAAMAAAAFAAYAAQADAAAAAAAIAAQAAQADAAAAAAAJAAQAAQADAAkAAAAJAAUAAQADAAkAAAAJAAYAAQADAAAAAAAIAAYAAQADAAAAAAAHAAYAAQADABAAAAAHAAUAAQABAAEAAAAHAAQAAQABAAEAAAAKAAIAAQAAAAMAAAALAAUAAQABAAEAAAALAAYAAQADABAAAAAMAAUAAQADAAkAAAAMAAYAAQADAAAAAAAEAAYAAQADAAAAAAAKAAYAAQADAAAAAAANAAgAAQADAAAAAAACAAUAAQAAAAMAAAADAAUAAQAAAAMAAAAIAAUAAQABAAEAAAAIAAMAAQADAAAAAAAJAAMAAQADAAkAAAAGAAYAAQADAAAAAAAGAAUAAQACAAIAAAA=")
+tile_set = ExtResource("20_grq3j")
+navigation_enabled = false
+script = ExtResource("21_emxlr")
+view_debug = true
+metadata/_edit_lock_ = true

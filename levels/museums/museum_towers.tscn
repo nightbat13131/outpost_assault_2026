@@ -98,10 +98,19 @@ script = ExtResource("11_ogpfn")
 unit_types = Array[int]([100, 200, 300])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
-[node name="Spawner_1x1" parent="SpawnManager" unique_id=1064453452 instance=ExtResource("13_wy2ni")]
-position = Vector2(831, 963)
+[node name="Spawner_1x1_0" parent="SpawnManager" unique_id=1064453452 instance=ExtResource("13_wy2ni")]
+position = Vector2(831, 961)
 _hard_spawn_cap = 1
 spawn_types = Dictionary[int, int]({
+0: 1
+})
+
+[node name="Spawner_1x1_1" parent="SpawnManager" unique_id=664660667 instance=ExtResource("13_wy2ni")]
+position = Vector2(1345, 703)
+_hard_spawn_cap = 4
+spawn_types = Dictionary[int, int]({
+-30: 1,
+-20: 1,
 0: 1
 })
 
@@ -169,15 +178,15 @@ position = Vector2(834, 1727)
 starting_tower = -11
 
 [node name="Radio" type="Label" parent="TowerHolder" unique_id=452700574]
-offset_left = 1117.0
-offset_top = 151.0
-offset_right = 1161.0
-offset_bottom = 174.0
+offset_left = 1244.0
+offset_top = 156.0
+offset_right = 1288.0
+offset_bottom = 179.0
 scale = Vector2(4, 4)
 text = "Radio"
 
 [node name="BrokenFoundation_Radio" parent="TowerHolder" unique_id=36067200 instance=ExtResource("18_qowky")]
-position = Vector2(1217, 445)
+position = Vector2(1347, 445)
 
 [node name="PlayerOutpost" parent="." unique_id=831910580 instance=ExtResource("19_10n4p")]
 position = Vector2(557, 1778)
@@ -185,7 +194,7 @@ collision_layer = 1
 collision_mask = 1
 
 [node name="TileMapLayerDirection" type="TileMapLayer" parent="." unique_id=433275547]
-tile_map_data = PackedByteArray("AAANAAgAAQADAAAAAAABAAwAAQAAAAAAAAABAAsAAQABAAEAAAABAAoAAQABAAAAAAA=")
+tile_map_data = PackedByteArray("AAANAAgAAQADAAAAAAABAAwAAQAAAAAAAAABAAsAAQABAAEAAAABAAoAAQABAAAAAAACAAYAAQADAAAAAAACAAcAAQADAAAAAAADAAYAAQACAAAAAAADAAcAAQACAAAAAAABAAYAAQAAAAQAAAABAAcAAQAAAAQAAAAEAAYAAQAAAAQAAAAEAAcAAQAAAAQAAAAJAAQAAQAAAAQAAAALAAQAAQAAAAQAAAAKAAUAAQADAAMAAAAGAAcAAQADAAAAAAAFAAcAAQAAAAQAAAAJAAUAAQABAAEAAAALAAUAAQABAAEAAAAJAAYAAQAAAAQAAAALAAYAAQAAAAQAAAA=")
 tile_set = ExtResource("20_3swjv")
 navigation_enabled = false
 script = ExtResource("21_nrnh1")

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dgn5620gcexuf"]
+
+[ext_resource type="PackedScene" uid="uid://cjv1k5x0a1urk" path="res://entities/shooter_shared/shooter_base.tscn" id="1_alq3l"]
+[ext_resource type="Script" uid="uid://cjmvr0iyiq8r6" path="res://entities/player/towers/tower_radio/shooter_lightning.gd" id="2_1b3ef"]
+
+[node name="Shooter" unique_id=1614296909 instance=ExtResource("1_alq3l")]
+script = ExtResource("2_1b3ef")
+_muzzle_order = 4
+
+[node name="Node0" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="0" unique_id=1516804686]
+position = Vector2(17, 0)
+
+[node name="Node1" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="1" unique_id=2069304301]
+position = Vector2(0, 17)
+
+[node name="Node2" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="2" unique_id=425203342]
+position = Vector2(-20, 0)
+
+[node name="Node3" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="3" unique_id=1132253043]
+position = Vector2(0, -19)
+
+[node name="Node4" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="4" unique_id=242816492]
+
+[node name="ShooterStateChart" parent="." index="6" unique_id=1882853491]
+track_in_editor = true

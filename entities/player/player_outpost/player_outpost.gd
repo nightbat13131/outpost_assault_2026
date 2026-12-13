@@ -14,8 +14,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
-	set_collision_layer_value(RadarSensor.COLLISION_PLAYER_BUILDING, true)
-	set_collision_mask_value(RadarSensor.COLLISION_ENEMY_HUMANS, true)
+	set_collision_layer_value(RadarSensor.CollisionLayer.COLLISION_PLAYER_BUILDING, true)
+	set_collision_mask_value(RadarSensor.CollisionLayer.COLLISION_ENEMY_HUMANS, true)
 	_upgrade_manager.set_upgrade_info(get_outpost_upgrades())
 	get_outpost_upgrades().changed.connect(_on_upgrades_changed)
 	_enemy_detector.body_entered.connect(_on_body_entered)

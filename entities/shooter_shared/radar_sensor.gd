@@ -1,14 +1,19 @@
 class_name RadarSensor extends Area2D
 
-enum TargetingMethod {NA = 0, RADIAN_CLOSE = 1}
+enum TargetingMethod {NA = 0, RADIAN_CLOSE = 1, RANDOM = 10}
 
 ## helpful for debuggin mask values https://www.bitmask.foo/
 ## Collision layer number must be between 1 and 32 inclusive, instead of starting at 0.
 
-const COLLISION_ENEMY_HUMANS = 3
-const COLLISION_ANY_BUILDING = 9
-const COLLISION_ENEMY_BUILDING = 10
-const COLLISION_PLAYER_BUILDING = 11
+enum CollisionLayer {
+	COLLISION_ENEMY_HUMANS = 3,
+	COLLISION_ENEMY_GROUND_VEHICAL = 4,
+	COLLISION_ENEMY_AIR_VEHICAL = 5,
+	COLLISION_ANY_BUILDING = 9,
+	COLLISION_ENEMY_BUILDING = 10,
+	COLLISION_PLAYER_BUILDING = 11,
+}
+
 
 const RADAR_FADE := .25
 
@@ -31,6 +36,7 @@ func _ready() -> void:
 	area_exited.connect(_on_area_exited)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	Utilities.configure_z_index(self, Utilities.ZLayer.RADAR_DRAW)
 
 func _on_radar_shape_change() -> void: 
 	collision_shape_2d.set_disabled(!_radar_shape.has_shapes())
@@ -98,7 +104,7 @@ func _draw() -> void:
 			center, 
 			30.0, 
 			color,
-			false, 2.0
+			#false, 2.0
 			)
 
 func _process(_delta: float) -> void:
@@ -126,7 +132,11 @@ func get_target() -> Node2D:
 	match _targeting_method:
 		TargetingMethod.RADIAN_CLOSE:
 			return _get_target_radian_close()
+		TargetingMethod.RANDOM:
+			return _get_target_random()
 	return _targets[0]
+
+func _get_target_random() -> Node2D: return _targets.pick_random()
 
 func _get_target_radian_close() -> Node2D:
 	var starting_radian = _shooter.global_rotation
@@ -160,7 +170,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if !_targets.has(body):
 		_targets.append(body)
 		queue_redraw()
-	#print(_targets)
 
 func _on_body_exited(body: Node2D) -> void:
 	while _targets.has(body):
