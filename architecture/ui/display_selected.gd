@@ -15,10 +15,11 @@ var _information : DisplayHelper
 
 func _init() -> void:
 	_instance = self
-
-func _ready() -> void:
 	if _null_information == null:
 		_null_information = DisplayHelper.new(null, null, null, null)
+
+func _ready() -> void:
+	
 	_apply_information(null)
 
 static func has_instance() -> bool: return _instance != null
@@ -58,9 +59,10 @@ func _apply_information(info: DisplayHelper) -> void:
 		# block repeat calls to some values
 		_information = info
 		 #_aim_camera()
-		display_selected_viewport.set_camera_focus(_information) # _information.get_camera_position2d())
+		
 		display_name.set_text(_information.get_display_name())
 	# allow repeat calls / allow refresh
+	display_selected_viewport.set_camera_focus(_information) # _information.get_camera_position2d())
 	radar_radian_control.apply_information(_information)
 	display_health.set_health_info(_information.get_health_info())
 	purchase_interface.apply_purchase_manager(_information.get_purchaser(0), 0)

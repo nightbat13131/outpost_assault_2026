@@ -4,8 +4,7 @@ class_name UICamera extends Camera2D
 @onready var hide_while_transitioning: Node2D = %HideWhileTransitioning
 
 func move_to(pos: Vector2) -> void: 
-	if pos == position: ## no change needed
-		return
+	
 	prints("A", pos, Time.get_ticks_usec())
 	hide_while_transitioning.hide()
 	if !_is_active():
@@ -13,9 +12,9 @@ func move_to(pos: Vector2) -> void:
 		set_enabled(true)
 		camera_iris.close(true)
 		prints("B1", pos, Time.get_ticks_usec())
-		#position = pos
-		#camera_iris.open()
 	else:
+		if pos == position: ## no change needed
+			return
 		prints("C0", pos, Time.get_ticks_usec())
 		camera_iris.close()
 		await camera_iris.full_closed

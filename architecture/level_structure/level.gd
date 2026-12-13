@@ -127,8 +127,7 @@ func _on_victory() -> void:
 		await victory_dialog.dialog_complete
 	LevelPopUps.request_popup(LevelPopUps.PopupTypes.LEVEL_WIN)
 
-func request_close() -> void:
-	queue_free()
+func _request_close() -> void: queue_free()
 
 static func get_instance() -> Level: return _instance
 
@@ -143,3 +142,7 @@ static func is_outpost_upgrade_allowed(upgrade: PlayerOutpostUpgrades.UpgradeTyp
 	if has_instance():
 		return get_instance().get_level_info().is_player_outpost_upgrade_available(upgrade)
 	return false
+
+static func request_close() -> void:
+	if has_instance():
+		get_instance()._request_close()

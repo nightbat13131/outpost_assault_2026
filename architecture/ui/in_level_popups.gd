@@ -72,6 +72,7 @@ func _request_popup(popup_type: PopupTypes) -> void:
 
 func _on_request_level_select() -> void:
 	LevelSelect.request_activate()
+	Level.request_close()
 	GameLevelUI.request_deactivate()
 	deactivate()
 

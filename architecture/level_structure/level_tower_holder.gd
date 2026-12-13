@@ -47,4 +47,3 @@ func _request_select_child(direction: int) -> void:
 static func request_select_child(direction: int) -> void:
 	if has_instance():
 		get_instance()._request_select_child(direction)
-	

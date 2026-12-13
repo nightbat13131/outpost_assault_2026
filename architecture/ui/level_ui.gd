@@ -44,6 +44,7 @@ static func show_level(level: PackedScene) -> void:
 			get_instance()._show_level(level)
 
 static func request_deactivate() -> void:
+	Level
 	if has_instance():
 		get_instance()._deactivate()
 
