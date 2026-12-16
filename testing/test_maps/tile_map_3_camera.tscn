@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cbrnrqxijffds" path="res://entities/enemy/spawners/spawn_point.gd" id="10_85e20"]
 [ext_resource type="PackedScene" uid="uid://ep5n0oef5o1f" path="res://entities/enemy/spawners/spawner_building2d_1x1.tscn" id="11_sevtk"]
 [ext_resource type="PackedScene" uid="uid://u8siqr8gpo30" path="res://architecture/camera/camera_bundle.tscn" id="12_l5omd"]
+[ext_resource type="Script" uid="uid://dmdjmnjney1yk" path="res://testing/test_scripts/shake_camera.gd" id="12_un7u5"]
 [ext_resource type="TileSet" uid="uid://16wo55d8xusn" path="res://map/ground_direction_tileset_128_hex.tres" id="14_axjm0"]
 [ext_resource type="Script" uid="uid://cpu3yac28ofsg" path="res://testing/test_scripts/test_in_fog.gd" id="14_b622f"]
 [ext_resource type="PackedScene" uid="uid://dkr80d2pi0d41" path="res://addons/guide/debugger/guide_debugger.tscn" id="14_enrm6"]
@@ -69,15 +70,34 @@ offset_bottom = 167.0
 
 [node name="Testing" type="Node" parent="." unique_id=1056903005]
 
-[node name="Button" type="Button" parent="Testing" unique_id=1473628105 node_paths=PackedStringArray("damage_target")]
-offset_left = 1263.0
-offset_top = 319.0
-offset_right = 1374.0
-offset_bottom = 350.0
+[node name="DamageBuilding" type="Button" parent="Testing" unique_id=1473628105 node_paths=PackedStringArray("damage_target")]
+offset_left = 285.0
+offset_top = 619.0
+offset_right = 396.0
+offset_bottom = 650.0
 text = "Deal Damage"
 script = ExtResource("3_tieqq")
-damage_target = NodePath("../../SpawnManager/SpawnerBuilding")
+damage_target = NodePath("../../PlayerOutpost")
 damage_amount = 23.0
+
+[node name="infog" type="Button" parent="Testing" unique_id=1048797231 node_paths=PackedStringArray("holder")]
+offset_left = 546.0
+offset_top = 43.0
+offset_right = 610.0
+offset_bottom = 74.0
+text = "in_fog1"
+script = ExtResource("14_b622f")
+holder = NodePath("../../TowerHolder")
+metadata/_custom_type_script = "uid://byme36t86h4q5"
+
+[node name="ShakeCamera" type="Button" parent="Testing" unique_id=2097152608]
+offset_left = 556.0
+offset_top = 423.0
+offset_right = 675.0
+offset_bottom = 454.0
+text = "Camera Shake"
+script = ExtResource("12_un7u5")
+metadata/_custom_type_script = "uid://byme36t86h4q5"
 
 [node name="Test_DamageZone" type="Area2D" parent="Testing" unique_id=796258337]
 position = Vector2(430, 399)
@@ -96,31 +116,14 @@ metadata/_edit_group_ = true
 shape = SubResource("CircleShape2D_oisr6")
 
 [node name="SpinBox" type="SpinBox" parent="Testing" unique_id=950601344 node_paths=PackedStringArray("_camera_binder")]
-offset_left = 299.0
-offset_top = 29.0
-offset_right = 385.5
-offset_bottom = 60.0
+offset_left = 554.0
+offset_top = 485.0
+offset_right = 640.5
+offset_bottom = 516.0
 script = ExtResource("5_vhete")
 _camera_binder = NodePath("../../CameraBinder")
 
-[node name="ButtonEnhanced" type="Button" parent="Testing" unique_id=1048797231 node_paths=PackedStringArray("holder")]
-offset_left = 546.0
-offset_top = 43.0
-offset_right = 610.0
-offset_bottom = 74.0
-text = "in_fog1"
-script = ExtResource("14_b622f")
-holder = NodePath("../../TowerHolder")
-metadata/_custom_type_script = "uid://byme36t86h4q5"
-
 [node name="CameraBinder" parent="." unique_id=1105577396 instance=ExtResource("12_l5omd")]
-
-[node name="TileMapLayerDirection" type="TileMapLayer" parent="." unique_id=1015020445]
-tile_map_data = PackedByteArray("AAADAP//AQACAAAAAAAEAP7/AQAAAAMAAAAEAP//AQAAAAMAAAAFAAAAAQAEAAAAAAAFAAEAAQAEAAAAAAAGAAEAAQAFAAAAAAAHAP//AQAAAAMAAAAFAP3/AQAAAAMAAAAGAPz/AQAAAAMAAAAHAPv/AQAAAAMAAAAIAPr/AQACAAAAAAAJAPn/AQACAAAAAAAKAPj/AQAAAAMAAAALAPf/AQAAAAMAAAAMAPb/AQAAAAMAAAANAPX/AQAGAAAAAAANAPb/AQAAAAMAAAANAPf/AQAHAAAAAAAOAPf/AQAHAAcAAAAPAPf/AQAHAAMAAAAQAPf/AQAAAAMAAAARAPf/AQADAAAAAAAQAPj/AQAAAAMAAAAPAPn/AQAAAAMAAAAOAPr/AQAAAAMAAAANAPv/AQAAAAMAAAAMAPz/AQAFAAQAAAALAP3/AQAEAAMAAAAKAP7/AQAAAAMAAAAJAP//AQAAAAMAAAAIAAAAAQAAAAMAAAAHAAEAAQAFAAQAAAAFAP//AQAFAAAAAAAGAP//AQAFAAAAAAAGAAIAAQAEAAAAAAAHAAAAAQADAAAAAAALAPz/AQAAAAMAAAAOAPj/AQAAAAMAAAANAPn/AQAAAAMAAAAMAPr/AQAAAAMAAAALAPv/AQAFAAAAAAAKAPz/AQAEAAQAAAAJAP3/AQAAAAMAAAAIAP7/AQAAAAMAAAAKAPv/AQAAAAMAAAAKAPr/AQAGAAYAAAAJAPv/AQAEAAAAAAAJAPr/AQAAAAMAAAAGAAAAAQAAAAMAAAAQAPb/AQAAAAMAAAA=")
-tile_set = ExtResource("14_axjm0")
-navigation_enabled = false
-script = ExtResource("15_438oj")
-view_debug = true
 
 [node name="TowerHolder" type="Node2D" parent="." unique_id=129320635]
 script = ExtResource("18_snibe")
@@ -146,3 +149,10 @@ position = Vector2(302, 762)
 
 [node name="PlayerOutpost" parent="." unique_id=831910580 instance=ExtResource("22_cii4f")]
 position = Vector2(138, 469)
+
+[node name="TileMapLayerDirection" type="TileMapLayer" parent="." unique_id=1015020445]
+tile_map_data = PackedByteArray("AAADAP//AQACAAAAAAAEAP7/AQAAAAMAAAAEAP//AQAAAAMAAAAFAAAAAQAEAAAAAAAFAAEAAQAEAAAAAAAGAAEAAQAFAAAAAAAHAP//AQAAAAMAAAAFAP3/AQAAAAMAAAAGAPz/AQAAAAMAAAAHAPv/AQACAAAAAAAIAPr/AQACAAAAAAAJAPn/AQACAAAAAAAKAPj/AQAAAAMAAAALAPf/AQAAAAMAAAAMAPb/AQAAAAMAAAANAPX/AQAGAAAAAAANAPb/AQAAAAMAAAANAPf/AQAHAAAAAAAOAPf/AQAHAAcAAAAPAPf/AQAHAAMAAAAQAPf/AQAAAAMAAAARAPf/AQADAAAAAAAQAPj/AQAAAAMAAAAPAPn/AQAAAAMAAAAOAPr/AQAAAAMAAAANAPv/AQAAAAMAAAAMAPz/AQAFAAQAAAALAP3/AQAEAAMAAAAKAP7/AQAAAAMAAAAJAP//AQAAAAMAAAAIAAAAAQAAAAMAAAAHAAEAAQAFAAQAAAAFAP//AQAFAAAAAAAGAP//AQAFAAAAAAAGAAIAAQAEAAAAAAAHAAAAAQADAAAAAAALAPz/AQAAAAMAAAAOAPj/AQACAAAAAAANAPn/AQAAAAMAAAAMAPr/AQAAAAMAAAALAPv/AQAFAAAAAAAKAPz/AQAEAAQAAAAJAP3/AQAAAAMAAAAIAP7/AQAAAAMAAAAKAPv/AQAAAAMAAAAKAPr/AQAGAAYAAAAJAPv/AQAEAAAAAAAJAPr/AQAAAAMAAAAGAAAAAQAAAAMAAAAQAPb/AQAGAAAAAAAFAAIAAQAEAAAAAAA=")
+tile_set = ExtResource("14_axjm0")
+navigation_enabled = false
+script = ExtResource("15_438oj")
+view_debug = true

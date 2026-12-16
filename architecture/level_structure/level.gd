@@ -21,7 +21,9 @@ var _trigger_on_wave_complete : Callable
 var _camera_binder: CameraBinder
 var _spawn_manager: SpawnManager
 
-func _init() -> void: _instance = self
+func _init() -> void: 
+	_instance = self
+	tree_exiting.connect(_on_exiting_tree)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -30,6 +32,10 @@ func _ready() -> void:
 	get_level_info().on_level_start()
 	GameSpeed.on_level_start()
 	LevelPopUps.request_popup(LevelPopUps.PopupTypes.CLOSE_ALL) ## handel request reload
+
+func _on_exiting_tree() -> void:
+	if _instance == self:
+		_instance = null
 
 func _call_wave(wave_number: int) -> void: _spawn_manager.call_wave(wave_number)
 

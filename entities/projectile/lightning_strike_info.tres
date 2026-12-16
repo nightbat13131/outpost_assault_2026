@@ -4,5 +4,4 @@
 
 [resource]
 script = ExtResource("1_a33tx")
-_projectile_type = 10
 metadata/_custom_type_script = "uid://dds1m7jnd4mkx"

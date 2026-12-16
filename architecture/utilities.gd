@@ -14,6 +14,8 @@ const DIRECTION_UKNOWN : int = -2
 const DIRECTION_INIT : int = -3
 
 enum ZLayer { 
+	FOG_OF_WAR = 200, 
+	
 	RADAR_DRAW = 100, 
 	LIGHTNING_BOLT = 90 }
 

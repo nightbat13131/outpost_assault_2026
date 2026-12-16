@@ -9,11 +9,12 @@ var tower_children : Array[Foundation]  = []
 
 func _init() -> void:
 	_instance = self
-	print("Tower holder instance ", _instance)
 	tree_exiting.connect(_on_exiting_tree)
 	child_entered_tree.connect(_on_child_entered_tree)
 
-func _on_exiting_tree() -> void: _instance = null
+func _on_exiting_tree() -> void: 
+	if _instance == self:
+		_instance = null
 
 static func has_instance() -> bool: return _instance != null
 

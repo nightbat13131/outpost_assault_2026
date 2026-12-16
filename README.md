@@ -3,6 +3,10 @@ Game release rework of Outpost Assault 2023 game jam entry. Orignal Readme conte
 below. Last I checked (Jan 2026) the quiver.dev site was no longer hosted, but their information was
 still up on github. 
 
+# Code Assist
+## Screen shake 
+Kids Can Code
+https://kidscancode.org/godot_recipes/4.x/2d/screen_shake/index.html
 
 #Resources 
 3D ProgressBar Shader template: https://godotshaders.com/shader/3d-health-bar/

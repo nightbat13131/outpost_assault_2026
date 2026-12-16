@@ -38,7 +38,9 @@ func _apply_dialog(info: DialogInfo) -> void:
 func _on_dialog_complete() -> void: 
 	_display_next()
 
-func _on_exiting_tree() -> void: _instance = null
+func _on_exiting_tree() -> void: 
+	if _instance == self:
+		_instance = null
 
 static func has_instance() -> bool: return _instance != null
 

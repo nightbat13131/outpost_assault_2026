@@ -36,17 +36,13 @@ func _finish_setup() -> void:
 func _setup_display_info() -> void:
 	_display_info = DisplayHelper.new(self, get_health_info(), _upgrade_manager, null)
 
-func _die() -> void:
-	if _instance == self:
-		_instance = null
-	super._die()
-
 func _on_body_entered(body: Node2D) -> void:
 	if body is EnemyUnit:
 		body.on_outpost_entered(self)
 
 func _on_tree_exiting() -> void:
-	_instance = null
+	if _instance == self:
+		_instance = null
 
 func _on_upgrades_changed() -> void:
 	var rate := _outpost_upgrades.get_hp_repair_per_second()
@@ -56,6 +52,10 @@ func _on_upgrades_changed() -> void:
 func _on_heal_timout() -> void:
 	if get_health_info().try_heal(get_outpost_upgrades().get_hp_repair_per_second()):
 		Utilities.node_flash(self, Color.GREEN)
+
+func take_damage(damage_delt: float) -> void: 
+	super.take_damage(damage_delt)
+	CameraBinder.camera_shake()
 
 static func has_instance() -> bool: return _instance != null
  

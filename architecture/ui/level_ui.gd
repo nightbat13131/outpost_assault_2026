@@ -18,7 +18,9 @@ func _ready() -> void:
 	else: 
 		full_screen.move_child(level_controls, -1)
 
-func _on_exiting_tree() -> void: _instance = null
+func _on_exiting_tree() -> void: 
+	if _instance == self:
+		_instance = null
 
 func activate() -> void:
 	set_physics_process(true)

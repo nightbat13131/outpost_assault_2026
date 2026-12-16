@@ -9,6 +9,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	get_viewport().size_changed.connect(queue_redraw)
+	Utilities.configure_z_index(self, Utilities.ZLayer.FOG_OF_WAR)
 
 func apply_bounds(camera_bounds: CameraBounds) -> void:
 	position = camera_bounds.get_limit_rect().position
@@ -43,7 +44,9 @@ func _draw() -> void:
 func _is_within_game_view(global_pos: Vector2) -> bool:
 	return Rect2(position, size).has_point(get_parent().to_local(global_pos) )
 
-func _on_exiting_tree() -> void: _instance = null
+func _on_exiting_tree() -> void:
+	if _instance == self:
+		_instance = null
 
 static func has_instance() -> bool: return _instance != null
 

@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://doudm4lpj5ye6" path="res://architecture/settings/settings.gd" id="1_8nmp5"]
 [ext_resource type="Script" uid="uid://bijlonlvusuow" path="res://testing/test_scripts/debuging_settings.gd" id="2_8rmc1"]
+[ext_resource type="Texture2D" uid="uid://dwar38ssbsohp" path="res://architecture/cursors/tilemap.png" id="2_b80bf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86tsd"]
+atlas = ExtResource("2_b80bf")
+region = Rect2(68, 68, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jhbhx"]
+load_path = "res://.godot/imported/tilemap.png-6fb0491b92b13d63451957b4f0f63601.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5nmy"]
+atlas = SubResource("CompressedTexture2D_jhbhx")
+region = Rect2(68, 51, 16, 16)
 
 [node name="Settings" type="Control" unique_id=2059613835 node_paths=PackedStringArray("text_speed", "auto_advance_text")]
 layout_mode = 3
@@ -11,19 +23,56 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8nmp5")
-text_speed = NodePath("VBoxContainer_text_speed/TextSpeed")
-auto_advance_text = NodePath("VBoxContainer_text_speed/HBoxContainer2/auto_advance_text")
+text_speed = NodePath("VBoxContainer/VBoxContainer_text_speed/TextSpeed")
+auto_advance_text = NodePath("VBoxContainer/VBoxContainer_text_speed/HBoxContainer2/auto_advance_text")
 
-[node name="VBoxContainer_text_speed" type="VBoxContainer" parent="." unique_id=727897586]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1307723477]
 layout_mode = 0
-offset_right = 200.0
-offset_bottom = 62.0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="VBoxContainer_text_speed" unique_id=40799349]
+[node name="VisualEffects" type="VBoxContainer" parent="VBoxContainer" unique_id=447596652]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/VisualEffects" unique_id=64547017]
+layout_mode = 2
+text = "Screen Shake"
+
+[node name="ScreenShake" type="HSlider" parent="VBoxContainer/VisualEffects" unique_id=1960178053]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.25
+value = 0.75
+tick_count = 5
+ticks_on_borders = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VisualEffects" unique_id=735056004]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VisualEffects/HBoxContainer" unique_id=1147573993]
+layout_mode = 2
+texture = SubResource("AtlasTexture_86tsd")
+
+[node name="Control" type="Control" parent="VBoxContainer/VisualEffects/HBoxContainer" unique_id=1711001954]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/VisualEffects/HBoxContainer" unique_id=510377413]
+layout_mode = 2
+texture = SubResource("AtlasTexture_j5nmy")
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1789310749]
+layout_mode = 2
+
+[node name="VBoxContainer_text_speed" type="VBoxContainer" parent="VBoxContainer" unique_id=727897586]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer_text_speed" unique_id=40799349]
 layout_mode = 2
 text = "Text Speed"
 
-[node name="TextSpeed" type="HSlider" parent="VBoxContainer_text_speed" unique_id=1170081499]
+[node name="TextSpeed" type="HSlider" parent="VBoxContainer/VBoxContainer_text_speed" unique_id=1170081499]
 unique_name_in_owner = true
 layout_mode = 2
 min_value = 5.0
@@ -33,29 +82,29 @@ tick_count = 10
 ticks_on_borders = true
 ticks_position = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer_text_speed" unique_id=1767644034]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_text_speed" unique_id=1767644034]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer_text_speed/HBoxContainer" unique_id=330928089]
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer_text_speed/HBoxContainer" unique_id=330928089]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Slow"
 
-[node name="Label2" type="Label" parent="VBoxContainer_text_speed/HBoxContainer" unique_id=389507921]
+[node name="Label2" type="Label" parent="VBoxContainer/VBoxContainer_text_speed/HBoxContainer" unique_id=389507921]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Fast"
 horizontal_alignment = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer_text_speed" unique_id=867031968]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_text_speed" unique_id=867031968]
 layout_mode = 2
 
-[node name="auto_advance_text" type="CheckBox" parent="VBoxContainer_text_speed/HBoxContainer2" unique_id=1854814220]
+[node name="auto_advance_text" type="CheckBox" parent="VBoxContainer/VBoxContainer_text_speed/HBoxContainer2" unique_id=1854814220]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="VBoxContainer_text_speed/HBoxContainer2" unique_id=1072317122]
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer_text_speed/HBoxContainer2" unique_id=1072317122]
 layout_mode = 2
 text = "Auto Advance Text"
 
