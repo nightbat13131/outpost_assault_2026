@@ -8,12 +8,13 @@
 size_flags_horizontal = 0
 columns = 3
 script = ExtResource("1_48q0m")
+_button_group = ExtResource("2_t6kuq")
 
 [node name="Button_4" type="Button" parent="." unique_id=1037808656]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_t6kuq")
-text = "4.0"
+text = "4x"
 script = ExtResource("3_tsiwd")
 multiplier = 4.0
 
@@ -21,7 +22,7 @@ multiplier = 4.0
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_t6kuq")
-text = "2.0"
+text = "2x"
 script = ExtResource("3_tsiwd")
 multiplier = 2.0
 
@@ -29,7 +30,7 @@ multiplier = 2.0
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_t6kuq")
-text = "1.0"
+text = "1x"
 script = ExtResource("3_tsiwd")
 multiplier = 1.0
 
@@ -37,7 +38,7 @@ multiplier = 1.0
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_t6kuq")
-text = "0.5"
+text = "0.50"
 script = ExtResource("3_tsiwd")
 multiplier = 0.5
 
@@ -53,7 +54,7 @@ multiplier = 0.25
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_t6kuq")
-text = "0.0"
+text = "||"
 script = ExtResource("3_tsiwd")
 
 [node name="Control" type="Control" parent="." unique_id=1016096669]

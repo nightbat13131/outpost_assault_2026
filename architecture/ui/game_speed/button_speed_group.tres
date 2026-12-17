@@ -1,3 +1,8 @@
-[gd_resource type="ButtonGroup" format=3 uid="uid://dvy682buqahc4"]
+[gd_resource type="ButtonGroup" script_class="ButtonGroup_Speed" format=3 uid="uid://dvy682buqahc4"]
+
+[ext_resource type="Script" uid="uid://bdaea4616wwqc" path="res://architecture/ui/game_speed/speed_buttongroup.gd" id="1_8hkyp"]
 
 [resource]
+resource_local_to_scene = false
+allow_unpress = true
+script = ExtResource("1_8hkyp")
