@@ -27,8 +27,8 @@ func get_rotation_speed_radian() -> float:
 		out *= 1.0 + (gear_level * gear_level * FoundationUpgrades.RANK_EXPAND_GEAR)
 	return out
 
-func get_projectile_damage() -> float: 
-	var out = super.get_projectile_damage()
+func get_damage_amount() -> float: 
+	var out = super.get_damage_amount()
 	if get_upgrades():
 		var cooling_level := get_upgrades().get_upgrade_level(FoundationUpgrades.UpgradeTypes.COOLING)
 		match get_tower_type():

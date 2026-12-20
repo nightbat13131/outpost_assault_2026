@@ -12,11 +12,9 @@ func setup(upgrades: FoundationUpgrades, health_ui: HealthUI, clip_reload_ui: Cl
 			_shooter = each_child
 			_radar_sensor = _shooter.get_radar_sensor()
 			_shooter.set_reload_info(get_reload_info())
-			
 			_shooter.set_targetting_masks(get_tower_info().get_target_collision_layers())
-			
 			_shooter.set_radar_shape(get_radar_shape())
-			_shooter.set_projectile_info(get_tower_info().get_projectile_info())
+			_shooter.set_damage_dealer_info(get_tower_info().get_damage_dealer_info())
 			configure_default_rotation(_default_rotation_glob, true, false, true)
 
 func configure_default_rotation(glob_degree: float, default_global_on : bool, parent_foward_on: bool,   instant_rotation: bool) -> void:

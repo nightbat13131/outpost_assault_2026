@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/dialogue.svg")
 class_name DialogGroup extends Resource
 
 signal dialog_complete

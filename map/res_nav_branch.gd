@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/compass.svg")
 @tool
 class_name NavigationLeg extends Resource
 

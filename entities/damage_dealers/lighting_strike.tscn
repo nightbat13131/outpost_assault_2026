@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://bfkl678rv1avw"]
 
-[ext_resource type="Script" uid="uid://fskvvi2d1tol" path="res://entities/damage_dealers/damage_dealer.gd" id="1_2nyxx"]
-[ext_resource type="Script" uid="uid://dlteec5f3b58a" path="res://entities/damage_dealers/line_lightning_strike.gd" id="3_4qf5o"]
+[ext_resource type="Script" uid="uid://coiusi0rs0k5d" path="res://entities/damage_dealers/damagedealer_lighting_strike.gd" id="1_vdthc"]
+[ext_resource type="Script" uid="uid://dlteec5f3b58a" path="res://entities/damage_dealers/line_lightning_strike.gd" id="2_ofm6r"]
 
 [sub_resource type="Curve" id="Curve_4qf5o"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.23843417, 1), 0.0, 0.0, 0, 0, Vector2(0.4661922, 0), 0.0, 0.0, 0, 0, Vector2(0.7402135, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 5
 
 [node name="LightningStrike" type="Node2D" unique_id=9973075]
-script = ExtResource("1_2nyxx")
+script = ExtResource("1_vdthc")
 metadata/_custom_type_script = "uid://fskvvi2d1tol"
 
 [node name="LightningVisual" type="Line2D" parent="." unique_id=638401016]
 z_index = 90
 z_as_relative = false
-points = PackedVector2Array(0, 0, 149.91696, -4.9902024, 111.98338, -32.72358, 280.51904, -38.514328, 243.51744, -55.09185, 393.9231, -69.459274)
+points = PackedVector2Array(0, 0, 149.83601, 7.0119348, 116.128334, -11.194612, 282.27634, 17.775833, 247.46689, -24.179388, 400, 0)
 width_curve = SubResource("Curve_4qf5o")
 default_color = Color(0.93, 0.90923, 0.3069, 0.6509804)
 texture_mode = 2
-script = ExtResource("3_4qf5o")
+script = ExtResource("2_ofm6r")
 _segments = 3
 _distance = 400.0
-_angle = -10.0
+_angle = 0.0
 _arch = 25.0

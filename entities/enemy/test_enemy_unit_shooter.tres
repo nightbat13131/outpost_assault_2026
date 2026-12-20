@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bgsj5t26153la" path="res://entities/enemy/enemy_unit_info.gd" id="1_remxi"]
 [ext_resource type="Script" uid="uid://dld23owmrweec" path="res://entities/enemy/reload_info_enemy.gd" id="3_2cbf8"]
 
-[sub_resource type="Resource" id="Resource_pr3ip"]
+[sub_resource type="Resource" id="Resource_j8tll"]
 script = ExtResource("1_cio0d")
 metadata/_custom_type_script = "uid://dds1m7jnd4mkx"
 
@@ -26,7 +26,7 @@ script = ExtResource("1_remxi")
 _enemy_type = 1
 _radar_shape = SubResource("Resource_2m0ql")
 _reload_info = SubResource("Resource_y7cgn")
-_projectile = SubResource("Resource_pr3ip")
+_damage_dealer = SubResource("Resource_j8tll")
 speed = 145.0
 max_health = 20.0
 kill_reward = 60.0

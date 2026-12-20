@@ -11,6 +11,9 @@ class_name NavPointWeight extends Resource
 var _nav_point : NavPoint
 var _parent : Node2D
 
+func _init() -> void:
+	assert(false) # dec 20 -  I don't think this class is being used anymore
+
 func set_parent(node: Node2D) -> void: 
 	_parent = node
 

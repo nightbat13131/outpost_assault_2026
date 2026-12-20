@@ -36,9 +36,7 @@ const LINE_WIDTH := 1.0
 func _ready() -> void:
 	Utilities.configure_z_index(self, Utilities.ZLayer.LIGHTNING_BOLT)
 
-func set_global_target(glob_position: Vector2) -> void:
-	_distance = global_position.distance_to(glob_position)
-	_angle = rad_to_deg( global_position.angle_to_point(glob_position) )
+func set_global_target(glob_position: Vector2) -> void: _distance = global_position.distance_to(glob_position)
 
 func recalculate() -> void: _refresh_line()
 
@@ -87,8 +85,6 @@ func _draw() -> void:
 			draw_line(_center, _point, color, LINE_WIDTH)
 			
 			draw_circle(_center, _radius, color, false, LINE_WIDTH)
-			
-
 
 func _draw_1() -> void:
 	_refresh_line() 

@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/speech_bubble.svg")
 class_name DialogInfo extends Resource
 # http://www.zombieipsum.com/
 

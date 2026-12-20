@@ -6,7 +6,7 @@ const EVENT_DIE = "die"
 const EVENT_JUST_SHOT = "just_shoot"
 const EVENT_HAS_AMMO = "clip_ready"
 
-var _projectile_info : ProjectileInfo : set = set_projectile_info, get = get_projectile_info
+var _damage_dealer_info : DamageDealerInfo : set = set_damage_dealer_info, get = get_damage_dealer_info
 
 @export var _muzzle_order := ShooterMuzzles.MuzzleOrder.SINGLE
 
@@ -26,24 +26,24 @@ var _use_default_roation_parent_forward := false
 var _reload_info : ReloadInfo : set = set_reload_info
 var _radar_shape : RadarShapeInfo : set = set_radar_shape, get = get_radar_shape
 @onready var _radar_sensor: RadarSensor = %RadarSensor
-@onready var _aiming_sights: AimingSights = %AimingSights
+@export var _aiming_sights: AimingSights 
+@export var _muzzles: ShooterMuzzles
 @onready var _state_machine: StateChart = %ShooterStateChart
-@onready var _muzzles: ShooterMuzzles = %Muzzles
-
 
 func _ready() -> void:
 	_state_machine.propagate_call("set_shooter", [self])
 	_state_machine.propagate_call("set_radar_sensor", [_radar_sensor])
 	_radar_sensor.set_shooter.call_deferred(self)
 
-func set_projectile_info(info: ProjectileInfo) -> void: _projectile_info = info
+func set_damage_dealer_info(info: DamageDealerInfo) -> void: _damage_dealer_info = info
 
-func get_projectile_info() -> ProjectileInfo: return _projectile_info
+func get_damage_dealer_info() -> DamageDealerInfo: return _damage_dealer_info
 
 func set_radar_shape(shape_info: RadarShapeInfo) -> void: 
 	_radar_shape = shape_info
 	_radar_sensor.set_radar_shape_info(shape_info)
-	_aiming_sights.set_radar_shape(shape_info)
+	if _aiming_sights:
+		_aiming_sights.set_radar_shape(shape_info)
 	if _limit_roation:
 		## TODO: consider the connection between limiting rotation and radar shape
 		_radar_shape._arch_degrees = _rotation_limit_deg
@@ -88,19 +88,19 @@ func send_event(event: String) -> void:
 
 func get_rotation_speed_radian() -> float: return deg_to_rad(_rotation_speed_deg_sec)
 
-func get_projectile_damage() -> float: 
-	if get_projectile_info():
-		return get_projectile_info().get_damage()
+func get_damage_amount() -> float: 
+	if get_damage_dealer_info():
+		return get_damage_dealer_info().get_damage()
 	return 1.0
 
 func get_projectile_speed() -> float: 
-	if get_projectile_info():
-		return get_projectile_info().get_speed()
+	if get_damage_dealer_info():
+		return get_damage_dealer_info().get_speed()
 	return 100.0
 
 func get_projectile_spread_radian() -> float: 
-	if get_projectile_info():
-		return get_projectile_info().get_projectile_spread_radian()
+	if get_damage_dealer_info():
+		return get_damage_dealer_info().get_projectile_spread_radian()
 	return randf_range(-1.0, 1.0)
 
 #endregion
@@ -110,6 +110,8 @@ func get_radar_shape() -> RadarShapeInfo: return _radar_shape
 func get_radar_sensor() -> RadarSensor: return _radar_sensor
 
 func get_reload_info() -> ReloadInfo: return _reload_info
+
+#region StateSupport
 
 ## Called by the State Machine
 func state_process(modded_delta: float) -> void:
@@ -179,42 +181,46 @@ func try_shoot(_target : Node2D = null) -> void:
 	if _is_aim_colliding():
 		_shoot(_target)
 
+#endregion
+
 func _shoot(_target : Node2D = null) -> void:
-	if _projectile_info == null:
-		push_error("no projectile information to shoot with")
+	if get_damage_dealer_info() == null:
+		push_error("no damage dealer information shoot with")
 		return
-	var damage_dealer : DamageDealer # = _projectile.instantiate()
+	var damage_dealer : DamageDealer 
 	var shot_count := 0
-	for each_position in get_muzzle_locations():
-		damage_dealer = get_projectile_info().get_projectile()
-		damage_dealer.setup_location(each_position)
-		damage_dealer.set_global_rotation(global_rotation + get_projectile_spread_radian())
-		damage_dealer.set_speed(get_projectile_speed())
-		damage_dealer.set_damage(get_projectile_damage())
-		damage_dealer.set_lifespan(get_projectile_range() * get_projectile_speed())
-		damage_dealer.set_collision_mask(_radar_sensor.get_collision_mask())
-		damage_dealer.set_target_limit(_projectile_info.get_max_impact_count())
-	#	projectile.setup(
-	#		each_position, 
-	#		global_rotation + get_projectile_spread_radian(), 
-	#		get_projectile_speed(), 
-	#		get_projectile_damage(),
-	#		get_projectile_range(),
-	#		_radar_sensor.get_collision_mask(),
-	#		_projectile_info.get_max_impact_count()
-	#		)
+	for each_position in get_muzzle_locations(_target):
+		damage_dealer = _get_damage_dealer(each_position, _target)
 		if TowerHolder.add_damage_dealer(damage_dealer):
-		#TowerHolder.get_instance():
-			#TowerHolder.get_instance().add_child(damage_dealer)
 			shot_count += 1
 		else:
 			push_warning("no home for projetile to get added to")
 			add_child(damage_dealer)
 	get_reload_info().shots_fired(shot_count)
 
-func _is_aim_colliding() -> bool: return _aiming_sights.is_colliding()
+func _get_damage_dealer(starting_location : Vector2, _target : Object) -> DamageDealer:
+	var damage_dealer : DamageDealer = get_damage_dealer_info().get_damage_dealer()
+	if damage_dealer == null:
+		push_warning("failed to load a damage_dealer")
+	else:
+		damage_dealer.setup_location(starting_location)
+		damage_dealer.set_global_rotation(global_rotation + get_projectile_spread_radian())
+		damage_dealer.set_speed(get_projectile_speed())
+		damage_dealer.set_damage(get_damage_amount())
+		damage_dealer.set_lifespan(_get_farthest_range() * get_projectile_speed())
+		damage_dealer.set_collision_mask(_radar_sensor.get_collision_mask())
+		damage_dealer.set_target_limit(get_damage_dealer_info().get_max_impact_count())
+	return damage_dealer
 
-func get_muzzle_locations() -> Array[Vector2]: return _muzzles.get_muzzle_locations(_muzzle_order)
+func _is_aim_colliding() -> bool: 
+	if _aiming_sights:
+		return _aiming_sights.is_colliding()
+	return true
+
+func get_muzzle_locations(_target : Object = null) -> Array[Vector2]: 
+	if _muzzles:
+		return _muzzles.get_muzzle_locations(_muzzle_order)
+	return [global_position]
 
 func die() -> void:
 	if get_reload_info():
@@ -222,7 +228,7 @@ func die() -> void:
 	_radar_sensor.die()
 	send_event(EVENT_DIE)
 
-func get_projectile_range() -> float: return _radar_shape.get_outer_radius()
+func _get_farthest_range() -> float: return _radar_shape.get_outer_radius()
 
 func set_parent_hovered(is_hover: bool ) -> void: _radar_sensor.set_parent_hovered(is_hover)
 

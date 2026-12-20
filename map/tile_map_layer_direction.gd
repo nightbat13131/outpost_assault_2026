@@ -51,7 +51,9 @@ const _VERTICAL_OFFSET_DIRECTIONS : Array[TileSet.CellNeighbor] = [
 ## Cord : Distance 
 var _path_distances: Dictionary[Vector2i, float] = {}
 
-func _init() -> void: tree_exiting.connect(_on_exiting_tree)
+func _init() -> void: 
+	## _unit_spawn_type NOT available during _init
+	tree_exiting.connect(_on_exiting_tree)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -62,7 +64,8 @@ func _ready() -> void:
 	_instances[_unit_spawn_type] = self
 
 func _on_exiting_tree() -> void: 
-	_instances.erase(_unit_spawn_type)
+	if _instances.get(_unit_spawn_type) == self:
+		_instances.erase(_unit_spawn_type)
 
 static func get_instance(unit_spawn_type: EnemyUnitInfo.EnemySpawnTypes) -> TileMapLayer_Directions: 
 	if has_instance(unit_spawn_type):

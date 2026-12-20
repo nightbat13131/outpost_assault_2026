@@ -1,4 +1,5 @@
 @tool
+@icon ("res://addons/at-icons/node/orbit.svg")
 class_name RadarShapeInfo extends Resource
 
 signal shape_changed

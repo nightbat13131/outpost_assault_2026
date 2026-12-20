@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/badge.svg")
 class_name CoinTextures extends Resource
 
 static var icon_resources : Array[CoinTextures] = []

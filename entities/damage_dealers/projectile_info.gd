@@ -1,13 +1,14 @@
-class_name ProjectileInfo extends ProjectileInfo_reference
+@icon ("res://addons/at-icons/node/bullseye.svg")
+class_name  DamageDealerInfo  extends DamageDealerInfo_Reference
 
-@export var _projectile_type := ProjectileType.BULLET
+@export var _damage_dealer_type := DamageDealerType.BULLET
 @export var _speed : float = 500.0
 @export var _damage := 3.0
 @export var _projectile_spread_deg := 1.0
 @export var _max_impact_count := 1
 
-func get_projectile() -> DamageDealer:
-	var packed : PackedScene = load(get_projectile_type_path(_projectile_type))
+func get_damage_dealer() -> DamageDealer:
+	var packed : PackedScene = load(get_damage_dealer_type_path(_damage_dealer_type))
 	if packed:
 		return packed.instantiate()
 	return null

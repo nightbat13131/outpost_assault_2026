@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bnq17whyaut71" path="res://map/tile_map_dual_grid_logic_layer.gd" id="7_wryye"]
 [ext_resource type="Script" uid="uid://cirjfxlvae6nx" path="res://entities/enemy/spawners/spawn_manager.gd" id="10_qc6ws"]
 [ext_resource type="Script" uid="uid://r0ygm2bqav7d" path="res://entities/enemy/spawners/spawner.gd" id="11_t4oyr"]
-[ext_resource type="PackedScene" uid="uid://cpfajst60unk2" path="res://entities/player/foundations/2d/tower_foundation_og.tscn" id="11_x8e3a"]
+[ext_resource type="PackedScene" uid="uid://csps68oo083y1" path="res://entities/player/foundations/2d/tower_foundation_radio.tscn" id="11_x8e3a"]
 [ext_resource type="Script" uid="uid://cbrnrqxijffds" path="res://entities/enemy/spawners/spawn_point.gd" id="12_uulvb"]
 [ext_resource type="PackedScene" uid="uid://u8siqr8gpo30" path="res://architecture/camera/camera_bundle.tscn" id="15_7i63j"]
 [ext_resource type="PackedScene" uid="uid://dnjfh8iuvd8x5" path="res://entities/player/player_outpost/player_outpost.tscn" id="16_p5dyt"]
@@ -88,9 +88,9 @@ metadata/_custom_type_script = "uid://cbrnrqxijffds"
 script = ExtResource("17_t84e2")
 metadata/_edit_lock_ = true
 
-[node name="TowerFoundation_OG" parent="TowerHolder" unique_id=400182285 instance=ExtResource("11_x8e3a")]
-position = Vector2(575, 576)
-starting_tower = -21
+[node name="TowerFoundation_Radio" parent="TowerHolder" unique_id=400182285 instance=ExtResource("11_x8e3a")]
+position = Vector2(611, 458)
+starting_tower = 10
 
 [node name="PlayerOutpost" parent="." unique_id=831910580 instance=ExtResource("16_p5dyt")]
 position = Vector2(1428, 148)

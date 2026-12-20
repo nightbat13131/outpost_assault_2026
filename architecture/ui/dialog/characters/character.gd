@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node3d/skull.svg")
 class_name Character extends Resource
 
 const ANIMATION_TALK  = 'talk'

@@ -1,4 +1,4 @@
-#@icon("SkeletonPreview") # https://godotengine.github.io/editor-icons/
+
 class_name EnemyUnitInfo extends EnemyUnitInfo_reference
 ## TODO: upgrade from spawn tower to make numbers go up
 signal die
@@ -7,7 +7,7 @@ signal die
 
 @export var _radar_shape: RadarShapeInfo: get = get_radar_shape
 @export var _reload_info : ReloadInfo_Enemy: get = get_reload_info
-@export var _projectile : ProjectileInfo
+@export var _damage_dealer : DamageDealerInfo : get = get_damage_dealer_info
 var _health_info: HealthInfo
 #var _enemy : EnemyUnit
 
@@ -24,8 +24,6 @@ var _health_info: HealthInfo
 @export var kill_reward := 100.0 : get = get_kill_reward
 
 @export var _range := 150.0: get = get_range
-
-
 
 func set_enemy(_unit: EnemyUnit) -> void:
 	#_enemy = unit
@@ -70,4 +68,4 @@ func get_radar_shape() -> RadarShapeInfo: return _radar_shape
 
 func get_reload_info() -> ReloadInfo_Enemy: return _reload_info
 
-func get_projectile_info() -> ProjectileInfo: return _projectile
+func get_damage_dealer_info() -> DamageDealerInfo: return _damage_dealer

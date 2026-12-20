@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/mouse.svg")
 class_name CustomCursor extends Resource
 # TODO: settings that let the user chose between cursor themes
 

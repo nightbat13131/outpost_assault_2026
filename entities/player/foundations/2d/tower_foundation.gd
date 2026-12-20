@@ -1,7 +1,5 @@
 class_name TowerFoundation extends Foundation
 
-
-
 const FACING_RADIAN_SNAP = TAU/16
 
 @export var upgrades : FoundationUpgrades

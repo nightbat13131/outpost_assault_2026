@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/numbers.svg")
 class_name ReloadInfo extends Resource
 ## when firing, the bar goes down a % for the clip value instead of down to 0 right away? 
 

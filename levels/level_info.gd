@@ -1,4 +1,5 @@
 @tool
+@icon ("res://addons/at-icons/node2d/map.svg")
 class_name LevelInfo extends Resource
 
 enum SaveFile_LevelID  { ## changing these numbers may break save files

@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/ladder.svg")
 class_name FoundationUpgrades extends Resource
 
 enum UpgradeTypes {RADAR = 0, GEAR = 1, COOLING = 2}

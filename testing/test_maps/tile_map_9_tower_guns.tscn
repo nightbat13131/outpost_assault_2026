@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://dddpnw3b40kmo" path="res://architecture/camera/camera_bounds.gd" id="5_x2oqj"]
 [ext_resource type="TileSet" uid="uid://bm8a57xwws6gu" path="res://map/ground_logic_tileset_128.tres" id="6_lo8hc"]
 [ext_resource type="Script" uid="uid://bnq17whyaut71" path="res://map/tile_map_dual_grid_logic_layer.gd" id="7_02rba"]
-[ext_resource type="Script" uid="uid://msom3gj4mhg6" path="res://map/nav_helper.gd" id="8_0k2c1"]
 [ext_resource type="Script" uid="uid://cirjfxlvae6nx" path="res://entities/enemy/spawners/spawn_manager.gd" id="9_u03fd"]
 [ext_resource type="Script" uid="uid://r0ygm2bqav7d" path="res://entities/enemy/spawners/spawner.gd" id="10_2wip0"]
 [ext_resource type="Script" uid="uid://cbrnrqxijffds" path="res://entities/enemy/spawners/spawn_point.gd" id="11_7mq7h"]
@@ -51,11 +50,6 @@ metadata/_custom_type_script = "uid://dddpnw3b40kmo"
 
 [sub_resource type="Resource" id="Resource_kwkdg"]
 script = ExtResource("17_pm7gi")
-upgrade_levels = Dictionary[int, int]({
-0: 3,
-1: 0,
-2: 0
-})
 metadata/_custom_type_script = "uid://mlap6q5cc1d1"
 
 [node name="Test_Level_9" type="Node2D" unique_id=820054972]
@@ -80,7 +74,6 @@ position = Vector2(917, 620)
 position = Vector2(1150, 530)
 
 [node name="CameraBinder" parent="." unique_id=1105577396 instance=ExtResource("4_gyp3u")]
-debug = false
 testing_index = 3
 bounds = Array[ExtResource("5_x2oqj")]([SubResource("Resource_qmthx"), SubResource("Resource_l7wik"), SubResource("Resource_a1ku7"), SubResource("Resource_u1qnl")])
 
@@ -90,44 +83,14 @@ tile_set = ExtResource("6_lo8hc")
 script = ExtResource("7_02rba")
 metadata/_edit_lock_ = true
 
-[node name="navPoints" type="Node" parent="." unique_id=139183707]
-
-[node name="NavPoint_NW" type="Node2D" parent="navPoints" unique_id=401102862 node_paths=PackedStringArray("next_targets")]
-unique_name_in_owner = true
-position = Vector2(382, 385)
-script = ExtResource("8_0k2c1")
-next_targets = [NodePath("../NavPoint_NE"), NodePath("../NavPoint_SW")]
-
-[node name="NavPoint_NE" type="Node2D" parent="navPoints" unique_id=998014482 node_paths=PackedStringArray("next_targets")]
-unique_name_in_owner = true
-position = Vector2(1579, 317)
-script = ExtResource("8_0k2c1")
-next_targets = [NodePath("../NavPoint_NW"), NodePath("../NavPoint_SE")]
-target_distance = 50.0
-
-[node name="NavPoint_SW" type="Node2D" parent="navPoints" unique_id=1216681468 node_paths=PackedStringArray("next_targets")]
-unique_name_in_owner = true
-position = Vector2(404, 1056)
-script = ExtResource("8_0k2c1")
-next_targets = [NodePath("../NavPoint_NW"), NodePath("../NavPoint_SE")]
-target_distance = 100.0
-
-[node name="NavPoint_SE" type="Node2D" parent="navPoints" unique_id=1538346497 node_paths=PackedStringArray("next_targets")]
-unique_name_in_owner = true
-position = Vector2(1590, 1090)
-script = ExtResource("8_0k2c1")
-next_targets = [NodePath("../NavPoint_SW"), NodePath("../NavPoint_NE")]
-target_distance = 100.0
-
 [node name="SpawnManager" type="Node2D" parent="." unique_id=1833308816]
 script = ExtResource("9_u03fd")
 _debug = true
 metadata/_edit_lock_ = true
 
-[node name="Spawner" type="Node2D" parent="SpawnManager" unique_id=1829100475 node_paths=PackedStringArray("spawn_points")]
+[node name="Spawner" type="Node2D" parent="SpawnManager" unique_id=1829100475]
 position = Vector2(273, 212)
 script = ExtResource("10_2wip0")
-spawn_points = [NodePath("SpawnPoint")]
 _inital_delay = 3.0
 _pulse_gap = 3.0
 _pulse_per_wave = -1
@@ -146,10 +109,9 @@ script = ExtResource("11_7mq7h")
 unit_types = Array[int]([100, 200, 300])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
 
-[node name="Spawner2" type="Node2D" parent="SpawnManager" unique_id=919749807 node_paths=PackedStringArray("spawn_points")]
+[node name="Spawner2" type="Node2D" parent="SpawnManager" unique_id=919749807]
 position = Vector2(273, 212)
 script = ExtResource("10_2wip0")
-spawn_points = [NodePath("SpawnPoint")]
 _pulse_gap = 3.0
 _pulse_per_wave = -1
 _hard_spawn_cap = 1

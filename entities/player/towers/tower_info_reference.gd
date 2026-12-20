@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/mesh/stylus_tap.svg")
 class_name TowerInfo_reference extends Resource
 ## TODO: tower values will be effected by foundation and global upgrades
 

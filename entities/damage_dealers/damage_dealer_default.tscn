@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://du58lhcg27607"]
 
 [ext_resource type="Script" uid="uid://fskvvi2d1tol" path="res://entities/damage_dealers/damage_dealer.gd" id="1_g83t3"]
-[ext_resource type="Texture2D" uid="uid://cguwfqtjm6tlp" path="res://icon.svg" id="2_dy58s"]
+[ext_resource type="Texture2D" uid="uid://bprhcoty4m42s" path="res://addons/at-icons/node3d/cross.svg" id="2_g83t3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86tsd"]
 size = Vector2(30, 30)
@@ -10,9 +10,8 @@ size = Vector2(30, 30)
 script = ExtResource("1_g83t3")
 _target_detection_area = NodePath("Area2D")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1345861543]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_dy58s")
+[node name="Cross" type="Sprite2D" parent="." unique_id=1970193253]
+texture = ExtResource("2_g83t3")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=749525882]
 

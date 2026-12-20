@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/floppy_disk.svg")
 @abstract
 class_name SaveSlot extends Resource
 

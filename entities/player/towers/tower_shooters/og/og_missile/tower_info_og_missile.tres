@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_nb0o7"]
 script = ExtResource("1_cw07u")
-_projectile_type = 2
+_damage_dealer_type = 2
 _speed = 400.0
 _damage = 25.0
 _projectile_spread_deg = 0.0
@@ -29,6 +29,6 @@ script = ExtResource("1_1mgsd")
 my_type = -23
 _radar_shape = SubResource("Resource_ncdix")
 _reload_info = SubResource("Resource_6ngp7")
-_projectile = SubResource("Resource_nb0o7")
+_damage_dealer = SubResource("Resource_nb0o7")
 _target_layers = Array[int]([10, 5])
 metadata/_custom_type_script = "uid://dy47gmggu5xbd"

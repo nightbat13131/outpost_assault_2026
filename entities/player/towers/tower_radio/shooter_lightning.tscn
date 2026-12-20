@@ -1,28 +1,110 @@
 [gd_scene format=3 uid="uid://dgn5620gcexuf"]
 
-[ext_resource type="PackedScene" uid="uid://cjv1k5x0a1urk" path="res://entities/shooter_shared/shooter_base.tscn" id="1_alq3l"]
 [ext_resource type="Script" uid="uid://cjmvr0iyiq8r6" path="res://entities/player/towers/tower_radio/shooter_lightning.gd" id="2_1b3ef"]
+[ext_resource type="PackedScene" uid="uid://b7a6ttcmbwhq2" path="res://entities/shooter_shared/radar_sensor.tscn" id="2_knwjq"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_4fgpl"]
+[ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="4_qwiw1"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="5_i3xxn"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="6_frf52"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="7_xfexn"]
+[ext_resource type="Script" uid="uid://bwgum55snc43l" path="res://entities/states/shooter_state_no_target.gd" id="8_bjau7"]
+[ext_resource type="Script" uid="uid://cho05s6mj1i8g" path="res://entities/states/shooter_state_has_target.gd" id="9_dmvx2"]
 
-[node name="Shooter" unique_id=1614296909 instance=ExtResource("1_alq3l")]
+[sub_resource type="Gradient" id="Gradient_jbjqe"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54028434, 0.6387665)
+colors = PackedColorArray(0.2796692, 0.42874187, 0.46447682, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fpjj8"]
+gradient = SubResource("Gradient_jbjqe")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Shooter" type="Node2D" unique_id=1614296909]
 script = ExtResource("2_1b3ef")
 _muzzle_order = 4
 
-[node name="RadarSensor" parent="." index="0" unique_id=1930009677]
+[node name="RadarSensor" parent="." unique_id=1930009677 instance=ExtResource("2_knwjq")]
+unique_name_in_owner = true
 _targeting_method = 10
 
-[node name="Node0" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="0" unique_id=1516804686]
-position = Vector2(17, 0)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=383995293]
+texture = SubResource("GradientTexture2D_fpjj8")
 
-[node name="Node1" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="1" unique_id=2069304301]
-position = Vector2(0, 17)
-
-[node name="Node2" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="2" unique_id=425203342]
-position = Vector2(-20, 0)
-
-[node name="Node3" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="3" unique_id=1132253043]
-position = Vector2(0, -19)
-
-[node name="Node4" type="Node2D" parent="Muzzles" parent_id_path=PackedInt32Array(537760318) index="4" unique_id=242816492]
-
-[node name="ShooterStateChart" parent="." index="6" unique_id=1882853491]
+[node name="ShooterStateChart" type="Node" parent="." unique_id=1882853491]
+unique_name_in_owner = true
+script = ExtResource("3_4fgpl")
 track_in_editor = true
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="ShootingStates" type="Node" parent="ShooterStateChart" unique_id=1685964078]
+script = ExtResource("4_qwiw1")
+metadata/_custom_type_script = "uid://c1vp0ojjvaby1"
+
+[node name="MagazineStates" type="Node" parent="ShooterStateChart/ShootingStates" unique_id=1911192899]
+script = ExtResource("5_i3xxn")
+initial_state = NodePath("CanShoot")
+
+[node name="CanShoot" type="Node" parent="ShooterStateChart/ShootingStates/MagazineStates" unique_id=1727309574]
+unique_name_in_owner = true
+script = ExtResource("6_frf52")
+
+[node name="NoAmmo" type="Node" parent="ShooterStateChart/ShootingStates/MagazineStates/CanShoot" unique_id=1387552762]
+script = ExtResource("7_xfexn")
+to = NodePath("../../CannotShot")
+event = &"just_shoot"
+delay_in_seconds = "0.0"
+
+[node name="CannotShot" type="Node" parent="ShooterStateChart/ShootingStates/MagazineStates" unique_id=1401962276]
+script = ExtResource("6_frf52")
+
+[node name="ShotAvailable" type="Node" parent="ShooterStateChart/ShootingStates/MagazineStates/CannotShot" unique_id=1905102101]
+script = ExtResource("7_xfexn")
+to = NodePath("../../CanShoot")
+event = &"clip_ready"
+delay_in_seconds = "0.0"
+
+[node name="TargetState" type="Node" parent="ShooterStateChart/ShootingStates" unique_id=1472020959]
+script = ExtResource("5_i3xxn")
+initial_state = NodePath("HasTarget")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="die" type="Node" parent="ShooterStateChart/ShootingStates/TargetState" unique_id=955560172]
+script = ExtResource("7_xfexn")
+to = NodePath("../Dead")
+event = &"die"
+delay_in_seconds = "0.0"
+
+[node name="has nav target" type="Node" parent="ShooterStateChart/ShootingStates/TargetState" unique_id=1614703364]
+script = ExtResource("7_xfexn")
+to = NodePath("..")
+event = &"has nav target"
+delay_in_seconds = "0.0"
+
+[node name="no nav target" type="Node" parent="ShooterStateChart/ShootingStates/TargetState" unique_id=1487676374]
+script = ExtResource("7_xfexn")
+to = NodePath("..")
+event = &"no nav target"
+delay_in_seconds = "0.0"
+
+[node name="NoTarget" type="Node" parent="ShooterStateChart/ShootingStates/TargetState" unique_id=385167069]
+script = ExtResource("8_bjau7")
+
+[node name="has_target" type="Node" parent="ShooterStateChart/ShootingStates/TargetState/NoTarget" unique_id=1285217952]
+script = ExtResource("7_xfexn")
+to = NodePath("../../HasTarget")
+event = &"has_target"
+delay_in_seconds = "0.0"
+
+[node name="HasTarget" type="Node" parent="ShooterStateChart/ShootingStates/TargetState" unique_id=1199751053 node_paths=PackedStringArray("ammo_available_state")]
+script = ExtResource("9_dmvx2")
+ammo_available_state = NodePath("../../MagazineStates/CanShoot")
+
+[node name="no_target" type="Node" parent="ShooterStateChart/ShootingStates/TargetState/HasTarget" unique_id=1465689197]
+script = ExtResource("7_xfexn")
+to = NodePath("../../NoTarget")
+event = &"no_target"
+delay_in_seconds = "0.0"
+
+[node name="Dead" type="Node" parent="ShooterStateChart/ShootingStates/TargetState" unique_id=221962184]
+script = ExtResource("6_frf52")

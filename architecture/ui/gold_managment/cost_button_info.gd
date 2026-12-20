@@ -1,4 +1,5 @@
 @abstract
+@icon ("res://addons/at-icons/node/info.svg")
 class_name CostButtonInfo extends Resource
 
 @export var primary_icon : Texture2D : get = get_primary_icon

@@ -4,7 +4,7 @@ class_name TowerInfo extends TowerInfo_reference
 @export var my_type: TowerType
 @export var _radar_shape: RadarShapeInfo: get = get_radar_shape
 @export var _reload_info : ReloadInfo_Tower: get = get_reload_info
-@export var _projectile : ProjectileInfo
+@export var _damage_dealer : DamageDealerInfo
 @export var _target_layers : Array[RadarSensor.CollisionLayer] = [RadarSensor.CollisionLayer.COLLISION_ENEMY_BUILDING]
 
 var _health_info: HealthInfo # because health effects some calculations
@@ -68,4 +68,4 @@ func get_repair_value() -> float: return get_cost() * (1.0- _health_info.get_hea
 
 func get_upgraded_range() -> float: return get_tower_radar_outer_range(my_type, _upgrades, 1)
 
-func get_projectile_info() -> ProjectileInfo: return _projectile
+func get_damage_dealer_info() -> DamageDealerInfo: return _damage_dealer 

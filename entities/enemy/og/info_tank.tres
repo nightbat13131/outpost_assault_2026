@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_14dks"]
 script = ExtResource("1_r6whj")
-_projectile_type = 4
+_damage_dealer_type = 4
 _speed = 600.0
 _damage = 25.0
 _projectile_spread_deg = 5.7
@@ -30,6 +30,7 @@ _enemy_type = -20
 _radar_shape = SubResource("Resource_s4qbi")
 _reload_info = SubResource("Resource_kg3ek")
 _projectile = SubResource("Resource_14dks")
+_damage_dealer = SubResource("Resource_14dks")
 _outpost_damage = 50.0
 speed = 100.0
 kill_reward = 150.0

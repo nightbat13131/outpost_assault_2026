@@ -1,4 +1,5 @@
 @tool
+@icon ("res://addons/at-icons/node/field_of_view.svg")
 class_name CameraBounds extends Resource
 # zoom can't be calculated within Resource without Node reference
 

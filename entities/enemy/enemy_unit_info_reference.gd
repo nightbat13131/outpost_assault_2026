@@ -1,3 +1,4 @@
+@icon("res://addons/at-icons/node3d/carnival_mask.svg") # https://godotengine.github.io/editor-icons/
 class_name EnemyUnitInfo_reference extends Resource
 
 enum EnemyTypes {
@@ -21,7 +22,6 @@ enum EnemySpawnTypes {NA=0,
 static var MapEnemyTypeMeta: Dictionary[EnemyTypes, EnemySpawnTypes] = {
 	EnemyTypes._OG_TANK : EnemySpawnTypes.VEHICLE_GROUND,
 	EnemyTypes._OG_HELICOPTER : EnemySpawnTypes.VEHICLE_AIR,
-
 }
 
 static var EnemyScenePaths : Dictionary[EnemyTypes, String] = {

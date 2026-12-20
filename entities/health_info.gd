@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node3d/potion.svg")
 class_name HealthInfo extends Resource
 
 signal die

@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/node/ladder.svg")
 class_name PlayerOutpostUpgrades extends Resource
 
 enum UpgradeTypes {INFO = 0, REPAIR_RATE = 3, UPGRADE_MAX = 4, KILL_BONUS = 5}
