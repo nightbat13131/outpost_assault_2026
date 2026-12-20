@@ -5,8 +5,6 @@
 [ext_resource type="Script" uid="uid://bnq17whyaut71" path="res://map/tile_map_dual_grid_logic_layer.gd" id="2_l5omd"]
 [ext_resource type="Resource" uid="uid://busxt7plco4qy" path="res://testing/test_maps/level_test_3.tres" id="2_vhete"]
 [ext_resource type="Script" uid="uid://c0wrdfpkfi7u1" path="res://testing/test_scripts/testing_damage_button.gd" id="3_tieqq"]
-[ext_resource type="Script" uid="uid://cs44sff07r8rk" path="res://testing/test_scripts/test_poison_zone.gd" id="4_747j4"]
-[ext_resource type="Script" uid="uid://bdly180i85831" path="res://testing/test_scripts/testing_kill_zone.gd" id="5_l7wik"]
 [ext_resource type="Script" uid="uid://boh4o2joni42q" path="res://testing/test_scripts/test_camera_index.gd" id="5_vhete"]
 [ext_resource type="Script" uid="uid://cirjfxlvae6nx" path="res://entities/enemy/spawners/spawn_manager.gd" id="8_g3vga"]
 [ext_resource type="Script" uid="uid://r0ygm2bqav7d" path="res://entities/enemy/spawners/spawner.gd" id="9_2bwjw"]
@@ -23,9 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://cpfajst60unk2" path="res://entities/player/foundations/2d/tower_foundation_og.tscn" id="20_cii4f"]
 [ext_resource type="PackedScene" uid="uid://bk5nrgy052rvw" path="res://entities/player/broken_foundation/broken_foundation_base.tscn" id="21_un7u5"]
 [ext_resource type="PackedScene" uid="uid://dnjfh8iuvd8x5" path="res://entities/player/player_outpost/player_outpost.tscn" id="22_cii4f"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_oisr6"]
-radius = 100.0
 
 [node name="Level" type="Node2D" unique_id=488991574]
 script = ExtResource("1_vsoyy")
@@ -99,31 +94,16 @@ text = "Camera Shake"
 script = ExtResource("12_un7u5")
 metadata/_custom_type_script = "uid://byme36t86h4q5"
 
-[node name="Test_DamageZone" type="Area2D" parent="Testing" unique_id=796258337]
-position = Vector2(430, 399)
-script = ExtResource("4_747j4")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Testing/Test_DamageZone" unique_id=1290235869]
-shape = SubResource("CircleShape2D_oisr6")
-
-[node name="Test_KillZone" type="Area2D" parent="Testing" unique_id=1411483130]
-position = Vector2(1786, 598)
-script = ExtResource("5_l7wik")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Testing/Test_KillZone" unique_id=1434252941]
-shape = SubResource("CircleShape2D_oisr6")
-
 [node name="SpinBox" type="SpinBox" parent="Testing" unique_id=950601344 node_paths=PackedStringArray("_camera_binder")]
-offset_left = 554.0
-offset_top = 485.0
-offset_right = 640.5
-offset_bottom = 516.0
+offset_left = 580.0
+offset_top = 469.0
+offset_right = 666.5
+offset_bottom = 500.0
 script = ExtResource("5_vhete")
 _camera_binder = NodePath("../../CameraBinder")
 
 [node name="CameraBinder" parent="." unique_id=1105577396 instance=ExtResource("12_l5omd")]
+testing_index = 0
 
 [node name="TowerHolder" type="Node2D" parent="." unique_id=129320635]
 script = ExtResource("18_snibe")
@@ -156,3 +136,4 @@ tile_set = ExtResource("14_axjm0")
 navigation_enabled = false
 script = ExtResource("15_438oj")
 view_debug = true
+metadata/_edit_lock_ = true

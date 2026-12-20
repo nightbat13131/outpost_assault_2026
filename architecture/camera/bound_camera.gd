@@ -74,12 +74,12 @@ func _process(delta: float) -> void:
 		_velocity = direction * get_speed() * delta
 		_move_to(position + _velocity)
 
-func set_bound(bound: CameraBounds) -> void:
+func set_bound(bound: CameraBounds, do_instant := false) -> void:
 	_bounds = bound
-	_apply_bound(true)
+	_apply_bound(true, do_instant)
 
 # Called on screen size change and when bound resource changes. 
-func _apply_bound(_do_move_camera := false) -> void:
+func _apply_bound(do_move_camera := false, teleport_camera := false) -> void:
 	if !_bounds: # nothing to apply
 		return
 	if !is_inside_tree():
@@ -97,8 +97,8 @@ func _apply_bound(_do_move_camera := false) -> void:
 		set_min_zoom(new_zoom.y)
 	else:
 		set_min_zoom(new_zoom.x)
-	if _do_move_camera:
-		remote_move_to(_bounds.get_camera_starting_position())
+	if do_move_camera:
+		remote_move_to(_bounds.get_camera_starting_position(), teleport_camera)
 	else:  ## triggers the camera position to correct with the new zoom
 		remote_move_to(position)
 	queue_redraw()
@@ -168,11 +168,14 @@ func _set_is_drag_cursor(is_on) -> void:
 
 func _set_is_remote_moving(is_moving: bool) -> void: _is_remote_moving = is_moving
 
-func remote_move_to(next_position : Vector2, target_zoom:= Vector2.ZERO) -> void: 
-	var tween = create_tween()
-	_set_is_remote_moving(true)
-	tween.tween_method(_move_to, position, next_position, TWEEN_DURATION)
-	tween.tween_callback(_set_is_remote_moving.bind(false) )
+func remote_move_to(next_position : Vector2, teleport_camera: bool = false, target_zoom:= Vector2.ZERO) -> void: 
+	if teleport_camera:
+		_move_to(next_position)
+	else:
+		var tween = create_tween()
+		_set_is_remote_moving(true)
+		tween.tween_method(_move_to, position, next_position, TWEEN_DURATION)
+		tween.tween_callback(_set_is_remote_moving.bind(false) )
 	if target_zoom != Vector2.ZERO:
 		# TODO include zoom_change?
 		pass

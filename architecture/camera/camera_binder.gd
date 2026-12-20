@@ -4,7 +4,6 @@ class_name CameraBinder extends Node2D
 const SCREEN_SHAKE_BASE = 32.0
 const SCREEN_SHAKE_DURATION = .50
 
-
 @onready var _fog_of_war : FogOfWar = %FogOfWar
 @onready var blood_screen: GridContainer = %BloodScreen
 
@@ -54,7 +53,7 @@ func _ready() -> void:
 	if debug:
 		trigger_bound_index(testing_index)
 	else: 
-		trigger_bound_index(0)
+		trigger_bound_index(0, true)
 
 func _draw() -> void:
 	var index := 0
@@ -83,14 +82,14 @@ func _get_configuration_warnings() -> PackedStringArray:
 		return warnings
 	return []
 
-func trigger_bound_index(index: int) -> void:
+func trigger_bound_index(index: int, do_instant := false) -> void:
 	if index < 0:
 		## -1 used to skip calling indexes
 		return
 	elif index >= bounds.size():
 		push_error("CameraBinder.trigger_bound_index out of bound index called, ", index)
 		return
-	camera.set_bound(bounds[index])
+	camera.set_bound(bounds[index], do_instant)
 	if _fog_of_war:
 		_fog_of_war.apply_bounds(bounds[index])
 
@@ -102,12 +101,10 @@ static func trigger_camera_sync() -> void:
 func _trigger_camera_sync() -> void: camera.remote_move_to(DisplaySelected.get_ui_camera_pos())
 
 static func camera_shake() -> void:
-	print("Camera Shake ", Time.get_date_dict_from_system())
 	if has_instance():
 		get_instance()._start_camera_shake()
 	else:
-		#print("Camera Shake ", Time.get_date_dict_from_system())
-		pass
+		print("Camera Shake ", Time.get_date_dict_from_system())
 
 func _start_camera_shake() -> void:
 	var mod = Settings.get_screen_shake_intensity()
