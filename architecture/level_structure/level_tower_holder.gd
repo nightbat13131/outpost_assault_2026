@@ -48,3 +48,9 @@ func _request_select_child(direction: int) -> void:
 static func request_select_child(direction: int) -> void:
 	if has_instance():
 		get_instance()._request_select_child(direction)
+
+static func add_damage_dealer(dealer: DamageDealer) -> bool:
+	if has_instance():
+		get_instance().add_child(dealer)
+		return true
+	return false

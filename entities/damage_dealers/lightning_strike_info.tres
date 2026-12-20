@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ProjectileInfo" format=3 uid="uid://2mgkc6f34b5i"]
 
-[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/projectile/projectile_info.gd" id="1_a33tx"]
+[ext_resource type="Script" uid="uid://dds1m7jnd4mkx" path="res://entities/damage_dealers/projectile_info.gd" id="1_a33tx"]
 
 [resource]
 script = ExtResource("1_a33tx")
+_projectile_type = 10
 metadata/_custom_type_script = "uid://dds1m7jnd4mkx"

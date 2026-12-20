@@ -183,24 +183,33 @@ func _shoot(_target : Node2D = null) -> void:
 	if _projectile_info == null:
 		push_error("no projectile information to shoot with")
 		return
-	var projectile : Projectile # = _projectile.instantiate()
+	var damage_dealer : DamageDealer # = _projectile.instantiate()
 	var shot_count := 0
 	for each_position in get_muzzle_locations():
-		projectile = get_projectile_info().get_projectile()
-		projectile.setup(
-			each_position, 
-			global_rotation + get_projectile_spread_radian(), 
-			get_projectile_speed(), 
-			get_projectile_damage(),
-			get_projectile_range(),
-			_radar_sensor.get_collision_mask(),
-			_projectile_info.get_max_impact_count()
-			)
-		if TowerHolder.get_instance():
-			TowerHolder.get_instance().add_child(projectile)
+		damage_dealer = get_projectile_info().get_projectile()
+		damage_dealer.setup_location(each_position)
+		damage_dealer.set_global_rotation(global_rotation + get_projectile_spread_radian())
+		damage_dealer.set_speed(get_projectile_speed())
+		damage_dealer.set_damage(get_projectile_damage())
+		damage_dealer.set_lifespan(get_projectile_range() * get_projectile_speed())
+		damage_dealer.set_collision_mask(_radar_sensor.get_collision_mask())
+		damage_dealer.set_target_limit(_projectile_info.get_max_impact_count())
+	#	projectile.setup(
+	#		each_position, 
+	#		global_rotation + get_projectile_spread_radian(), 
+	#		get_projectile_speed(), 
+	#		get_projectile_damage(),
+	#		get_projectile_range(),
+	#		_radar_sensor.get_collision_mask(),
+	#		_projectile_info.get_max_impact_count()
+	#		)
+		if TowerHolder.add_damage_dealer(damage_dealer):
+		#TowerHolder.get_instance():
+			#TowerHolder.get_instance().add_child(damage_dealer)
 			shot_count += 1
 		else:
 			push_warning("no home for projetile to get added to")
+			add_child(damage_dealer)
 	get_reload_info().shots_fired(shot_count)
 
 func _is_aim_colliding() -> bool: return _aiming_sights.is_colliding()

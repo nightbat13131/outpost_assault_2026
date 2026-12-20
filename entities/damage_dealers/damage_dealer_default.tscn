@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://du58lhcg27607"]
+
+[ext_resource type="Script" uid="uid://fskvvi2d1tol" path="res://entities/damage_dealers/damage_dealer.gd" id="1_g83t3"]
+[ext_resource type="Texture2D" uid="uid://cguwfqtjm6tlp" path="res://icon.svg" id="2_dy58s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86tsd"]
+size = Vector2(30, 30)
+
+[node name="DamageDealerBase" type="Node2D" unique_id=1285324046 node_paths=PackedStringArray("_target_detection_area")]
+script = ExtResource("1_g83t3")
+_target_detection_area = NodePath("Area2D")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1345861543]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_dy58s")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=749525882]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1752864042]
+shape = SubResource("RectangleShape2D_86tsd")

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://fmyfpa2i8oox"]
 
-[ext_resource type="Script" uid="uid://dmmd06xmmn5os" path="res://entities/projectile/projectile.gd" id="1_u816u"]
+[ext_resource type="Script" uid="uid://dmmd06xmmn5os" path="res://entities/damage_dealers/projectile.gd" id="1_u816u"]
 
-[sub_resource type="Gradient" id="Gradient_4ikwk"]
+[sub_resource type="Gradient" id="Gradient_xeeul"]
 offsets = PackedFloat32Array(0, 0.5265958, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_v04px"]
-gradient = SubResource("Gradient_4ikwk")
+gradient = SubResource("Gradient_xeeul")
 width = 10
 height = 10
 

@@ -65,8 +65,7 @@ func set_radar_shape_info(shape_info: RadarShapeInfo) -> void:
 	_on_radar_shape_change()
 	queue_redraw()
 
-func set_shooter(shooter: Shooter) -> void: 
-	_shooter = shooter
+func set_shooter(shooter: Shooter) -> void: _shooter = shooter
 
 func die() -> void: 
 	for each_child in get_children():

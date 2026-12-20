@@ -6,7 +6,7 @@ class_name ProjectileInfo extends ProjectileInfo_reference
 @export var _projectile_spread_deg := 1.0
 @export var _max_impact_count := 1
 
-func get_projectile() -> Projectile:
+func get_projectile() -> DamageDealer:
 	var packed : PackedScene = load(get_projectile_type_path(_projectile_type))
 	if packed:
 		return packed.instantiate()

@@ -14,11 +14,3 @@ func remote_press_by_mult(mult: float)-> void:
 			return 
 
 func none_pressed() -> bool: return get_pressed_button() == null
-
-## -1 for no buttons are pressed
-func get_pressed_mult() -> float:
-	var a = get_pressed_button()
-	if a:
-		if a is Button_GameSpeed:
-			return a.multiplier
-	return -1
