@@ -42,9 +42,7 @@ func _set_time_remaining(value: float) -> void:
 			else:
 				_is_running = false
 
-func start() -> void:
-	# calling deffered fixes a short timer conflict with processing
-	_start.call_deferred() # 
+func start() -> void: _start.call_deferred() # calling deffered fixes a short timer conflict with processing
 
 func _start() -> void:
 	_time_remaining = _wait_time

@@ -22,7 +22,7 @@ func _ready() -> void:
 	DisplayWaveUI.connect_spawn_manager(self)
 	if _debug:
 		print_debug("Debug on")
-		call_wave(1)
+		call_wave(0)
 
 func call_wave(wave_number: int) -> void:
 #	_setup_padding_timer()
