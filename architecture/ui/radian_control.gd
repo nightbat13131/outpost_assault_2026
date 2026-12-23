@@ -1,6 +1,6 @@
 class_name RadarRadianControler extends Node2D
 
-@export var _target_foundation : Foundation
+#@export var _target_foundation : Foundation
 
 @export var _button : ButtonEnhanced
 
@@ -10,32 +10,43 @@ var _in_process_radian := .3
 
 var _is_pressed := false
 
+var _display_info : DisplayHelper : set = apply_information
+
 func _ready() -> void:
 	if _button:
 		_button.button_down.connect(_on_down)
 		_button.button_up.connect(_on_up)
 	await get_tree().create_timer(.5).timeout
-	_set_foundation(_target_foundation)
+	_set_foundation(_get_target_foundation())
 
 func apply_information(_info: DisplayHelper) -> void:
-	if _info:
-		var parent = _info.get_parent()
-		if parent is Foundation:
-			_set_foundation(parent)
-			return
-	_set_foundation(null)
-
+	if _info != _display_info:
+		if _display_info:
+			if _display_info.process_update.is_connected(apply_information.bind(_display_info)):
+				_display_info.process_update.disconnect(apply_information.bind(_display_info))
+	_display_info = _info
+	if _display_info:
+		if !_display_info.process_update.is_connected(apply_information.bind(_display_info)):
+			_display_info.process_update.connect(apply_information.bind(_display_info))
+	_set_foundation(_get_target_foundation())
 
 func _set_foundation(node: Foundation) -> void:
-	_target_foundation = node
+#	_target_foundation = node
 	queue_redraw()
-	if _target_foundation:
-		if _target_foundation.uses_facing_radian():
-			_old_radian = _target_foundation.get_facing_radian()
+	if node:
+		if node.uses_facing_radian():
+			_old_radian = node.get_facing_radian()
 			_set_used_radian(_old_radian)
 			show()
 			return
 	hide()
+
+func _get_target_foundation() -> Foundation: 
+	if _display_info:
+		var foundation = _display_info.get_parent()
+		if foundation is Foundation:
+			return foundation
+	return null
 
 func _set_used_radian(value: float) -> void:
 		_used_radian = snappedf(value, TowerFoundation.FACING_RADIAN_SNAP)
@@ -46,18 +57,16 @@ func _on_down() -> void:
 
 func _on_up() -> void:
 	_is_pressed = false
-	if _target_foundation:
-		_target_foundation.set_facing_radian(_used_radian)
+	if _get_target_foundation():
+		_get_target_foundation().set_facing_radian(_used_radian)
 		_old_radian = _used_radian
 	queue_redraw()
 
 func _process(_delta: float) -> void:
-	if _is_pressed and _target_foundation:
+	if _is_pressed and _get_target_foundation():
 		var direction = get_local_mouse_position()
 		_in_process_radian = direction.angle()
 		_set_used_radian(_in_process_radian)
-		#_used_radian = snappedf(_in_process_radian, TowerFoundation.FACING_RADIAN_SNAP)
-		#get_child(0).rotation = _used_radian
 		queue_redraw()
 
 func _draw() -> void:

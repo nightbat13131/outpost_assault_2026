@@ -10,6 +10,7 @@ func move_to(pos: Vector2) -> void:
 		camera_iris.close(true)
 	else:
 		if pos == position: ## no change needed
+			hide_while_transitioning.show()
 			return
 		camera_iris.close()
 		await camera_iris.full_closed

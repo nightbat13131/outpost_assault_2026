@@ -5,10 +5,6 @@ signal selected(node: Foundation)
 
 enum FoundationType {NA = 0, OG = 1 , RADIO = 2}
 
-#const SCENE_PATH = "uid://crf0po16hl0dv"
-#const SCENE_PATH_OG = "uid://cpfajst60unk2"
-#const SCENE_PATH = "uid://bk5nrgy052rvw"
-
 static var foundation_paths : Dictionary[FoundationType, String] = {
 	FoundationType.NA : "uid://crf0po16hl0dv",
 	FoundationType.OG : "uid://cpfajst60unk2", 

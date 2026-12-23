@@ -89,7 +89,7 @@ func get_radar_preview() -> RadarPreview: return _radar_preview
 
 #region Facing Direction
 
-func has_facing_radian() -> bool: return true
+func uses_facing_radian() -> bool: return _has_tower()
 
 func get_facing_radian() -> float: return _facing_radian
 

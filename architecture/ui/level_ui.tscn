@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://didbyugt5lxvi" path="res://architecture/ui/gold_managment/purchase_interface.gd" id="7_yq572"]
 [ext_resource type="PackedScene" uid="uid://bpl7dlc4b587g" path="res://architecture/ui/clip_reload_ui.tscn" id="9_l4gwg"]
 [ext_resource type="PackedScene" uid="uid://b51eayc0tka3h" path="res://architecture/ui/purchase_interface_section.tscn" id="9_yq572"]
+[ext_resource type="Resource" uid="uid://cb44gaxpio06i" path="res://architecture/cursors/standard_cursor.tres" id="10_uxw6g"]
 [ext_resource type="Script" uid="uid://ceean4at1vaws" path="res://architecture/ui/display_tower_interface.gd" id="11_1cec3"]
 [ext_resource type="PackedScene" uid="uid://citf0bjrmxl7k" path="res://architecture/ui/gold_managment/cost_button.tscn" id="11_07nmt"]
 [ext_resource type="PackedScene" uid="uid://dk0ypfxlvysqw" path="res://architecture/ui/radar_direction_control.tscn" id="12_3m4xm"]
@@ -222,6 +223,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "[X]"
 script = ExtResource("7_7mwho")
+active_cursor_overwrite = ExtResource("10_uxw6g")
 
 [node name="DisplayName" type="Label" parent="FullScreen/LevelControls/DisplaySelected" unique_id=784152586]
 unique_name_in_owner = true
@@ -322,6 +324,7 @@ size_flags_vertical = 4
 text = "Menu"
 script = ExtResource("17_vsohg")
 _popup_type = 1
+active_cursor_overwrite = ExtResource("10_uxw6g")
 metadata/_custom_type_script = "uid://byme36t86h4q5"
 
 [node name="LevelPopups" parent="." unique_id=1909061859 node_paths=PackedStringArray("pause_nodes", "game_over_nodes") instance=ExtResource("17_mpbka")]
