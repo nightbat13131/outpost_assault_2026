@@ -36,6 +36,7 @@ func _on_button_change(multiplier: float, toggled_on: bool) -> void:
 		if multiplier == 0.0:
 			_pause_in_game = true
 		else: 
+			_pause_in_game = false
 			_speed_mod = multiplier
 	else:
 		if _button_group.none_pressed(): 
