@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SpawnerConfig" format=3 uid="uid://cqt8yxxgh50cr"]
+
+[ext_resource type="Script" uid="uid://b0mrbikr87mjg" path="res://entities/enemy/spawners/spawner_configuration.gd" id="1_r3x3p"]
+
+[resource]
+script = ExtResource("1_r3x3p")
+_waves = Array[int]([4])
+_inital_delay = 2.0
+_hard_spawn_cap = 50
+spawn_types = Dictionary[int, int]({
+-11: 3,
+-10: 2
+})
+_cluster_gap = 5.0
+_cluster_per_wave = -1
+_cluster_units = 2
+_spawn_wait = 0.5
+_notes = "last infinate wave"
+metadata/_custom_type_script = "uid://b0mrbikr87mjg"

@@ -10,10 +10,8 @@ var _current_wave: int
 var _active_spawners: Array[Spawner] = []
 var _enemy_unit_count := 0
 var _summoned_enemy_count := 0 ## tracking for end of level readout
-#@onready var _padding: SceneTreeTimer
 
 func _ready() -> void:
-	#_setup_padding_timer()
 	child_entered_tree.connect(_on_child_entered_tree)
 	for each_child in get_spawners():
 		each_child.set_unit_container(self)
@@ -25,9 +23,7 @@ func _ready() -> void:
 		call_wave(0)
 
 func call_wave(wave_number: int) -> void:
-#	_setup_padding_timer()
 	_current_wave = wave_number
-	# get_children instead of an array because this is not called often and the spawners get freed.
 	for each_child in get_spawners():
 		each_child.start_wave(_current_wave)
 

@@ -113,7 +113,6 @@ position = Vector2(-56, 72)
 
 [node name="FoundationPoints" type="Node2D" parent="." unique_id=725093312]
 unique_name_in_owner = true
-visible = false
 script = ExtResource("5_33q0v")
 _foundation_type = 1
 metadata/_edit_lock_ = true

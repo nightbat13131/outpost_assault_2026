@@ -64,43 +64,34 @@ tile_set = ExtResource("1_kacyv")
 script = ExtResource("2_h5cfq")
 metadata/_edit_lock_ = true
 
-[node name="Enemy" parent="." unique_id=1456879393 instance=ExtResource("7_u5o7d")]
-position = Vector2(1072, 824)
-
 [node name="SpawnManager" type="Node2D" parent="." unique_id=1833308816]
 modulate = Color(1, 1, 1, 0.6901961)
 script = ExtResource("4_f5dm3")
 _debug = true
 metadata/_edit_lock_ = true
 
-[node name="Spawner" type="Node2D" parent="SpawnManager" unique_id=769132036]
-position = Vector2(571, 824)
+[node name="Spawner" type="Node2D" parent="SpawnManager" unique_id=769132036 node_paths=PackedStringArray("_spawn_buildings")]
 script = ExtResource("10_8g177")
 _spawn_configuration = SubResource("Resource_u5o7d")
+_spawn_buildings = [NodePath("../SpawnerBuilding_People")]
+metadata/_custom_type_script = "uid://r0ygm2bqav7d"
+
+[node name="Spawner2" type="Node2D" parent="SpawnManager" unique_id=1697898887 node_paths=PackedStringArray("_spawn_buildings")]
+script = ExtResource("10_8g177")
+_spawn_configuration = SubResource("Resource_u5o7d")
+_spawn_buildings = [NodePath("../SpawnerBuilding_People"), NodePath("../SpawnerBuilding_People2")]
 metadata/_custom_type_script = "uid://r0ygm2bqav7d"
 
 [node name="SpawnerBuilding_People" parent="SpawnManager" unique_id=2112157350 instance=ExtResource("9_ily7b")]
-position = Vector2(1124, 449)
-_spawn_configuration = SubResource("Resource_u5o7d")
-_pulse_gap = 0.05
-_pulse_per_wave = -1
-_hard_spawn_cap = 1
-_spawn_speed = 0.0
-spawn_types = Dictionary[int, int]({
-0: 1,
-1: 1
-})
+position = Vector2(1034, 442)
+
+[node name="SpawnerBuilding_People2" parent="SpawnManager" unique_id=1797158330 instance=ExtResource("9_ily7b")]
+position = Vector2(1551, 376)
 
 [node name="Spawner_Veh_Grou" type="Node2D" parent="SpawnManager" unique_id=519372992]
 script = ExtResource("10_8g177")
 _spawn_configuration = SubResource("Resource_3hn63")
-_pulse_per_wave = -1
-_hard_spawn_cap = 1
-spawn_types = Dictionary[int, int]({
--20: 1
-})
 metadata/_custom_type_script = "uid://r0ygm2bqav7d"
-metadata/_edit_lock_ = true
 
 [node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner_Veh_Grou" unique_id=514450202]
 position = Vector2(310, 257)
@@ -111,11 +102,6 @@ metadata/_custom_type_script = "uid://cbrnrqxijffds"
 [node name="Spawner_Veh_Air" type="Node2D" parent="SpawnManager" unique_id=456583941]
 script = ExtResource("10_8g177")
 _spawn_configuration = SubResource("Resource_oku7t")
-_pulse_per_wave = -1
-_hard_spawn_cap = 1
-spawn_types = Dictionary[int, int]({
--30: 1
-})
 metadata/_custom_type_script = "uid://r0ygm2bqav7d"
 
 [node name="SpawnPoint" type="Node2D" parent="SpawnManager/Spawner_Veh_Air" unique_id=1602803566]
@@ -123,6 +109,27 @@ position = Vector2(1457, 442)
 script = ExtResource("11_48muq")
 unit_types = Array[int]([300])
 metadata/_custom_type_script = "uid://cbrnrqxijffds"
+
+[node name="SpawnPoint2" type="Node2D" parent="SpawnManager/Spawner_Veh_Air" unique_id=1677024436]
+position = Vector2(310, 837)
+script = ExtResource("11_48muq")
+unit_types = Array[int]([300])
+metadata/_custom_type_script = "uid://cbrnrqxijffds"
+
+[node name="SpawnPoint3" type="Node2D" parent="SpawnManager/Spawner_Veh_Air" unique_id=1248159882]
+position = Vector2(958, 832)
+script = ExtResource("11_48muq")
+unit_types = Array[int]([300])
+metadata/_custom_type_script = "uid://cbrnrqxijffds"
+
+[node name="SpawnPoint4" type="Node2D" parent="SpawnManager/Spawner_Veh_Air" unique_id=959572478]
+position = Vector2(272, 257)
+script = ExtResource("11_48muq")
+unit_types = Array[int]([300])
+metadata/_custom_type_script = "uid://cbrnrqxijffds"
+
+[node name="Enemy" parent="SpawnManager" unique_id=1456879393 instance=ExtResource("7_u5o7d")]
+position = Vector2(1072, 824)
 
 [node name="Testing" type="Node2D" parent="." unique_id=2028339441]
 
@@ -173,7 +180,7 @@ script = ExtResource("15_o1u67")
 metadata/_custom_type_script = "uid://ddqv7v6chewas"
 
 [node name="TileMapLayerDirection" type="TileMapLayer" parent="." unique_id=50232829]
-tile_map_data = PackedByteArray("AAADAP//AQACAAAAAAAEAP7/AQAAAAMAAAAEAP//AQAAAAMAAAAFAAAAAQAEAAAAAAAFAAEAAQAEAAAAAAAGAAEAAQAFAAAAAAAHAP//AQAAAAMAAAAFAP3/AQAAAAMAAAAGAPz/AQAAAAMAAAAHAPv/AQAAAAMAAAAIAPr/AQACAAAAAAAJAPn/AQACAAAAAAAKAPj/AQAAAAMAAAALAPf/AQAAAAMAAAAMAPb/AQAAAAMAAAANAPX/AQAGAAAAAAANAPb/AQAAAAMAAAANAPf/AQAHAAAAAAAOAPf/AQAAAAMAAAAPAPf/AQAHAAMAAAAQAPf/AQAAAAMAAAARAPf/AQADAAAAAAAQAPj/AQAAAAMAAAAPAPn/AQAAAAMAAAAOAPr/AQAAAAMAAAANAPv/AQAAAAMAAAAMAPz/AQAFAAQAAAALAP3/AQAEAAMAAAAKAP7/AQAAAAMAAAAJAP//AQAAAAMAAAAIAAAAAQADAAMAAAAHAAEAAQAFAAQAAAAFAP//AQAFAAAAAAAGAP//AQAFAAAAAAAGAAIAAQAEAAAAAAAHAAAAAQADAAAAAAALAPz/AQAAAAMAAAAOAPj/AQAAAAMAAAANAPn/AQAAAAMAAAAMAPr/AQAAAAMAAAALAPv/AQAFAAAAAAAKAPz/AQAEAAQAAAAJAP3/AQAAAAMAAAAIAP7/AQAAAAMAAAAKAPv/AQAAAAMAAAAKAPr/AQAGAAYAAAAJAPv/AQAEAAAAAAAJAPr/AQAAAAMAAAATAOv/AQAAAAEAAAAVAOr/AQACAAAAAAAWAOr/AQADAAAAAAAWAO3/AQADAAMAAAAXAOr/AQAEAAAAAAAXAO3/AQAEAAMAAAAXAO7/AQAEAAQAAAAYAOr/AQAFAAAAAAAYAO3/AQAFAAMAAAAYAO7/AQAFAAQAAAAYAO//AQAFAAUAAAAZAOr/AQAGAAAAAAAZAO3/AQAGAAMAAAAZAO7/AQAGAAQAAAAZAO//AQAGAAUAAAAZAPD/AQAGAAYAAAAaAOr/AQAHAAAAAAAaAO3/AQAHAAMAAAAaAO7/AQAHAAQAAAAaAO//AQAHAAUAAAAaAPD/AQAHAAYAAAAaAPH/AQAHAAcAAAAGAAAAAQAAAAMAAAATAOz/AQAAAAIAAAAQAPb/AQAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAADAP//AQACAAAAAAAEAP7/AQAAAAMAAAAEAP//AQAAAAMAAAAFAAAAAQAEAAAAAAAFAAEAAQAEAAAAAAAGAAEAAQAFAAAAAAAHAP//AQAAAAMAAAAFAP3/AQAAAAMAAAAGAPz/AQAAAAMAAAAHAPv/AQAAAAMAAAAIAPr/AQACAAAAAAAJAPn/AQACAAAAAAAKAPj/AQAAAAMAAAALAPf/AQAAAAMAAAAMAPb/AQAHAAMAAAANAPX/AQAHAAcAAAANAPb/AQAHAAcAAAANAPf/AQAHAAAAAAAOAPf/AQAHAAcAAAAPAPf/AQAHAAMAAAAQAPf/AQAAAAMAAAARAPf/AQADAAAAAAAQAPj/AQADAAAAAAAPAPn/AQADAAAAAAAOAPr/AQAAAAMAAAANAPv/AQAAAAMAAAAMAPz/AQAFAAQAAAALAP3/AQAEAAMAAAAKAP7/AQAAAAMAAAAJAP//AQAAAAMAAAAIAAAAAQADAAMAAAAHAAEAAQAFAAQAAAAFAP//AQAFAAAAAAAGAP//AQAFAAAAAAAGAAIAAQAEAAAAAAAHAAAAAQADAAAAAAALAPz/AQAAAAMAAAAOAPj/AQADAAAAAAANAPn/AQAAAAMAAAAMAPr/AQAAAAMAAAALAPv/AQAFAAAAAAAKAPz/AQAEAAQAAAAJAP3/AQAAAAMAAAAIAP7/AQAAAAMAAAAKAPv/AQAAAAMAAAAKAPr/AQAGAAYAAAAJAPv/AQAEAAAAAAAJAPr/AQAAAAMAAAAVAOr/AQACAAAAAAAWAOr/AQADAAAAAAAWAO3/AQADAAMAAAAXAOr/AQAEAAAAAAAXAO3/AQAEAAMAAAAXAO7/AQAEAAQAAAAYAOr/AQAFAAAAAAAYAO3/AQAFAAMAAAAYAO7/AQAFAAQAAAAYAO//AQAFAAUAAAAZAOr/AQAGAAAAAAAZAO3/AQAGAAMAAAAZAO7/AQAGAAQAAAAZAO//AQAGAAUAAAAZAPD/AQAGAAYAAAAaAOr/AQAHAAAAAAAaAO3/AQAHAAMAAAAaAO7/AQAHAAQAAAAaAO//AQAHAAUAAAAaAPD/AQAHAAYAAAAaAPH/AQAHAAcAAAAGAAAAAQAAAAMAAAAQAPb/AQAAAAMAAAAOAPX/AQAGAAAAAAAOAPb/AQAHAAcAAAAPAPb/AQAGAAAAAAAPAPj/AQAGAAAAAAA=")
 tile_set = ExtResource("6_1xlxd")
 navigation_enabled = false
 script = ExtResource("7_oku7t")

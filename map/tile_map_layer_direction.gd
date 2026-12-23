@@ -274,12 +274,12 @@ func _debug_tile_config() -> void:
 	var center : Vector2
 	var tile_data : TileData
 	var radius : float
-	for each_cord in get_used_cells():
+	for each_coord in get_used_cells():
 		color = Utilities.get_random_color()
-		center = map_to_local(each_cord)
-		tile_data = get_cell_tile_data(each_cord)
+		center = map_to_local(each_coord)
+		tile_data = get_cell_tile_data(each_coord)
 		if tile_data == null:
-			print_debug("Tile data missing from cord ", each_cord)
+			print_debug("Tile data missing from cord ", each_coord)
 		draw_circle(center, 5, color, true) 
 		if tile_data:
 			if tile_data.get_custom_data(DATA_LAYER_CONTINUE) == true:
@@ -293,5 +293,5 @@ func _debug_tile_config() -> void:
 			for each_neighbor : int in tile_data.get_custom_data(DATA_LAYER_OUTOING_CELLNEIGHBOR): 
 				center += Vector2.ONE * 5
 				draw_line(
-					center, map_to_local( get_neighbor_cell(each_cord, each_neighbor) ), color, 3
+					center, map_to_local( get_neighbor_cell(each_coord, each_neighbor) ), color, 3
 				)

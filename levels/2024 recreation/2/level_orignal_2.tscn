@@ -38,7 +38,6 @@ _level_info = ExtResource("3_f5wxu")
 
 [node name="OrignalWorldMap" parent="." index="0" unique_id=1204732902 instance=ExtResource("8_e6w5a")]
 position = Vector2(-2176, 1024)
-metadata/_edit_lock_ = true
 
 [node name="BrokenFoundation1" parent="TowerHolder" parent_id_path=PackedInt32Array(1166047291) index="0" unique_id=400182285 instance=ExtResource("11_p7av3")]
 position = Vector2(-4, -643)
@@ -239,8 +238,8 @@ spawn_types = Dictionary[int, int]({
 -10: 2
 })
 metadata/_custom_type_script = "uid://r0ygm2bqav7d"
-metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
 
 [node name="SpaPoint_4_tank" type="Node2D" parent="SpawnManager/Spawner_4_W_" index="0" unique_id=1791166369]
 position = Vector2(-130, 10)
@@ -294,7 +293,9 @@ position = Vector2(-1020, -1656)
 _building_health = 500.0
 _waves = Array[int]([3, 4, 5])
 _inital_delay = 3.0
+_pulse_gap = 10
 _pulse_per_wave = 2
+_hard_spawn_cap = Dictionary[int, int]({})
 _spawn_speed = 5.0
 _pulse_unit_volume = 6
 spawn_types = Dictionary[int, int]({
@@ -376,7 +377,9 @@ position = Vector2(1030, -2425)
 _building_health = 500.0
 _waves = Array[int]([6])
 _inital_delay = 2.5
+_pulse_gap = 10
 _pulse_per_wave = 2
+_hard_spawn_cap = Dictionary[int, int]({})
 _spawn_speed = 5.0
 _pulse_unit_volume = 6
 spawn_types = Dictionary[int, int]({
@@ -405,7 +408,9 @@ position = Vector2(-1530, -2553)
 _building_health = 500.0
 _waves = Array[int]([6])
 _inital_delay = 1.5
+_pulse_gap = 10
 _pulse_per_wave = 1
+_hard_spawn_cap = Dictionary[int, int]({})
 _spawn_speed = 4.0
 _pulse_unit_volume = 2
 spawn_types = Dictionary[int, int]({
@@ -433,6 +438,8 @@ metadata/_custom_type_script = "uid://cbrnrqxijffds"
 position = Vector2(-384, -2047)
 _building_health = 500.0
 _waves = Array[int]([6])
+_inital_delay = 2.0
+_pulse_gap = 10
 _pulse_per_wave = -1
 _hard_spawn_cap = 7
 _spawn_speed = 4.0
@@ -475,7 +482,6 @@ metadata/_custom_type_script = "uid://cbrnrqxijffds"
 metadata/_edit_lock_ = true
 
 [node name="CameraBinder" parent="." index="4" unique_id=1105577396]
-debug = false
 bounds = Array[ExtResource("16_jbcrw")]([SubResource("Resource_wekht"), SubResource("Resource_rcjhv"), SubResource("Resource_43i4t")])
 
 [node name="TileMapLayerDirection" type="TileMapLayer" parent="." index="5" unique_id=363772898]

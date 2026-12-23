@@ -1,4 +1,5 @@
 @tool
+#@icon ("res://addons/at-icons/node/database.svg")  # didn't work
 class_name Level extends Node2D
 
 const WARN_LEVEL_INFO = "Needs Level Info"

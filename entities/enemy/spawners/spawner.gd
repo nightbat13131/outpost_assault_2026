@@ -12,32 +12,8 @@ var spawn_points : Array[SpawnPoint] = []
 #var tilemap_directions : TileMapLayer_Directions
 
 @export var _spawn_configuration : SpawnerConfig 
-@export var _spawn_building : Building2D
+@export var _spawn_buildings : Array[ SpawnerBuilding ]
 
-#region GettingRetired
-
-@export_category("Wave")
-## Which level waves to participate in. No entries means every wave. 
-@export var _waves : Array[int]
-## Used to stager when spawners start within the same wave
-@export var _inital_delay : float = 0.05
-## Seconds between Pulses
-@export_range(0.5, 5.0, .5) var _pulse_gap := 2.0
-## How many pulse are going to spawn for this wave. -1 is infinite. 
-@export_range(-1, 100, 1) var _pulse_per_wave: int = 10
-
-## Hard enemy limit - if would go over this limit, spawning is skipped. Espeically 
-## important for infinit spaws to prevent freezing. Also used to preserve rarity of certain spawns.
-@export_range(1,100,1) var _hard_spawn_cap := 100
-
-## Seconds between spawning units within the pulse
-@export_range(0.1, 10.0, .01) var _spawn_speed := 1.5
-## How many units spawn in each pulse
-@export_range(1,100, 1) var _pulse_unit_volume: int = 1
-
-@export var spawn_types : Dictionary[EnemyUnitInfo.EnemyTypes, int] = {}
-
-#endregion
 
 ## Gradually increase the speed at which clusters trigger
 var _cluster_trigger_mod := 1.0 :
@@ -55,7 +31,7 @@ var _unit_container: Node2D: set = set_unit_container, get = get_unit_container
 ## Used to indicate the Spawn Point is destroyed
 var _is_disabled := false 
 
-@onready var _timer := TimerModded.new(_inital_delay)
+@onready var _timer := TimerModded.new()
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -78,6 +54,10 @@ func _populate_spawn_points() -> void: ## TODO: update after rebuilding Building
 			if !each_child.is_disabled:
 				if !spawn_points.has(each_child):
 					spawn_points.append(each_child)
+	for each_building in _spawn_buildings:
+		if each_building:
+			spawn_points.append(each_building)
+			each_building.died.connect(_on_building_death.bind(each_building))
 	while spawn_points.has(null): # because this problem has come up
 		spawn_points.erase(null)
 	queue_redraw()
@@ -95,7 +75,7 @@ func _get_spawn_configuration() -> SpawnerConfig:
 	return _spawn_configuration
 
 func start_wave(wave_number: int) -> void:
-	if _is_disabled: ## TODO: related to building logic 
+	if _is_disabled: 
 		return
 	if _get_spawn_configuration().is_wave_match(wave_number): 
 		_enemy_spawned_count = 0
@@ -156,11 +136,20 @@ func _get_spawn_glob_location(enemy_type: EnemyUnitInfo.EnemySpawnTypes) -> Vect
 	for each_point in spawn_points:
 		if each_point:
 			if each_point.is_type_valid(enemy_type):
-				return each_point.get_target_glob_location()
+				return each_point.get_target_glob_location(enemy_type)
 	push_warning(self, " no spawn point match with enemey type: ", enemy_type)
-	return spawn_points[0].get_target_glob_location()
+	return spawn_points[0].get_target_glob_location(enemy_type)
 
 func _pick_enemy() -> EnemyUnitInfo.EnemyTypes: return _get_spawn_configuration().get_enemy_type()
+
+func _on_building_death(building: SpawnerBuilding) -> void:
+	while _spawn_buildings.has(building):
+		_spawn_buildings.erase(building)
+	while spawn_points.has(building):
+		spawn_points.erase(building)
+	if spawn_points.is_empty():
+		_is_disabled = true
+		_end_wave()
 
 func _end_wave() -> void: spawner_stopped.emit(self)
 

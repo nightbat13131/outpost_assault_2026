@@ -1,3 +1,4 @@
+@tool
 class_name TowerHolder extends Node2D
 
 static var _instance : TowerHolder
@@ -12,6 +13,15 @@ func _init() -> void:
 	tree_exiting.connect(_on_exiting_tree)
 	child_entered_tree.connect(_on_child_entered_tree)
 
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		_align_children()
+
+func _align_children() -> void:
+	for each_child in get_children():
+		if each_child is Node2D:
+			each_child.position = each_child.position.snapped(Vector2(16,16))
+
 func _on_exiting_tree() -> void: 
 	if _instance == self:
 		_instance = null
@@ -25,6 +35,8 @@ func _on_child_selected(node: Node) -> void:
 	_last_index = tower_children.find(node)
 
 func _on_child_entered_tree(node: Node) -> void:
+	if Engine.is_editor_hint():
+		return
 	if node is Foundation:
 		node.selected.connect(_on_child_selected)
 		tower_children.append(node)

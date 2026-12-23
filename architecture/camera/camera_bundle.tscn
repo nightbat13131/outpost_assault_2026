@@ -132,7 +132,7 @@ metadata/_custom_type_script = "uid://dhdn60j0x3fn6"
 
 [node name="FogOfWar" type="GridContainer" parent="." unique_id=1635948534]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
+modulate = Color(0, 0, 0, 0.57254905)
 z_index = 200
 z_as_relative = false
 offset_left = -505.0
@@ -200,7 +200,7 @@ texture = SubResource("GradientTexture2D_n6bxx")
 
 [node name="BloodScreen" type="GridContainer" parent="CanvasLayer" unique_id=732094190]
 unique_name_in_owner = true
-modulate = Color(1, 0, 0, 0.5372549)
+modulate = Color(1, 0, 0, 0)
 z_index = 200
 z_as_relative = false
 anchors_preset = 15
